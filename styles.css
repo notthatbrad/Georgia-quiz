@@ -60,6 +60,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
 }
@@ -205,7 +209,113 @@ body {
 .app-shell {
   max-width: 720px;
   margin: 0 auto;
-  padding: 16px 14px 36px;
+  padding: 14px 14px 36px;
+}
+
+/* Mode Switch */
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  max-width: 300px;
+  margin: 0 auto 14px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.mode-tab {
+  min-height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mode-tab:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.mode-tab.active {
+  background: var(--primary);
+  color: var(--primary-ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.mode-tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.drawer-filter-row.single-col {
+  grid-template-columns: 1fr;
+}
+
+.quiz-size-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.quiz-size-group {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.size-btn {
+  min-height: 34px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.size-btn:hover {
+  color: var(--ink);
+}
+
+.size-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.quiz-start-btn {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 14px;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+}
+
+.quiz-start-btn:hover {
+  background: var(--primary-hover);
+}
+
+.drawer-hint {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--ink-subtle);
 }
 
 /* Error Banner */
@@ -834,6 +944,166 @@ body.modal-open {
   color: var(--primary-ink);
 }
 
+.status-level {
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Multiple Choice Quiz */
+.quiz-card {
+  padding: 20px 22px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 14px;
+}
+
+.quiz-question {
+  margin: 18px 0 20px;
+  font-size: clamp(1.14rem, 2.8vw, 1.42rem);
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.quiz-option {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  text-align: left;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.93rem;
+  font-weight: 550;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, opacity 0.14s ease, transform 0.08s ease;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-tint);
+}
+
+.quiz-option:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.option-letter {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-weight: 750;
+  flex-shrink: 0;
+}
+
+.option-text {
+  overflow-wrap: break-word;
+}
+
+.quiz-option.is-correct {
+  border-color: var(--primary);
+  background: var(--primary-tint);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.quiz-option.is-correct .option-letter {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+}
+
+.quiz-option.is-wrong {
+  border-color: var(--accent-hover);
+  background: var(--accent-tint);
+  color: var(--ink);
+}
+
+.quiz-option.is-wrong .option-letter {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .quiz-option.is-wrong .option-letter {
+  color: #1a0c0a;
+}
+
+.quiz-option.is-dimmed {
+  opacity: 0.5;
+}
+
+.quiz-feedback-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.quiz-feedback-bar[hidden] {
+  display: none;
+}
+
+.quiz-feedback-text {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.quiz-feedback-text.is-correct {
+  color: var(--primary);
+}
+
+.quiz-feedback-text.is-wrong {
+  color: var(--accent-hover);
+}
+
+.quiz-next-btn {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.quiz-score-big {
+  font-size: 1.55rem !important;
+  font-weight: 800;
+  color: var(--primary) !important;
+  margin-bottom: 6px !important;
+}
+
 .card-body {
   padding: 26px 4px;
   text-align: center;
@@ -1096,6 +1366,30 @@ kbd {
 
   .card-body {
     padding: 20px 2px;
+  }
+
+  .mode-switch {
+    max-width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .quiz-card {
+    padding: 16px 14px 18px;
+  }
+
+  .quiz-question {
+    margin: 14px 0 16px;
+  }
+
+  .quiz-feedback-bar {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .quiz-next-btn {
+    width: 100%;
+    margin-left: 0;
   }
 
   .shortcut-legend {

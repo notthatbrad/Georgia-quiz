@@ -1,0 +1,980 @@
+[
+  {
+    "id": 1,
+    "category": "Geography",
+    "question": "What is Georgia's nickname?",
+    "answer": "The Peach State; it is also called the Empire State of the South."
+  },
+  {
+    "id": 2,
+    "category": "Geography",
+    "question": "What distinction does Georgia hold east of the Mississippi River?",
+    "answer": "It is the largest state east of the Mississippi River."
+  },
+  {
+    "id": 3,
+    "category": "Geography",
+    "question": "About how large is Georgia from north to south and east to west?",
+    "answer": "About 315 miles north–south and 250 miles east–west."
+  },
+  {
+    "id": 4,
+    "category": "Geography",
+    "question": "How many counties does Georgia have?",
+    "answer": "159 counties."
+  },
+  {
+    "id": 5,
+    "category": "Geography",
+    "question": "Which Georgia county is largest by land area?",
+    "answer": "Ware County."
+  },
+  {
+    "id": 6,
+    "category": "Geography",
+    "question": "Which Georgia county is named after a woman?",
+    "answer": "Hart County, named for Revolutionary War heroine Nancy Hart."
+  },
+  {
+    "id": 7,
+    "category": "Geography",
+    "question": "Where is Georgia's geographic center?",
+    "answer": "Twiggs County, about 18 miles southeast of Macon."
+  },
+  {
+    "id": 8,
+    "category": "Geography",
+    "question": "Name Georgia's five geographic regions.",
+    "answer": "Appalachian Plateau, Ridge and Valley, Blue Ridge, Piedmont, Atlantic Coastal Plain."
+  },
+  {
+    "id": 9,
+    "category": "Geography",
+    "question": "Which states border Georgia?",
+    "answer": "Florida, Alabama, Tennessee, North Carolina, and South Carolina."
+  },
+  {
+    "id": 10,
+    "category": "Geography",
+    "question": "What is Georgia's highest peak and its elevation?",
+    "answer": "Brasstown Bald, 4,784 feet above sea level."
+  },
+  {
+    "id": 11,
+    "category": "Geography",
+    "question": "Where is the southern terminus of the Appalachian Trail?",
+    "answer": "Springer Mountain, Georgia."
+  },
+  {
+    "id": 12,
+    "category": "Geography",
+    "question": "How long is the Appalachian Trail, and where does it end?",
+    "answer": "More than 2,100 miles; it runs from Springer Mountain, Georgia, to Mount Katahdin, Maine."
+  },
+  {
+    "id": 13,
+    "category": "Geography",
+    "question": "How long is the Approach Trail from Amicalola Falls to Springer Mountain?",
+    "answer": "About 8 miles."
+  },
+  {
+    "id": 14,
+    "category": "Geography",
+    "question": "What is unique about Mountain Crossings at Walasi-Yi?",
+    "answer": "It is the only retail outfitter located directly on the Appalachian Trail."
+  },
+  {
+    "id": 15,
+    "category": "Geography",
+    "question": "What is Georgia's longest river?",
+    "answer": "The Chattahoochee River; it forms much of Georgia's western border with Alabama."
+  },
+  {
+    "id": 16,
+    "category": "Geography",
+    "question": "Which river separates Georgia and South Carolina?",
+    "answer": "The Savannah River."
+  },
+  {
+    "id": 17,
+    "category": "Geography",
+    "question": "About how long is Georgia's coastline?",
+    "answer": "Approximately 110 miles."
+  },
+  {
+    "id": 18,
+    "category": "Geography",
+    "question": "How many barrier islands lie off Georgia's coast?",
+    "answer": "Fifteen."
+  },
+  {
+    "id": 19,
+    "category": "Geography",
+    "question": "Which four Georgia barrier islands are accessible by car?",
+    "answer": "Tybee Island, Sea Island, Jekyll Island, and St. Simons Island."
+  },
+  {
+    "id": 20,
+    "category": "Geography",
+    "question": "What is Georgia's largest and southernmost barrier island?",
+    "answer": "Cumberland Island."
+  },
+  {
+    "id": 21,
+    "category": "Geography",
+    "question": "Which Indigenous groups are identified with Jekyll Island's early history?",
+    "answer": "The Guale and later the Timucua."
+  },
+  {
+    "id": 22,
+    "category": "Geography",
+    "question": "Which rivers meet at Rome, Georgia?",
+    "answer": "The Etowah and Oostanaula form the Coosa River."
+  },
+  {
+    "id": 23,
+    "category": "Geography",
+    "question": "What distinction does Columbus hold for whitewater rafting?",
+    "answer": "It has the world's longest urban whitewater rafting course: a 2.5-mile stretch."
+  },
+  {
+    "id": 24,
+    "category": "Geography",
+    "question": "Name five Corps-managed lakes in Georgia.",
+    "answer": "Lake Lanier, Lake Allatoona, Lake Hartwell, West Point Lake, and Richard B. Russell Lake."
+  },
+  {
+    "id": 25,
+    "category": "Geography",
+    "question": "Which river originates in the Okefenokee Swamp and flows into Florida?",
+    "answer": "The Suwannee River."
+  },
+  {
+    "id": 26,
+    "category": "Geography",
+    "question": "What are Georgia's seven natural wonders?",
+    "answer": "Amicalola Falls, Okefenokee Swamp, Providence Canyon, Radium Springs, Stone Mountain, Tallulah Gorge, and Warm Springs."
+  },
+  {
+    "id": 27,
+    "category": "Geography",
+    "question": "How tall is Amicalola Falls?",
+    "answer": "729 feet; it is the tallest cascading waterfall east of the Mississippi River."
+  },
+  {
+    "id": 28,
+    "category": "Geography",
+    "question": "What does \"Amicalola\" mean?",
+    "answer": "\"Tumbling waters,\" from a Cherokee word."
+  },
+  {
+    "id": 29,
+    "category": "Geography",
+    "question": "What does \"Okefenokee\" mean?",
+    "answer": "\"Land of the Trembling Earth,\" referring to floating peat islands."
+  },
+  {
+    "id": 30,
+    "category": "Geography",
+    "question": "What is Radium Springs known for?",
+    "answer": "It is Georgia's largest natural spring."
+  },
+  {
+    "id": 31,
+    "category": "Geography",
+    "question": "What is Georgia's state bird and current state flower?",
+    "answer": "Brown Thrasher; Sweetbay Magnolia."
+  },
+  {
+    "id": 32,
+    "category": "Geography",
+    "question": "What were Georgia's former state flower and current state tree?",
+    "answer": "Cherokee Rose was the former flower; Live Oak is the state tree."
+  },
+  {
+    "id": 33,
+    "category": "Geography",
+    "question": "What are Georgia's state fruit and state crop?",
+    "answer": "Peach and peanut."
+  },
+  {
+    "id": 34,
+    "category": "Geography",
+    "question": "What are Georgia's state fish, fossil, insect, and reptile?",
+    "answer": "Largemouth Bass, Shark Tooth, Honeybee, and Gopher Tortoise."
+  },
+  {
+    "id": 35,
+    "category": "Geography",
+    "question": "What is Georgia's official state song?",
+    "answer": "\"Georgia on My Mind,\" adopted in 1979."
+  },
+  {
+    "id": 36,
+    "category": "Geography",
+    "question": "What is Georgia's state motto?",
+    "answer": "\"Wisdom, Justice, and Moderation.\""
+  },
+  {
+    "id": 37,
+    "category": "Geography",
+    "question": "What do the three columns on Georgia's Great Seal represent?",
+    "answer": "The three branches: Legislative (Wisdom), Judicial (Justice), and Executive (Moderation)."
+  },
+  {
+    "id": 38,
+    "category": "Geography",
+    "question": "When was Georgia's current state flag adopted, and what do its 13 stars mean?",
+    "answer": "May 8, 2003; the stars represent Georgia's place among the Original 13 Colonies."
+  },
+  {
+    "id": 39,
+    "category": "Geography",
+    "question": "Who popularized the Vidalia onion, and where may it be grown?",
+    "answer": "Farmer Moses Coleman; only in 13 designated counties and portions of seven others in Georgia."
+  },
+  {
+    "id": 40,
+    "category": "History & Culture",
+    "question": "Who founded the Georgia colony, and when?",
+    "answer": "James Edward Oglethorpe, in February 1733."
+  },
+  {
+    "id": 41,
+    "category": "History & Culture",
+    "question": "Where did Oglethorpe establish the colony?",
+    "answer": "At Yamacraw Bluff."
+  },
+  {
+    "id": 42,
+    "category": "History & Culture",
+    "question": "What was Georgia's first capital and oldest city?",
+    "answer": "Savannah."
+  },
+  {
+    "id": 43,
+    "category": "History & Culture",
+    "question": "Georgia was named in honor of whom?",
+    "answer": "King George II of England."
+  },
+  {
+    "id": 44,
+    "category": "History & Culture",
+    "question": "When did Georgia become the fourth state?",
+    "answer": "January 2, 1788, when it ratified the U.S. Constitution."
+  },
+  {
+    "id": 45,
+    "category": "History & Culture",
+    "question": "What were Atlanta's earlier names?",
+    "answer": "Terminus, then Marthasville, before Atlanta."
+  },
+  {
+    "id": 46,
+    "category": "History & Culture",
+    "question": "Why was the settlement that became Atlanta first called Terminus?",
+    "answer": "It was the southern endpoint of the Western & Atlantic Railroad."
+  },
+  {
+    "id": 47,
+    "category": "History & Culture",
+    "question": "When did Atlanta become Georgia's permanent capital?",
+    "answer": "1868."
+  },
+  {
+    "id": 48,
+    "category": "History & Culture",
+    "question": "Which city became Georgia's second-oldest city and served as capital?",
+    "answer": "Augusta."
+  },
+  {
+    "id": 49,
+    "category": "History & Culture",
+    "question": "What were Georgia's earlier capital cities after Savannah?",
+    "answer": "Augusta, Louisville, and Milledgeville, before Atlanta."
+  },
+  {
+    "id": 50,
+    "category": "History & Culture",
+    "question": "Who were Georgia's three signers of the Declaration of Independence?",
+    "answer": "Button Gwinnett, Lyman Hall, and George Walton."
+  },
+  {
+    "id": 51,
+    "category": "History & Culture",
+    "question": "Where is the Signers Monument honoring Georgia's Declaration signers?",
+    "answer": "Augusta."
+  },
+  {
+    "id": 52,
+    "category": "History & Culture",
+    "question": "Which president was born and raised in Plains, Georgia?",
+    "answer": "Jimmy Carter, the 39th president."
+  },
+  {
+    "id": 53,
+    "category": "History & Culture",
+    "question": "What is the Carter Center's mission?",
+    "answer": "Advancing human rights, alleviating suffering, promoting peace, and supporting democratic institutions."
+  },
+  {
+    "id": 54,
+    "category": "History & Culture",
+    "question": "Which president spent nearly 13 years of childhood in Augusta?",
+    "answer": "Woodrow Wilson, the 28th president."
+  },
+  {
+    "id": 55,
+    "category": "History & Culture",
+    "question": "Why was Franklin D. Roosevelt connected to Warm Springs?",
+    "answer": "He sought relief from polio effects; the mineral waters helped his mobility and well-being."
+  },
+  {
+    "id": 56,
+    "category": "History & Culture",
+    "question": "What is the Little White House, and where is it?",
+    "answer": "FDR's recuperative home in Warm Springs, built in 1932."
+  },
+  {
+    "id": 57,
+    "category": "History & Culture",
+    "question": "What Georgia connection did Theodore Roosevelt have through his mother?",
+    "answer": "His mother, Mittie Bulloch Roosevelt, was raised at Bulloch Hall in Roswell."
+  },
+  {
+    "id": 58,
+    "category": "History & Culture",
+    "question": "Who founded the Girl Scouts of the USA?",
+    "answer": "Juliette Gordon Low, born in Savannah."
+  },
+  {
+    "id": 59,
+    "category": "History & Culture",
+    "question": "Who wrote Gone with the Wind?",
+    "answer": "Margaret Mitchell, an Atlanta native; it was first published in 1936."
+  },
+  {
+    "id": 60,
+    "category": "History & Culture",
+    "question": "Which Georgia-born writer authored The Color Purple?",
+    "answer": "Alice Walker, from Eatonton."
+  },
+  {
+    "id": 61,
+    "category": "History & Culture",
+    "question": "Who was the best-known leader of the Civil Rights Movement born in Atlanta?",
+    "answer": "Dr. Martin Luther King, Jr."
+  },
+  {
+    "id": 62,
+    "category": "History & Culture",
+    "question": "What organization did Dr. Martin Luther King Jr. co-found and lead?",
+    "answer": "The Southern Christian Leadership Conference (SCLC), headquartered in Atlanta."
+  },
+  {
+    "id": 63,
+    "category": "History & Culture",
+    "question": "Where can visitors explore Dr. King's legacy in Atlanta?",
+    "answer": "Martin Luther King, Jr. National Historical Park, including his birth home and Ebenezer Baptist Church."
+  },
+  {
+    "id": 64,
+    "category": "History & Culture",
+    "question": "Who were two other Georgia-connected civil rights leaders discussed in the manual?",
+    "answer": "John Lewis and Andrew Young."
+  },
+  {
+    "id": 65,
+    "category": "History & Culture",
+    "question": "Who invented Coca-Cola, and where was he born?",
+    "answer": "Dr. John Stith Pemberton, born in Knoxville, Georgia."
+  },
+  {
+    "id": 66,
+    "category": "History & Culture",
+    "question": "Who helped build Coca-Cola into a globally recognized brand?",
+    "answer": "Atlanta businessman Asa Candler."
+  },
+  {
+    "id": 67,
+    "category": "History & Culture",
+    "question": "Which Georgian broke Major League Baseball's color barrier in 1947?",
+    "answer": "Jackie Robinson, born in Cairo, Georgia."
+  },
+  {
+    "id": 68,
+    "category": "History & Culture",
+    "question": "Where was Herschel Walker playing when he won the 1982 Heisman Trophy?",
+    "answer": "At the University of Georgia."
+  },
+  {
+    "id": 69,
+    "category": "History & Culture",
+    "question": "Where was Chick-fil-A founded, and by whom?",
+    "answer": "In the Atlanta area by S. Truett Cathy."
+  },
+  {
+    "id": 70,
+    "category": "History & Culture",
+    "question": "Where and when was Waffle House founded?",
+    "answer": "Avondale Estates, near Atlanta, in 1955."
+  },
+  {
+    "id": 71,
+    "category": "History & Culture",
+    "question": "What distinction does The Varsity hold?",
+    "answer": "It is the world's largest drive-in restaurant; it has served since 1928."
+  },
+  {
+    "id": 72,
+    "category": "History & Culture",
+    "question": "What was the historical role of The Pirates' House in Savannah?",
+    "answer": "An 18th-century tavern frequented by sailors and privateers."
+  },
+  {
+    "id": 73,
+    "category": "History & Culture",
+    "question": "What caused Georgia cotton production to decline sharply in the early 20th century?",
+    "answer": "Boll weevil infestations, compounded by falling crop prices during the Great Depression."
+  },
+  {
+    "id": 74,
+    "category": "History & Culture",
+    "question": "What is New Echota's significance?",
+    "answer": "It was the Cherokee Nation's capital from the 1820s until 1838."
+  },
+  {
+    "id": 75,
+    "category": "History & Culture",
+    "question": "What was the Trail of Tears?",
+    "answer": "The forced relocation of thousands of Cherokee people in the late 1830s."
+  },
+  {
+    "id": 76,
+    "category": "History & Culture",
+    "question": "Name three important Native American mound sites in Georgia.",
+    "answer": "Ocmulgee Mounds, Etowah Indian Mounds, and Kolomoki Mounds."
+  },
+  {
+    "id": 77,
+    "category": "History & Culture",
+    "question": "Where did Dr. Crawford Long perform the first surgery using anesthesia?",
+    "answer": "Jefferson, Georgia, in 1842."
+  },
+  {
+    "id": 78,
+    "category": "History & Culture",
+    "question": "Which Georgia town became a major Walking Dead filming destination?",
+    "answer": "Senoia."
+  },
+  {
+    "id": 79,
+    "category": "History & Culture",
+    "question": "Which city served as the primary downtown-square filming location for Stranger Things' fictional Hawkins?",
+    "answer": "Jackson, Georgia."
+  },
+  {
+    "id": 80,
+    "category": "History & Culture",
+    "question": "Name three major Georgia film studios mentioned in the manual.",
+    "answer": "Tyler Perry Studios, Trilith Studios, and Assembly Studios."
+  },
+  {
+    "id": 81,
+    "category": "History & Culture",
+    "question": "Which Georgia musicians are known as the \"Godfather of Soul,\" a Macon rock-and-roll pioneer, and an Albany-born genre-blender?",
+    "answer": "James Brown; Little Richard; Ray Charles."
+  },
+  {
+    "id": 82,
+    "category": "History & Culture",
+    "question": "Which band pioneered Southern rock in Macon?",
+    "answer": "The Allman Brothers Band."
+  },
+  {
+    "id": 83,
+    "category": "History & Culture",
+    "question": "Which Athens group helped put the city on the national music map?",
+    "answer": "The B-52s."
+  },
+  {
+    "id": 84,
+    "category": "History & Culture",
+    "question": "Which city hosts one of the largest St. Patrick's Day celebrations in the United States?",
+    "answer": "Savannah."
+  },
+  {
+    "id": 85,
+    "category": "History & Culture",
+    "question": "Where is the Georgia National Fair held, and when?",
+    "answer": "Perry, each October."
+  },
+  {
+    "id": 86,
+    "category": "History & Culture",
+    "question": "Where is Helen's long-running Oktoberfest held?",
+    "answer": "Helen, in the North Georgia mountains."
+  },
+  {
+    "id": 87,
+    "category": "History & Culture",
+    "question": "Where is the Sunbelt Ag Expo held?",
+    "answer": "Moultrie, in the fall."
+  },
+  {
+    "id": 88,
+    "category": "Attractions",
+    "question": "What is distinctive about Stone Mountain?",
+    "answer": "It is the world's largest exposed granite mass."
+  },
+  {
+    "id": 89,
+    "category": "Attractions",
+    "question": "What are two ways visitors can reach Stone Mountain's summit?",
+    "answer": "The mile-long Walk-Up Trail or the Summit Skyride."
+  },
+  {
+    "id": 90,
+    "category": "Attractions",
+    "question": "What distinction does the Georgia Aquarium hold in the manual?",
+    "answer": "It is the largest aquarium in the United States."
+  },
+  {
+    "id": 91,
+    "category": "Attractions",
+    "question": "What was the official motto of the 1996 Atlanta Summer Olympics?",
+    "answer": "\"The Celebration of the Century.\""
+  },
+  {
+    "id": 92,
+    "category": "Attractions",
+    "question": "What does the Cyclorama depict, and where is it housed?",
+    "answer": "A massive panoramic painting of the Battle of Atlanta; housed at the Atlanta History Center."
+  },
+  {
+    "id": 93,
+    "category": "Attractions",
+    "question": "How many Georgia State Parks and Historic Sites does the manual cite?",
+    "answer": "More than 60."
+  },
+  {
+    "id": 94,
+    "category": "Attractions",
+    "question": "What is Georgia's first state park?",
+    "answer": "Indian Springs State Park in Flovilla."
+  },
+  {
+    "id": 95,
+    "category": "Attractions",
+    "question": "Why is Providence Canyon sometimes called Georgia's Little Grand Canyon?",
+    "answer": "Erosion from poor farming practices in the 1800s created deep, colorful gullies."
+  },
+  {
+    "id": 96,
+    "category": "Attractions",
+    "question": "What rare plant blooms at Providence Canyon in midsummer?",
+    "answer": "The Plumleaf Azalea."
+  },
+  {
+    "id": 97,
+    "category": "Attractions",
+    "question": "What wildlife might visitors see at Okefenokee?",
+    "answer": "Alligators, wading birds, turtles, and black bears."
+  },
+  {
+    "id": 98,
+    "category": "Attractions",
+    "question": "Name two historic Georgia lighthouses.",
+    "answer": "Tybee Island Light Station and St. Simons Island Lighthouse."
+  },
+  {
+    "id": 99,
+    "category": "Attractions",
+    "question": "What happens at Babyland General Hospital?",
+    "answer": "Visitors can witness the \"birth\" of hand-sculpted Cabbage Patch Kids, created by Xavier Roberts."
+  },
+  {
+    "id": 100,
+    "category": "Attractions",
+    "question": "When did Six Flags Over Georgia open, and what do its six themed flags represent?",
+    "answer": "1967; Spain, France, Great Britain, the United States, the Confederate States, and Georgia."
+  },
+  {
+    "id": 101,
+    "category": "Attractions",
+    "question": "What is Helen known for?",
+    "answer": "Bavarian-style alpine architecture, German-inspired dining, tubing, and mountain attractions."
+  },
+  {
+    "id": 102,
+    "category": "Attractions",
+    "question": "What does Chehaw Park & Zoo in Albany offer beyond its zoo?",
+    "answer": "Trails, biking, playgrounds, camping, and picnic facilities."
+  },
+  {
+    "id": 103,
+    "category": "Attractions",
+    "question": "How much water does Radium Springs produce per minute, according to the manual?",
+    "answer": "About 70,000 gallons per minute, at roughly 68°F year-round."
+  },
+  {
+    "id": 104,
+    "category": "Attractions",
+    "question": "What three experiences are combined at Wild Adventures in Valdosta?",
+    "answer": "Theme park, water park, and animal park."
+  },
+  {
+    "id": 105,
+    "category": "Attractions",
+    "question": "Since when has Augusta National hosted the Masters Tournament?",
+    "answer": "Annually since 1934; the course opened for play in 1932."
+  },
+  {
+    "id": 106,
+    "category": "Attractions",
+    "question": "What makes the Masters unique among golf's four major championships?",
+    "answer": "It is the only major played each year at the same course."
+  },
+  {
+    "id": 107,
+    "category": "Attractions",
+    "question": "What is the \"World's Largest Peanut,\" and where is it?",
+    "answer": "A 33-foot roadside monument in Ashburn along I-75."
+  },
+  {
+    "id": 108,
+    "category": "Attractions",
+    "question": "What is \"The Big Chicken\" in Marietta?",
+    "answer": "A 56-foot steel chicken-shaped landmark that serves as a navigation reference."
+  },
+  {
+    "id": 109,
+    "category": "Attractions",
+    "question": "What is unusual about Athens' \"Tree That Owns Itself\"?",
+    "answer": "Local legend says it legally owns itself and the eight feet of land around it."
+  },
+  {
+    "id": 110,
+    "category": "Attractions",
+    "question": "What is in Columbus' Lunchbox Museum?",
+    "answer": "More than 3,500 vintage metal lunchboxes and thermoses."
+  },
+  {
+    "id": 111,
+    "category": "Attractions",
+    "question": "How should a travel counselor use attraction knowledge?",
+    "answer": "Match interests, suggest alternatives, balance travel time, and turn stops into meaningful journeys."
+  },
+  {
+    "id": 112,
+    "category": "Economic Impact",
+    "question": "How many visitors came to Georgia in 2025, according to the manual?",
+    "answer": "175.6 million domestic and international visitors."
+  },
+  {
+    "id": 113,
+    "category": "Economic Impact",
+    "question": "How much did visitors spend in Georgia in 2025?",
+    "answer": "$46.2 billion."
+  },
+  {
+    "id": 114,
+    "category": "Economic Impact",
+    "question": "How many jobs did tourism support in Georgia in 2025?",
+    "answer": "473,837 direct, indirect, and induced jobs — about 1 in every 15 jobs."
+  },
+  {
+    "id": 115,
+    "category": "Economic Impact",
+    "question": "How much state and local tax revenue did visitor spending generate in 2025?",
+    "answer": "$5.3 billion, saving each household nearly $1,300 in annual taxes on average."
+  },
+  {
+    "id": 116,
+    "category": "Economic Impact",
+    "question": "What was Georgia's total tourism-related economic impact in 2025?",
+    "answer": "$84.1 billion in overall economic activity."
+  },
+  {
+    "id": 117,
+    "category": "Economic Impact",
+    "question": "What were Georgia's 2025 national rankings for overnight visitation and day trips?",
+    "answer": "No. 5 for domestic overnight visitation; No. 7 for domestic day trips."
+  },
+  {
+    "id": 118,
+    "category": "Economic Impact",
+    "question": "How do Welcome Centers influence tourism's economic impact?",
+    "answer": "They encourage longer stays and deeper exploration through relevant recommendations, directing spending to local businesses."
+  },
+  {
+    "id": 119,
+    "category": "Economic Impact",
+    "question": "What public services can visitor-generated taxes help fund?",
+    "answer": "Schools, road maintenance, parks, emergency services, attractions, and community assets."
+  },
+  {
+    "id": 120,
+    "category": "Directional Information",
+    "question": "What is the major north–south interstate through Georgia?",
+    "answer": "I-75."
+  },
+  {
+    "id": 121,
+    "category": "Directional Information",
+    "question": "Which interstate runs east–west across Georgia?",
+    "answer": "I-20."
+  },
+  {
+    "id": 122,
+    "category": "Directional Information",
+    "question": "Which interstate connects Atlanta with the northeast toward South Carolina?",
+    "answer": "I-85."
+  },
+  {
+    "id": 123,
+    "category": "Directional Information",
+    "question": "What is the Downtown Connector?",
+    "answer": "The shared stretch where I-75 and I-85 merge through downtown Atlanta."
+  },
+  {
+    "id": 124,
+    "category": "Directional Information",
+    "question": "What is I-285 commonly called?",
+    "answer": "The Perimeter; it forms a loop around metro Atlanta."
+  },
+  {
+    "id": 125,
+    "category": "Directional Information",
+    "question": "What does I-185 connect?",
+    "answer": "I-85 near LaGrange with Columbus and nearby Fort Benning."
+  },
+  {
+    "id": 126,
+    "category": "Directional Information",
+    "question": "Which U.S. highway parallels I-75 through much of Georgia?",
+    "answer": "U.S. Highway 41."
+  },
+  {
+    "id": 127,
+    "category": "Directional Information",
+    "question": "Which U.S. highway runs north–south through western Georgia?",
+    "answer": "U.S. Highway 27."
+  },
+  {
+    "id": 128,
+    "category": "Directional Information",
+    "question": "Which U.S. highway passes through Athens, Madison, and Milledgeville?",
+    "answer": "U.S. Highway 441."
+  },
+  {
+    "id": 129,
+    "category": "Directional Information",
+    "question": "What does Georgia State Route 400 connect?",
+    "answer": "Atlanta with North Georgia mountain communities and recreation areas."
+  },
+  {
+    "id": 130,
+    "category": "Directional Information",
+    "question": "In which directions do Georgia mile markers and exit numbers increase?",
+    "answer": "Northbound and eastbound; they decrease southbound and westbound."
+  },
+  {
+    "id": 131,
+    "category": "Directional Information",
+    "question": "What are Georgia Express Lanes?",
+    "answer": "Optional toll lanes using variable pricing to maintain free-flowing traffic during peak periods."
+  },
+  {
+    "id": 132,
+    "category": "Directional Information",
+    "question": "Where are Georgia Express Lanes operating, according to the manual?",
+    "answer": "Along portions of I-75 and I-85."
+  },
+  {
+    "id": 133,
+    "category": "Directional Information",
+    "question": "Who may use Georgia HOV lanes?",
+    "answer": "Vehicles with 2+ occupants, emergency vehicles, motorcycles, buses, and properly licensed alternative-fuel vehicles with an AF plate."
+  },
+  {
+    "id": 134,
+    "category": "Directional Information",
+    "question": "On which Interstates are HOV lanes located?",
+    "answer": "I-20, I-75, and I-85."
+  },
+  {
+    "id": 135,
+    "category": "Directional Information",
+    "question": "What should good spoken directions include?",
+    "answer": "Logical steps, recognizable landmarks, and a check that the visitor understands."
+  },
+  {
+    "id": 136,
+    "category": "Directional Information",
+    "question": "Why give realistic travel-time estimates as well as mileage?",
+    "answer": "Georgia is large, and travel between regions can take several hours."
+  },
+  {
+    "id": 137,
+    "category": "Directional Information",
+    "question": "What does CHAMP provide, and where?",
+    "answer": "Roadside assistance on Georgia Interstates outside metro Atlanta, except I-59 and I-24."
+  },
+  {
+    "id": 138,
+    "category": "Directional Information",
+    "question": "What do HEROs do?",
+    "answer": "Provide roadside assistance on metro Atlanta Interstates."
+  },
+  {
+    "id": 139,
+    "category": "Directional Information",
+    "question": "What phone number provides Georgia traffic, road-condition, closure, and roadside-assistance information?",
+    "answer": "Dial 511."
+  },
+  {
+    "id": 140,
+    "category": "Traveler Safety",
+    "question": "Who should know emergency procedures at a Visitor Information Center?",
+    "answer": "All staff, including maintenance, custodial, housekeeping, and customer-service employees."
+  },
+  {
+    "id": 141,
+    "category": "Traveler Safety",
+    "question": "What must motorists do when an emergency vehicle is stopped with flashing lights?",
+    "answer": "Move over one lane when possible, or slow down if moving over is unsafe."
+  },
+  {
+    "id": 142,
+    "category": "Traveler Safety",
+    "question": "What is Georgia's rule about texting while driving?",
+    "answer": "Texting while driving is prohibited."
+  },
+  {
+    "id": 143,
+    "category": "Traveler Safety",
+    "question": "What happens to speeding fines in active work zones?",
+    "answer": "They are doubled."
+  },
+  {
+    "id": 144,
+    "category": "Traveler Safety",
+    "question": "Who must wear seatbelts under the rule described in the manual?",
+    "answer": "Drivers and front-seat passengers."
+  },
+  {
+    "id": 145,
+    "category": "Traveler Safety",
+    "question": "What helmet rule applies to motorcycle riders?",
+    "answer": "Motorcycle riders are required to wear helmets."
+  },
+  {
+    "id": 146,
+    "category": "Traveler Safety",
+    "question": "When must motorists use headlights in rain?",
+    "answer": "During rain, even in daylight."
+  },
+  {
+    "id": 147,
+    "category": "Traveler Safety",
+    "question": "What should travelers do with valuables in parked vehicles?",
+    "answer": "Keep valuables out of sight, even where security is present."
+  },
+  {
+    "id": 148,
+    "category": "Traveler Safety",
+    "question": "How can motorists contact the Georgia State Patrol from a cell phone?",
+    "answer": "Dial *GSP."
+  },
+  {
+    "id": 149,
+    "category": "Traveler Safety",
+    "question": "What is the safest advice if a vehicle breaks down and the traveler has no cell phone?",
+    "answer": "Stay inside with doors locked, crack a window slightly, and ask anyone stopping to contact law enforcement."
+  },
+  {
+    "id": 150,
+    "category": "Customer Service & Resources",
+    "question": "What qualities should guide every visitor interaction?",
+    "answer": "Patience, empathy, professionalism, respect, and accurate information."
+  },
+  {
+    "id": 151,
+    "category": "Customer Service & Resources",
+    "question": "How should staff manage visitor expectations?",
+    "answer": "Give clear, realistic information sincerely; offer a calm explanation or genuine apology when appropriate."
+  },
+  {
+    "id": 152,
+    "category": "Customer Service & Resources",
+    "question": "What should staff do when several visitors arrive at once?",
+    "answer": "Acknowledge each visitor and assure them assistance will be provided shortly."
+  },
+  {
+    "id": 153,
+    "category": "Customer Service & Resources",
+    "question": "How should staff serve visitors from different backgrounds?",
+    "answer": "Provide courteous, unbiased, respectful service to everyone."
+  },
+  {
+    "id": 154,
+    "category": "Customer Service & Resources",
+    "question": "How can staff assist visitors with hearing impairments?",
+    "answer": "Speak clearly, maintain eye contact, and offer written communication when needed."
+  },
+  {
+    "id": 155,
+    "category": "Customer Service & Resources",
+    "question": "Do service animals need official identification or a harness?",
+    "answer": "No. Official identification or harnesses are not required; accommodate service animals according to policy."
+  },
+  {
+    "id": 156,
+    "category": "Customer Service & Resources",
+    "question": "How should staff respond to an upset or overwhelmed visitor?",
+    "answer": "Show compassion; offer reassurance, a quiet moment, or a tissue to help de-escalate."
+  },
+  {
+    "id": 157,
+    "category": "Customer Service & Resources",
+    "question": "What lodging options are available in Georgia state parks?",
+    "answer": "Camping plus cabins, yurts, and lodges at select locations."
+  },
+  {
+    "id": 158,
+    "category": "Customer Service & Resources",
+    "question": "What makes bed-and-breakfasts and inns appealing to some travelers?",
+    "answer": "Personalized service and stays reflecting local history, culture, or outdoor experiences."
+  },
+  {
+    "id": 159,
+    "category": "Customer Service & Resources",
+    "question": "What is Georgia's official tourism website?",
+    "answer": "ExploreGeorgia.org."
+  },
+  {
+    "id": 160,
+    "category": "Customer Service & Resources",
+    "question": "What is the Georgia tourism office phone number listed in the manual?",
+    "answer": "1-800-VISIT-GA (1-800-814-1512)."
+  },
+  {
+    "id": 161,
+    "category": "Customer Service & Resources",
+    "question": "Which time zone does all of Georgia use?",
+    "answer": "Eastern Time Zone."
+  },
+  {
+    "id": 162,
+    "category": "Customer Service & Resources",
+    "question": "Which agency coordinates statewide tourism marketing?",
+    "answer": "Georgia Department of Economic Development (GDEcD)."
+  },
+  {
+    "id": 163,
+    "category": "Customer Service & Resources",
+    "question": "What is the purpose of the annual Explore Georgia Travel Guide?",
+    "answer": "It highlights major destinations, seasonal themes, and travel inspiration."
+  }
+]

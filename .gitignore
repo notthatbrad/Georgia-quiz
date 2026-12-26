@@ -1,0 +1,7 @@
+# Raw scanned PDFs and source images
+*.pdf
+scans/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

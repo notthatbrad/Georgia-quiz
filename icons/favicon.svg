@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#11341f"/>
+  <!-- Peach body -->
+  <circle cx="57" cy="72" r="28" fill="#df7468"/>
+  <circle cx="71" cy="72" r="28" fill="#df7468"/>
+  <path d="M64 46 C49 46, 36 58, 36 74 C36 92, 52 103, 64 103 C76 103, 92 92, 92 74 C92 58, 79 46, 64 46 Z" fill="#df7468"/>
+  <!-- Soft warm highlight -->
+  <ellipse cx="50" cy="64" rx="8" ry="12" transform="rotate(20 50 64)" fill="#ee907b" opacity="0.65"/>
+  <!-- Center crease -->
+  <path d="M64 48 C62 60, 62 72, 64 84" stroke="#aa483e" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.45"/>
+  <!-- Stem -->
+  <path d="M64 48 C64 40, 66 34, 70 29" stroke="#5d3f2e" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <!-- Leaves -->
+  <path d="M64 42 C72 28, 86 24, 96 27 C91 39, 78 46, 64 42 Z" fill="#6aa442"/>
+  <path d="M62 42 C54 32, 42 30, 34 34 C40 44, 52 47, 62 42 Z" fill="#235d39"/>
+</svg>

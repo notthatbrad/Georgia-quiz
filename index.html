@@ -3,37 +3,34 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Interactive flashcards for Georgia geography, history, culture, attractions, and traveler safety." />
-    <title>Georgia Study — Flashcards</title>
+    <meta name="description" content="Unofficial personal flashcard deck for Georgia geography, history, culture, attractions, and traveler safety." />
+    <title>Georgia Study</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <header class="site-header">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
-              <circle cx="18" cy="20" r="11" fill="var(--accent)" />
-              <path d="M18 9c0-3 2.5-5 5.5-5-1 3.5-3 5-5.5 5Z" fill="var(--primary)" />
-              <path d="M18 9c-1.5-2.5-4-3.5-6-3 1.5 2.5 3.5 3.5 6 3Z" fill="var(--primary-soft)" />
-              <path d="M13 18.5c1.5-2.5 4.2-4 7-3.5" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" />
-            </svg>
-          </span>
-          <div>
-            <h1 class="brand-title">Georgia Study</h1>
-            <p class="brand-subtitle">Flashcards &amp; Deck Verification</p>
-          </div>
-        </div>
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <h1 class="brand-title">Georgia Study</h1>
 
-        <div class="header-stats">
-          <div class="stat-pill" id="mastery-pill" aria-live="polite">
-            <span class="stat-dot" aria-hidden="true"></span>
-            <span id="mastery-text">0 / 0 mastered</span>
-          </div>
-          <div class="stat-pill streak-pill" id="streak-pill" title="Current / Best streak">
-            <span aria-hidden="true">🔥</span>
-            <span id="streak-text">0</span>
-          </div>
+        <div class="top-bar-actions">
+          <span class="mastery-chip" id="mastery-text" aria-live="polite">0/0</span>
+
+          <button
+            type="button"
+            class="bar-btn"
+            id="filters-toggle"
+            aria-expanded="false"
+            aria-controls="filters-drawer"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="7" y1="12" x2="17" y2="12" />
+              <line x1="10" y1="18" x2="14" y2="18" />
+            </svg>
+            <span>Filters</span>
+            <span class="filter-dot" id="filter-dot" aria-hidden="true" hidden></span>
+          </button>
+
           <button
             type="button"
             class="icon-btn"
@@ -41,199 +38,209 @@
             aria-label="Switch to dark mode"
             title="Toggle light/dark theme"
           >
-            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4" />
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
             </svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
             </svg>
           </button>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <main class="main-content">
-        <div id="load-error" class="error-banner" role="alert" hidden>
-          <h2>Could not load flashcards</h2>
-          <p id="load-error-message">Make sure <code>cards.json</code> is alongside <code>index.html</code> and served over HTTP (not opened directly as a <code>file://</code> URL).</p>
+    <div class="app-shell">
+      <div id="load-error" class="error-banner" role="alert" hidden>
+        <h2>Could not load flashcards</h2>
+        <p id="load-error-message">Make sure <code>cards.json</code> is alongside <code>index.html</code> and served over HTTP.</p>
+      </div>
+
+      <section class="filters-drawer" id="filters-drawer" aria-label="Deck filters and progress" hidden>
+        <div class="drawer-header">
+          <h2 class="drawer-title">Deck &amp; Filters</h2>
+          <button type="button" class="drawer-close" id="filters-close" aria-label="Close filters">Done</button>
         </div>
 
-        <section class="controls-panel" aria-label="Deck filters and controls">
-          <div class="category-scroll" role="tablist" aria-label="Categories" id="category-chips"></div>
+        <div class="drawer-group">
+          <p class="drawer-label">Category</p>
+          <div class="chip-grid" role="tablist" aria-label="Categories" id="category-chips"></div>
+        </div>
 
-          <div class="controls-row">
-            <div class="segmented" role="group" aria-label="Queue filter" id="queue-filters">
-              <button type="button" class="seg-btn active" data-queue="all">
-                All <span class="seg-count" id="count-all">0</span>
-              </button>
-              <button type="button" class="seg-btn" data-queue="unseen">
-                Unseen <span class="seg-count" id="count-unseen">0</span>
-              </button>
-              <button type="button" class="seg-btn" data-queue="review">
-                Study Again <span class="seg-count" id="count-review">0</span>
-              </button>
-              <button type="button" class="seg-btn" data-queue="mastered">
-                Mastered <span class="seg-count" id="count-mastered">0</span>
-              </button>
-            </div>
-
-            <div class="utility-controls">
-              <button
-                type="button"
-                class="toggle-btn"
-                id="order-toggle"
-                aria-pressed="false"
-                title="Toggle between In Order (1–163) and Shuffle (shortcut: S)"
-              >
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="16 3 21 3 21 8" />
-                  <line x1="4" y1="20" x2="21" y2="3" />
-                  <polyline points="21 16 21 21 16 21" />
-                  <line x1="15" y1="15" x2="21" y2="21" />
-                  <line x1="4" y1="4" x2="9" y2="9" />
-                </svg>
-                <span id="order-label">In Order</span>
-              </button>
-
-              <form class="jump-form" id="jump-form" aria-label="Jump to card number">
-                <label for="jump-input" class="visually-hidden">Jump to card number</label>
-                <input
-                  type="number"
-                  id="jump-input"
-                  min="1"
-                  max="163"
-                  inputmode="numeric"
-                  placeholder="Card #"
-                  autocomplete="off"
-                />
-                <button type="submit" class="jump-btn">Go</button>
-              </form>
-            </div>
+        <div class="drawer-group">
+          <p class="drawer-label">Queue</p>
+          <div class="segmented" role="group" aria-label="Queue filter" id="queue-filters">
+            <button type="button" class="seg-btn active" data-queue="all">
+              All <span class="seg-count" id="count-all">0</span>
+            </button>
+            <button type="button" class="seg-btn" data-queue="unseen">
+              Unseen <span class="seg-count" id="count-unseen">0</span>
+            </button>
+            <button type="button" class="seg-btn" data-queue="review">
+              Study Again <span class="seg-count" id="count-review">0</span>
+            </button>
+            <button type="button" class="seg-btn" data-queue="mastered">
+              Got It <span class="seg-count" id="count-mastered">0</span>
+            </button>
           </div>
-        </section>
+        </div>
 
-        <section class="stage-section" aria-label="Flashcard study area">
-          <div class="progress-meta">
-            <span id="deck-position">Loading deck…</span>
-            <span id="deck-filter-summary"></span>
-          </div>
-          <div class="progress-track" aria-hidden="true">
-            <div class="progress-fill" id="deck-progress-fill" style="width: 0%"></div>
-          </div>
+        <div class="drawer-group drawer-utility-row">
+          <button
+            type="button"
+            class="toggle-btn"
+            id="order-toggle"
+            aria-pressed="false"
+            title="Toggle between In Order and Shuffled (shortcut: S)"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8" />
+              <line x1="4" y1="20" x2="21" y2="3" />
+              <polyline points="21 16 21 21 16 21" />
+              <line x1="15" y1="15" x2="21" y2="21" />
+              <line x1="4" y1="4" x2="9" y2="9" />
+            </svg>
+            <span id="order-label">In Order</span>
+          </button>
 
-          <div id="card-area">
-            <div
-              class="flashcard"
-              id="flashcard"
-              role="button"
-              tabindex="0"
-              aria-pressed="false"
-              aria-label="Flashcard — tap or press Space to flip"
-            >
-              <div class="card-inner">
-                <div class="card-face card-front">
-                  <div class="card-header">
-                    <span class="category-badge" id="front-category">—</span>
-                    <div class="card-badges">
-                      <span class="card-id-badge" id="front-card-id">Card —</span>
-                      <span class="status-badge status-new" id="front-status">New</span>
-                    </div>
-                  </div>
-                  <div class="card-body">
-                    <p class="side-label">QUESTION</p>
-                    <p class="card-text" id="front-text">Loading…</p>
-                  </div>
-                  <div class="card-footer">
-                    <span class="flip-hint">Tap or press <kbd>Space</kbd> to reveal answer</span>
+          <form class="jump-form" id="jump-form" aria-label="Jump to card number">
+            <label for="jump-input" class="visually-hidden">Jump to card number</label>
+            <input
+              type="number"
+              id="jump-input"
+              min="1"
+              max="163"
+              inputmode="numeric"
+              placeholder="Jump to #"
+              autocomplete="off"
+            />
+            <button type="submit" class="jump-btn">Go</button>
+          </form>
+        </div>
+
+        <div class="drawer-group">
+          <div class="breakdown-head">
+            <p class="drawer-label">Progress by Category</p>
+            <span class="streak-note">Best streak: <strong id="best-streak">0</strong></span>
+          </div>
+          <div class="breakdown-grid" id="breakdown-grid"></div>
+        </div>
+
+        <div class="drawer-footer">
+          <button type="button" class="danger-link-btn" id="reset-btn">Reset Progress</button>
+        </div>
+      </section>
+
+      <main class="stage-section" aria-label="Flashcard study area">
+        <div class="progress-meta">
+          <span class="position-label" id="deck-position">Loading…</span>
+          <div class="meta-right">
+            <button type="button" class="summary-link" id="deck-filter-summary" title="Open filters"></button>
+            <span class="streak-pill" id="streak-pill" title="Current streak">
+              <span aria-hidden="true">🔥</span>
+              <span id="streak-text">0</span>
+            </span>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="deck-progress-fill" style="width: 0%"></div>
+        </div>
+
+        <div id="card-area">
+          <div
+            class="flashcard"
+            id="flashcard"
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+            aria-label="Flashcard — tap or press Space to flip"
+          >
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <div class="card-header">
+                  <span class="category-badge" id="front-category">—</span>
+                  <div class="card-badges">
+                    <span class="card-id-badge" id="front-card-id">#—</span>
+                    <span class="status-badge status-new" id="front-status">New</span>
                   </div>
                 </div>
+                <div class="card-body">
+                  <p class="side-label">QUESTION</p>
+                  <p class="card-text" id="front-text">Loading…</p>
+                </div>
+                <div class="card-footer">
+                  <span class="flip-hint">Tap to reveal answer</span>
+                </div>
+              </div>
 
-                <div class="card-face card-back">
-                  <div class="card-header">
-                    <span class="category-badge" id="back-category">—</span>
-                    <div class="card-badges">
-                      <span class="card-id-badge" id="back-card-id">Card —</span>
-                      <span class="status-badge status-answer">Answer</span>
-                    </div>
+              <div class="card-face card-back">
+                <div class="card-header">
+                  <span class="category-badge" id="back-category">—</span>
+                  <div class="card-badges">
+                    <span class="card-id-badge" id="back-card-id">#—</span>
+                    <span class="status-badge status-answer">Answer</span>
                   </div>
-                  <div class="card-body">
-                    <p class="side-label">ANSWER</p>
-                    <p class="card-text answer-text" id="back-text">—</p>
-                  </div>
-                  <div class="card-footer">
-                    <span class="flip-hint">Tap or press <kbd>Space</kbd> to flip back</span>
-                  </div>
+                </div>
+                <div class="card-body">
+                  <p class="side-label">ANSWER</p>
+                  <p class="card-text answer-text" id="back-text">—</p>
+                </div>
+                <div class="card-footer">
+                  <span class="flip-hint">Tap to flip back</span>
                 </div>
               </div>
             </div>
+          </div>
 
-            <div class="action-bar">
+          <div class="controls-area">
+            <div class="grade-buttons">
+              <button type="button" class="grade-btn grade-review" id="review-btn">
+                <span>Study Again</span>
+              </button>
+              <button type="button" class="grade-btn grade-mastered" id="mastered-btn">
+                <span>Got It</span>
+              </button>
+            </div>
+
+            <div class="nav-row">
               <button type="button" class="nav-btn" id="prev-btn" aria-label="Previous card">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="15 18 9 12 15 6" />
                 </svg>
                 <span>Prev</span>
               </button>
-
-              <div class="grade-buttons">
-                <button type="button" class="grade-btn grade-review" id="review-btn">
-                  <span>Study Again</span>
-                  <kbd class="btn-kbd">1</kbd>
-                </button>
-                <button type="button" class="grade-btn grade-mastered" id="mastered-btn">
-                  <span>Got It</span>
-                  <kbd class="btn-kbd">2</kbd>
-                </button>
-              </div>
-
               <button type="button" class="nav-btn" id="next-btn" aria-label="Next card">
                 <span>Next</span>
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="9 18 15 12 9 6" />
                 </svg>
               </button>
             </div>
           </div>
+        </div>
 
-          <div id="empty-state" class="state-card" hidden>
-            <div class="state-icon" id="empty-icon" aria-hidden="true">✨</div>
-            <h2 id="empty-title">Queue is empty</h2>
-            <p id="empty-message">There are no cards matching this filter right now.</p>
-            <div class="state-actions">
-              <button type="button" class="primary-btn" id="state-primary-btn">Show All Cards</button>
-              <button type="button" class="secondary-btn" id="state-secondary-btn" hidden>Review Study Again</button>
-            </div>
+        <div id="empty-state" class="state-card" hidden>
+          <div class="state-icon" id="empty-icon" aria-hidden="true">✨</div>
+          <h2 id="empty-title">Queue is empty</h2>
+          <p id="empty-message">There are no cards matching this filter right now.</p>
+          <div class="state-actions">
+            <button type="button" class="primary-btn" id="state-primary-btn">Show All Cards</button>
+            <button type="button" class="secondary-btn" id="state-secondary-btn" hidden>Review Study Again</button>
           </div>
-        </section>
-
-        <section class="breakdown-section" aria-label="Mastery breakdown by category">
-          <details class="breakdown-panel" open>
-            <summary class="breakdown-summary">
-              <span>Mastery by Category</span>
-              <span class="breakdown-hint" id="breakdown-hint">Click a category to filter</span>
-            </summary>
-            <div class="breakdown-body">
-              <div class="breakdown-grid" id="breakdown-grid"></div>
-              <div class="breakdown-footer">
-                <p class="storage-note">
-                  Progress is saved locally on this device. Best streak: <strong id="best-streak">0</strong>.
-                </p>
-                <button type="button" class="danger-link-btn" id="reset-btn">Reset Progress</button>
-              </div>
-            </div>
-          </details>
-        </section>
-
-        <footer class="site-footer">
-          <div class="shortcut-legend" aria-label="Keyboard shortcuts">
-            <span><kbd>Space</kbd> Flip</span>
-            <span><kbd>←</kbd> <kbd>→</kbd> Prev / Next</span>
-            <span><kbd>1</kbd> Study Again</span>
-            <span><kbd>2</kbd> Got It</span>
-            <span><kbd>S</kbd> Shuffle</span>
-          </div>
-        </footer>
+        </div>
       </main>
+
+      <footer class="site-footer">
+        <div class="shortcut-legend" aria-label="Keyboard shortcuts">
+          <span><kbd>Space</kbd> Flip</span>
+          <span><kbd>←</kbd> <kbd>→</kbd> Prev / Next</span>
+          <span><kbd>1</kbd> Study Again</span>
+          <span><kbd>2</kbd> Got It</span>
+          <span><kbd>S</kbd> Shuffle</span>
+          <span><kbd>F</kbd> Filters</span>
+        </div>
+        <p class="unofficial-note">Unofficial personal study deck · Progress saved on this device</p>
+      </footer>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

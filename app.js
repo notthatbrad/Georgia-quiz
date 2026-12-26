@@ -16,6 +16,7 @@
       queue: "all", // "all" | "unseen" | "review" | "mastered"
       shuffle: false,
     },
+    filtersOpen: false,
     sessionDeck: [],
     currentIndex: 0,
     isFlipped: false,
@@ -23,9 +24,17 @@
   };
 
   let toastTimer = null;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchMoved = false;
+  let suppressNextClick = false;
 
   const el = {
     masteryText: document.getElementById("mastery-text"),
+    filtersToggle: document.getElementById("filters-toggle"),
+    filtersClose: document.getElementById("filters-close"),
+    filtersDrawer: document.getElementById("filters-drawer"),
+    filterDot: document.getElementById("filter-dot"),
     streakText: document.getElementById("streak-text"),
     bestStreak: document.getElementById("best-streak"),
     themeToggle: document.getElementById("theme-toggle"),
@@ -128,6 +137,20 @@
     el.themeToggle.setAttribute("title", label);
   }
 
+  function setFiltersOpen(open) {
+    state.filtersOpen = open;
+    el.filtersDrawer.hidden = !open;
+    el.filtersToggle.setAttribute("aria-expanded", String(open));
+  }
+
+  function hasActiveFilter() {
+    return (
+      state.prefs.category !== "ALL" ||
+      state.prefs.queue !== "all" ||
+      state.prefs.shuffle
+    );
+  }
+
   function showToast(message) {
     el.toast.textContent = message;
     el.toast.hidden = false;
@@ -181,9 +204,10 @@
   function renderHeaderStats() {
     const total = state.cards.length;
     const mastered = state.cards.filter((c) => state.statuses[c.id] === "mastered").length;
-    el.masteryText.textContent = `${mastered} / ${total} mastered`;
+    el.masteryText.textContent = `${mastered}/${total}`;
     el.streakText.textContent = String(state.streak);
     el.bestStreak.textContent = String(state.bestStreak);
+    el.filterDot.hidden = !hasActiveFilter();
   }
 
   function renderCategoryChips() {
@@ -266,14 +290,17 @@
 
   function renderStage() {
     const deck = state.sessionDeck;
-    const catLabel = state.prefs.category === "ALL" ? "All Categories" : state.prefs.category;
+    const catLabel = state.prefs.category === "ALL" ? "All" : state.prefs.category;
     const queueLabels = {
-      all: "All",
+      all: "",
       unseen: "Unseen",
       review: "Study Again",
-      mastered: "Mastered",
+      mastered: "Got It",
     };
-    el.deckFilterSummary.textContent = `${catLabel} · ${queueLabels[state.prefs.queue]}`;
+    const parts = [catLabel];
+    if (queueLabels[state.prefs.queue]) parts.push(queueLabels[state.prefs.queue]);
+    if (state.prefs.shuffle) parts.push("Shuffled");
+    el.deckFilterSummary.textContent = parts.join(" · ");
 
     if (deck.length === 0) {
       el.cardArea.hidden = true;
@@ -285,13 +312,13 @@
         state.prefs.queue === "review"
           ? "No cards marked Study Again"
           : state.prefs.queue === "mastered"
-            ? "No mastered cards yet"
+            ? "No cards marked Got It yet"
             : state.prefs.queue === "unseen"
               ? "Every card here has been reviewed!"
               : "No cards match this filter";
       el.emptyMessage.textContent =
         state.prefs.queue === "review"
-          ? "Nice work! Everything in this category is either unseen or mastered."
+          ? "Nice work! Everything in this category is either unseen or marked Got It."
           : "Switch back to All Cards to keep studying.";
       el.statePrimaryBtn.textContent = "Show All Cards";
       el.statePrimaryBtn.onclick = () => {
@@ -307,7 +334,7 @@
     if (state.sessionCompleted) {
       el.cardArea.hidden = true;
       el.emptyState.hidden = false;
-      el.deckPosition.textContent = `Completed ${deck.length} of ${deck.length}`;
+      el.deckPosition.textContent = `Done · ${deck.length} cards`;
       el.deckProgressFill.style.width = "100%";
 
       const reviewCards = getFilteredCards(state.prefs.category, "review");
@@ -324,7 +351,7 @@
         renderAll();
       };
 
-      if (reviewCards.length > 0 && state.prefs.queue !== "all" || reviewCards.length > 0) {
+      if (reviewCards.length > 0) {
         el.stateSecondaryBtn.hidden = false;
         el.stateSecondaryBtn.textContent = `Review Study Again (${reviewCards.length})`;
         el.stateSecondaryBtn.onclick = () => {
@@ -351,15 +378,15 @@
 
     el.frontCategory.textContent = card.category;
     el.backCategory.textContent = card.category;
-    el.frontCardId.textContent = `Card #${card.id}`;
-    el.backCardId.textContent = `Card #${card.id}`;
+    el.frontCardId.textContent = `#${card.id}`;
+    el.backCardId.textContent = `#${card.id}`;
     el.frontText.textContent = card.question;
     el.backText.textContent = card.answer;
 
     el.frontStatus.className = "status-badge";
     if (status === "mastered") {
       el.frontStatus.classList.add("status-mastered");
-      el.frontStatus.textContent = "Mastered";
+      el.frontStatus.textContent = "Got It";
     } else if (status === "review") {
       el.frontStatus.classList.add("status-review");
       el.frontStatus.textContent = "Study Again";
@@ -386,6 +413,7 @@
   function goToIndex(index) {
     if (state.sessionDeck.length === 0) return;
     const clamped = Math.max(0, Math.min(state.sessionDeck.length - 1, index));
+    if (clamped === state.currentIndex && !state.sessionCompleted) return;
     state.currentIndex = clamped;
     state.sessionCompleted = false;
     setFlip(false);
@@ -427,13 +455,14 @@
     savePersistedState();
     rebuildSessionDeck();
     renderAll();
-    showToast(state.prefs.shuffle ? "Shuffled deck" : "Ordered 1 → " + state.cards.length);
+    showToast(state.prefs.shuffle ? "Shuffled deck" : `Ordered 1 → ${state.cards.length}`);
   }
 
-  function selectCategory(category) {
+  function selectCategory(category, closeDrawer = false) {
     state.prefs.category = category;
     savePersistedState();
     rebuildSessionDeck();
+    if (closeDrawer) setFiltersOpen(false);
     renderAll();
   }
 
@@ -459,16 +488,28 @@
       savePersistedState();
     });
 
+    el.filtersToggle.addEventListener("click", () => {
+      setFiltersOpen(!state.filtersOpen);
+    });
+
+    el.filtersClose.addEventListener("click", () => {
+      setFiltersOpen(false);
+    });
+
+    el.deckFilterSummary.addEventListener("click", () => {
+      setFiltersOpen(!state.filtersOpen);
+    });
+
     el.categoryChips.addEventListener("click", (event) => {
       const btn = event.target.closest(".chip");
       if (!btn) return;
-      selectCategory(btn.dataset.category);
+      selectCategory(btn.dataset.category, false);
     });
 
     el.breakdownGrid.addEventListener("click", (event) => {
       const btn = event.target.closest(".breakdown-item");
       if (!btn) return;
-      selectCategory(btn.dataset.category);
+      selectCategory(btn.dataset.category, true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
@@ -490,8 +531,7 @@
         return;
       }
 
-      // If card isn't in current session deck, widen filters to show it
-      let idx = state.sessionDeck.findIndex((c) => c.id === targetId);
+      const idx = state.sessionDeck.findIndex((c) => c.id === targetId);
       if (idx === -1) {
         state.prefs.category = "ALL";
         state.prefs.queue = "all";
@@ -505,11 +545,57 @@
 
       el.jumpInput.value = "";
       el.jumpInput.blur();
+      setFiltersOpen(false);
       renderAll();
       showToast(`Jumped to Card #${targetId}`);
     });
 
+    // Touch swipe left/right on card without breaking tap-to-flip
+    el.flashcard.addEventListener(
+      "touchstart",
+      (event) => {
+        if (event.touches.length !== 1) return;
+        touchStartX = event.touches[0].clientX;
+        touchStartY = event.touches[0].clientY;
+        touchMoved = false;
+      },
+      { passive: true }
+    );
+
+    el.flashcard.addEventListener(
+      "touchmove",
+      (event) => {
+        if (event.touches.length !== 1) return;
+        const dx = Math.abs(event.touches[0].clientX - touchStartX);
+        const dy = Math.abs(event.touches[0].clientY - touchStartY);
+        if (dx > 12 || dy > 12) touchMoved = true;
+      },
+      { passive: true }
+    );
+
+    el.flashcard.addEventListener(
+      "touchend",
+      (event) => {
+        if (!touchMoved || event.changedTouches.length !== 1) return;
+        const dx = event.changedTouches[0].clientX - touchStartX;
+        const dy = event.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dy) < 40) {
+          suppressNextClick = true;
+          if (dx < 0) {
+            goToIndex(state.currentIndex + 1);
+          } else {
+            goToIndex(state.currentIndex - 1);
+          }
+          setTimeout(() => {
+            suppressNextClick = false;
+          }, 250);
+        }
+      },
+      { passive: true }
+    );
+
     el.flashcard.addEventListener("click", () => {
+      if (suppressNextClick) return;
       setFlip(!state.isFlipped);
     });
 
@@ -527,7 +613,7 @@
 
     el.resetBtn.addEventListener("click", () => {
       const ok = window.confirm(
-        "Reset all flashcard mastery progress and streaks on this device?"
+        "Reset all flashcard progress and streaks on this device?"
       );
       if (!ok) return;
       state.statuses = {};
@@ -549,7 +635,6 @@
       if (isTyping || event.metaKey || event.ctrlKey || event.altKey) return;
 
       if (event.key === " ") {
-        // Avoid double-flip if focus is already on the flashcard or a button
         if (target && (target.tagName === "BUTTON" || target === el.flashcard)) return;
         event.preventDefault();
         if (!el.cardArea.hidden) setFlip(!state.isFlipped);
@@ -565,6 +650,10 @@
         gradeCurrentCard("mastered");
       } else if (event.key.toLowerCase() === "s") {
         toggleShuffle();
+      } else if (event.key.toLowerCase() === "f") {
+        setFiltersOpen(!state.filtersOpen);
+      } else if (event.key === "Escape" && state.filtersOpen) {
+        setFiltersOpen(false);
       }
     });
   }

@@ -2,6 +2,9 @@
 *.pdf
 scans/
 
+# Local notes & reference files
+local-notes/
+
 # OS / editor noise
 .DS_Store
 Thumbs.db

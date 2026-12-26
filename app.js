@@ -287,7 +287,7 @@
     const catLabel = state.prefs.category === "ALL" ? "All" : state.prefs.category;
     const parts = [catLabel];
     if (state.prefs.reviewOnly) {
-      parts.push("Study Again");
+      parts.push("Needs Review");
     } else if (state.prefs.hideKnown) {
       parts.push('Hide "Got It"');
     }
@@ -302,7 +302,7 @@
       el.emptyIcon.textContent = "🎉";
 
       if (state.prefs.reviewOnly) {
-        el.emptyTitle.textContent = "No cards marked Study Again";
+        el.emptyTitle.textContent = "No cards marked Needs Review";
         el.emptyMessage.textContent =
           "Nice work! Everything in this category is either unseen or marked Got It.";
         el.statePrimaryBtn.textContent = "Show All Cards";
@@ -354,8 +354,8 @@
       el.emptyTitle.textContent = "Pass complete!";
       el.emptyMessage.textContent =
         reviewCards.length > 0
-          ? `You finished all ${deck.length} cards in this pass. ${reviewCards.length} card${reviewCards.length === 1 ? " is" : "s are"} marked Study Again.`
-          : `You finished all ${deck.length} cards in this pass with none marked Study Again!`;
+          ? `You finished all ${deck.length} cards in this pass. ${reviewCards.length} card${reviewCards.length === 1 ? " is" : "s are"} marked Needs Review.`
+          : `You finished all ${deck.length} cards in this pass with none marked Needs Review!`;
 
       el.statePrimaryBtn.textContent = "Restart This Deck";
       el.statePrimaryBtn.onclick = () => {
@@ -365,7 +365,7 @@
 
       if (reviewCards.length > 0) {
         el.stateSecondaryBtn.hidden = false;
-        el.stateSecondaryBtn.textContent = `Review Study Again (${reviewCards.length})`;
+        el.stateSecondaryBtn.textContent = `Practice Needs Review (${reviewCards.length})`;
         el.stateSecondaryBtn.onclick = () => {
           state.prefs.reviewOnly = true;
           savePersistedState();
@@ -401,7 +401,7 @@
       el.frontStatus.textContent = "Got It";
     } else if (status === "review") {
       el.frontStatus.classList.add("status-review");
-      el.frontStatus.textContent = "Study Again";
+      el.frontStatus.textContent = "Needs Review";
     } else {
       el.frontStatus.classList.add("status-new");
       el.frontStatus.textContent = "New";

@@ -56,11 +56,12 @@
         <p id="load-error-message">Make sure <code>cards.json</code> is alongside <code>index.html</code> and served over HTTP.</p>
       </div>
 
-      <section class="filters-drawer" id="filters-drawer" aria-label="Deck filters and progress" hidden>
-        <div class="drawer-header">
-          <h2 class="drawer-title">Deck &amp; Filters</h2>
-          <button type="button" class="drawer-close" id="filters-close" aria-label="Close filters">Done</button>
-        </div>
+      <div class="modal-backdrop" id="filters-backdrop" hidden>
+        <section class="filters-drawer" id="filters-drawer" role="dialog" aria-modal="true" aria-labelledby="filters-title">
+          <div class="drawer-header">
+            <h2 class="drawer-title" id="filters-title">Deck &amp; Filters</h2>
+            <button type="button" class="drawer-close" id="filters-close" aria-label="Close filters">Done</button>
+          </div>
 
         <div class="drawer-group">
           <p class="drawer-label">Category &amp; Deck</p>
@@ -138,7 +139,8 @@
         <div class="drawer-footer">
           <button type="button" class="danger-link-btn" id="reset-btn">Reset Progress</button>
         </div>
-      </section>
+        </section>
+      </div>
 
       <main class="stage-section" aria-label="Flashcard study area">
         <div class="progress-meta">

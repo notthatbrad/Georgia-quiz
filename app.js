@@ -34,6 +34,7 @@
     masteryText: document.getElementById("mastery-text"),
     filtersToggle: document.getElementById("filters-toggle"),
     filtersClose: document.getElementById("filters-close"),
+    filtersBackdrop: document.getElementById("filters-backdrop"),
     filtersDrawer: document.getElementById("filters-drawer"),
     filterDot: document.getElementById("filter-dot"),
     streakText: document.getElementById("streak-text"),
@@ -141,7 +142,8 @@
 
   function setFiltersOpen(open) {
     state.filtersOpen = open;
-    el.filtersDrawer.hidden = !open;
+    el.filtersBackdrop.hidden = !open;
+    document.body.classList.toggle("modal-open", open);
     el.filtersToggle.setAttribute("aria-expanded", String(open));
   }
 
@@ -524,6 +526,12 @@
       setFiltersOpen(false);
     });
 
+    el.filtersBackdrop.addEventListener("click", (event) => {
+      if (event.target === el.filtersBackdrop) {
+        setFiltersOpen(false);
+      }
+    });
+
     el.deckFilterSummary.addEventListener("click", () => {
       setFiltersOpen(!state.filtersOpen);
     });
@@ -536,7 +544,6 @@
       const btn = event.target.closest(".breakdown-item");
       if (!btn) return;
       selectCategory(btn.dataset.category, true);
-      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     el.hideKnownToggle.addEventListener("click", toggleHideKnown);

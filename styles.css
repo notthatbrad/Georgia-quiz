@@ -662,6 +662,34 @@ body.modal-open {
   text-decoration: underline;
 }
 
+.mini-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.mini-icon-btn:hover {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+
+.mini-icon-btn:active {
+  transform: scale(0.92);
+}
+
+.mini-icon-btn[hidden] {
+  display: none;
+}
+
 .streak-pill {
   display: inline-flex;
   align-items: center;

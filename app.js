@@ -11,6 +11,7 @@
     theme: "light",
     streak: 0,
     bestStreak: 0,
+    lastCardId: null,
     prefs: {
       category: "ALL",
       hideKnown: false,
@@ -48,6 +49,7 @@
     countReview: document.getElementById("count-review"),
     orderToggle: document.getElementById("order-toggle"),
     orderLabel: document.getElementById("order-label"),
+    reshuffleBtn: document.getElementById("reshuffle-btn"),
     jumpForm: document.getElementById("jump-form"),
     jumpInput: document.getElementById("jump-input"),
     deckPosition: document.getElementById("deck-position"),
@@ -95,6 +97,9 @@
         if (Number.isInteger(parsed.bestStreak) && parsed.bestStreak >= 0) {
           state.bestStreak = parsed.bestStreak;
         }
+        if (Number.isInteger(parsed.lastCardId) && parsed.lastCardId > 0) {
+          state.lastCardId = parsed.lastCardId;
+        }
         if (parsed.prefs && typeof parsed.prefs === "object") {
           if (typeof parsed.prefs.category === "string") {
             state.prefs.category = parsed.prefs.category;
@@ -124,6 +129,7 @@
           theme: state.theme,
           streak: state.streak,
           bestStreak: state.bestStreak,
+          lastCardId: state.lastCardId,
           prefs: state.prefs,
         })
       );
@@ -249,6 +255,7 @@
   function renderOrderToggle() {
     el.orderToggle.setAttribute("aria-pressed", String(state.prefs.shuffle));
     el.orderLabel.textContent = state.prefs.shuffle ? "Shuffled" : "In Order";
+    el.reshuffleBtn.hidden = !state.prefs.shuffle;
   }
 
   function renderBreakdown() {
@@ -429,7 +436,9 @@
     const clamped = Math.max(0, Math.min(state.sessionDeck.length - 1, index));
     if (clamped === state.currentIndex && !state.sessionCompleted) return;
     state.currentIndex = clamped;
+    state.lastCardId = state.sessionDeck[clamped].id;
     state.sessionCompleted = false;
+    savePersistedState();
     setFlip(false);
     renderStage();
   }
@@ -455,6 +464,8 @@
 
     if (state.currentIndex < state.sessionDeck.length - 1) {
       state.currentIndex += 1;
+      state.lastCardId = state.sessionDeck[state.currentIndex].id;
+      savePersistedState();
       setFlip(false);
       renderStage();
     } else {
@@ -462,6 +473,14 @@
       setFlip(false);
       renderStage();
     }
+  }
+
+  function reshuffleDeck() {
+    state.prefs.shuffle = true;
+    savePersistedState();
+    rebuildSessionDeck();
+    renderAll();
+    showToast("Deck reshuffled");
   }
 
   function toggleShuffle() {
@@ -550,6 +569,7 @@
     el.reviewOnlyToggle.addEventListener("click", toggleReviewOnly);
 
     el.orderToggle.addEventListener("click", toggleShuffle);
+    el.reshuffleBtn.addEventListener("click", reshuffleDeck);
 
     el.jumpForm.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -576,6 +596,8 @@
 
       el.jumpInput.value = "";
       el.jumpInput.blur();
+      state.lastCardId = targetId;
+      savePersistedState();
       setFiltersOpen(false);
       renderAll();
       showToast(`Jumped to Card #${targetId}`);
@@ -650,6 +672,7 @@
       state.statuses = {};
       state.streak = 0;
       state.bestStreak = 0;
+      state.lastCardId = null;
       savePersistedState();
       rebuildSessionDeck();
       renderAll();
@@ -724,7 +747,9 @@
       const maxId = Math.max(...state.cards.map((c) => c.id));
       el.jumpInput.max = String(maxId);
 
-      rebuildSessionDeck();
+      // In Order resumes where you left off; Shuffled seeds a fresh random order each visit
+      const resumeId = !state.prefs.shuffle ? state.lastCardId : null;
+      rebuildSessionDeck(resumeId);
       renderAll();
     } catch (err) {
       el.loadError.hidden = false;

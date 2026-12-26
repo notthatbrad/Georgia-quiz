@@ -63,29 +63,38 @@
         </div>
 
         <div class="drawer-group">
-          <p class="drawer-label">Category</p>
-          <div class="chip-grid" role="tablist" aria-label="Categories" id="category-chips"></div>
-        </div>
+          <p class="drawer-label">Category &amp; Deck</p>
+          <div class="drawer-filter-row">
+            <label for="category-select" class="visually-hidden">Category</label>
+            <select id="category-select" class="category-select" aria-label="Category"></select>
 
-        <div class="drawer-group">
-          <p class="drawer-label">Queue</p>
-          <div class="segmented" role="group" aria-label="Queue filter" id="queue-filters">
-            <button type="button" class="seg-btn active" data-queue="all">
-              All <span class="seg-count" id="count-all">0</span>
-            </button>
-            <button type="button" class="seg-btn" data-queue="unseen">
-              Unseen <span class="seg-count" id="count-unseen">0</span>
-            </button>
-            <button type="button" class="seg-btn" data-queue="review">
-              Study Again <span class="seg-count" id="count-review">0</span>
-            </button>
-            <button type="button" class="seg-btn" data-queue="mastered">
-              Got It <span class="seg-count" id="count-mastered">0</span>
+            <button
+              type="button"
+              class="switch-toggle"
+              id="hide-known-toggle"
+              aria-pressed="false"
+              title='Exclude cards marked "Got It" from the deck'
+            >
+              <span>Hide "Got It"</span>
+              <span class="switch-track" aria-hidden="true">
+                <span class="switch-thumb"></span>
+              </span>
             </button>
           </div>
         </div>
 
         <div class="drawer-group drawer-utility-row">
+          <button
+            type="button"
+            class="toggle-btn review-toggle"
+            id="review-only-toggle"
+            aria-pressed="false"
+            title='Show only cards marked "Study Again"'
+          >
+            <span>Study Again Only</span>
+            <span class="toggle-count" id="count-review">0</span>
+          </button>
+
           <button
             type="button"
             class="toggle-btn"

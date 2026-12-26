@@ -13,7 +13,8 @@
     bestStreak: 0,
     prefs: {
       category: "ALL",
-      queue: "all", // "all" | "unseen" | "review" | "mastered"
+      hideKnown: false,
+      reviewOnly: false,
       shuffle: false,
     },
     filtersOpen: false,
@@ -40,12 +41,10 @@
     themeToggle: document.getElementById("theme-toggle"),
     loadError: document.getElementById("load-error"),
     loadErrorMessage: document.getElementById("load-error-message"),
-    categoryChips: document.getElementById("category-chips"),
-    queueFilters: document.getElementById("queue-filters"),
-    countAll: document.getElementById("count-all"),
-    countUnseen: document.getElementById("count-unseen"),
+    categorySelect: document.getElementById("category-select"),
+    hideKnownToggle: document.getElementById("hide-known-toggle"),
+    reviewOnlyToggle: document.getElementById("review-only-toggle"),
     countReview: document.getElementById("count-review"),
-    countMastered: document.getElementById("count-mastered"),
     orderToggle: document.getElementById("order-toggle"),
     orderLabel: document.getElementById("order-label"),
     jumpForm: document.getElementById("jump-form"),
@@ -99,8 +98,11 @@
           if (typeof parsed.prefs.category === "string") {
             state.prefs.category = parsed.prefs.category;
           }
-          if (["all", "unseen", "review", "mastered"].includes(parsed.prefs.queue)) {
-            state.prefs.queue = parsed.prefs.queue;
+          if (typeof parsed.prefs.hideKnown === "boolean") {
+            state.prefs.hideKnown = parsed.prefs.hideKnown;
+          }
+          if (typeof parsed.prefs.reviewOnly === "boolean") {
+            state.prefs.reviewOnly = parsed.prefs.reviewOnly;
           }
           if (typeof parsed.prefs.shuffle === "boolean") {
             state.prefs.shuffle = parsed.prefs.shuffle;
@@ -146,7 +148,8 @@
   function hasActiveFilter() {
     return (
       state.prefs.category !== "ALL" ||
-      state.prefs.queue !== "all" ||
+      state.prefs.hideKnown ||
+      state.prefs.reviewOnly ||
       state.prefs.shuffle
     );
   }
@@ -174,17 +177,19 @@
     return state.cards.filter((card) => card.category === category);
   }
 
-  function getFilteredCards(category, queue) {
+  function getFilteredCards(category) {
     const base = getCategoryCards(category);
-    if (queue === "all") return base;
-    if (queue === "unseen") return base.filter((c) => !state.statuses[c.id]);
-    if (queue === "review") return base.filter((c) => state.statuses[c.id] === "review");
-    if (queue === "mastered") return base.filter((c) => state.statuses[c.id] === "mastered");
+    if (state.prefs.reviewOnly) {
+      return base.filter((c) => state.statuses[c.id] === "review");
+    }
+    if (state.prefs.hideKnown) {
+      return base.filter((c) => state.statuses[c.id] !== "mastered");
+    }
     return base;
   }
 
   function rebuildSessionDeck(focusCardId = null) {
-    const matching = getFilteredCards(state.prefs.category, state.prefs.queue);
+    const matching = getFilteredCards(state.prefs.category);
     const ordered = state.prefs.shuffle
       ? shuffleArray(matching)
       : matching.slice().sort((a, b) => a.id - b.id);
@@ -210,44 +215,33 @@
     el.filterDot.hidden = !hasActiveFilter();
   }
 
-  function renderCategoryChips() {
+  function renderCategorySelect() {
     const frag = document.createDocumentFragment();
 
-    const makeChip = (value, label, count) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.role = "tab";
-      btn.className = "chip" + (state.prefs.category === value ? " active" : "");
-      btn.setAttribute("aria-selected", String(state.prefs.category === value));
-      btn.dataset.category = value;
-      btn.innerHTML = `<span>${escapeHtml(label)}</span><span class="chip-count">${count}</span>`;
-      return btn;
+    const makeOption = (value, label, count) => {
+      const opt = document.createElement("option");
+      opt.value = value;
+      opt.textContent = `${label} (${count})`;
+      return opt;
     };
 
-    frag.appendChild(makeChip("ALL", "All Categories", state.cards.length));
+    frag.appendChild(makeOption("ALL", "All Categories", state.cards.length));
     for (const cat of state.categories) {
-      const count = getCategoryCards(cat).length;
-      frag.appendChild(makeChip(cat, cat, count));
+      frag.appendChild(makeOption(cat, cat, getCategoryCards(cat).length));
     }
 
-    el.categoryChips.innerHTML = "";
-    el.categoryChips.appendChild(frag);
+    el.categorySelect.innerHTML = "";
+    el.categorySelect.appendChild(frag);
+    el.categorySelect.value = state.prefs.category;
   }
 
-  function renderQueueCounts() {
+  function renderFilterToggles() {
     const base = getCategoryCards(state.prefs.category);
-    const unseen = base.filter((c) => !state.statuses[c.id]).length;
     const review = base.filter((c) => state.statuses[c.id] === "review").length;
-    const mastered = base.filter((c) => state.statuses[c.id] === "mastered").length;
 
-    el.countAll.textContent = String(base.length);
-    el.countUnseen.textContent = String(unseen);
+    el.hideKnownToggle.setAttribute("aria-pressed", String(state.prefs.hideKnown));
+    el.reviewOnlyToggle.setAttribute("aria-pressed", String(state.prefs.reviewOnly));
     el.countReview.textContent = String(review);
-    el.countMastered.textContent = String(mastered);
-
-    el.queueFilters.querySelectorAll(".seg-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.queue === state.prefs.queue);
-    });
   }
 
   function renderOrderToggle() {
@@ -291,14 +285,12 @@
   function renderStage() {
     const deck = state.sessionDeck;
     const catLabel = state.prefs.category === "ALL" ? "All" : state.prefs.category;
-    const queueLabels = {
-      all: "",
-      unseen: "Unseen",
-      review: "Study Again",
-      mastered: "Got It",
-    };
     const parts = [catLabel];
-    if (queueLabels[state.prefs.queue]) parts.push(queueLabels[state.prefs.queue]);
+    if (state.prefs.reviewOnly) {
+      parts.push("Study Again");
+    } else if (state.prefs.hideKnown) {
+      parts.push('Hide "Got It"');
+    }
     if (state.prefs.shuffle) parts.push("Shuffled");
     el.deckFilterSummary.textContent = parts.join(" · ");
 
@@ -307,26 +299,44 @@
       el.emptyState.hidden = false;
       el.deckPosition.textContent = "0 cards";
       el.deckProgressFill.style.width = "0%";
-      el.emptyIcon.textContent = state.prefs.queue === "review" ? "🎉" : "📭";
-      el.emptyTitle.textContent =
-        state.prefs.queue === "review"
-          ? "No cards marked Study Again"
-          : state.prefs.queue === "mastered"
-            ? "No cards marked Got It yet"
-            : state.prefs.queue === "unseen"
-              ? "Every card here has been reviewed!"
-              : "No cards match this filter";
-      el.emptyMessage.textContent =
-        state.prefs.queue === "review"
-          ? "Nice work! Everything in this category is either unseen or marked Got It."
-          : "Switch back to All Cards to keep studying.";
-      el.statePrimaryBtn.textContent = "Show All Cards";
-      el.statePrimaryBtn.onclick = () => {
-        state.prefs.queue = "all";
-        savePersistedState();
-        rebuildSessionDeck();
-        renderAll();
-      };
+      el.emptyIcon.textContent = "🎉";
+
+      if (state.prefs.reviewOnly) {
+        el.emptyTitle.textContent = "No cards marked Study Again";
+        el.emptyMessage.textContent =
+          "Nice work! Everything in this category is either unseen or marked Got It.";
+        el.statePrimaryBtn.textContent = "Show All Cards";
+        el.statePrimaryBtn.onclick = () => {
+          state.prefs.reviewOnly = false;
+          savePersistedState();
+          rebuildSessionDeck();
+          renderAll();
+        };
+      } else if (state.prefs.hideKnown) {
+        el.emptyTitle.textContent = "All caught up!";
+        el.emptyMessage.textContent =
+          "Every card in this category is marked Got It.";
+        el.statePrimaryBtn.textContent = "Show All Cards";
+        el.statePrimaryBtn.onclick = () => {
+          state.prefs.hideKnown = false;
+          savePersistedState();
+          rebuildSessionDeck();
+          renderAll();
+        };
+      } else {
+        el.emptyTitle.textContent = "No cards match this filter";
+        el.emptyMessage.textContent = "Switch back to All Cards to keep studying.";
+        el.statePrimaryBtn.textContent = "Show All Cards";
+        el.statePrimaryBtn.onclick = () => {
+          state.prefs.category = "ALL";
+          state.prefs.hideKnown = false;
+          state.prefs.reviewOnly = false;
+          savePersistedState();
+          rebuildSessionDeck();
+          renderAll();
+        };
+      }
+
       el.stateSecondaryBtn.hidden = true;
       return;
     }
@@ -337,7 +347,9 @@
       el.deckPosition.textContent = `Done · ${deck.length} cards`;
       el.deckProgressFill.style.width = "100%";
 
-      const reviewCards = getFilteredCards(state.prefs.category, "review");
+      const reviewCards = getCategoryCards(state.prefs.category).filter(
+        (c) => state.statuses[c.id] === "review"
+      );
       el.emptyIcon.textContent = "🍑";
       el.emptyTitle.textContent = "Pass complete!";
       el.emptyMessage.textContent =
@@ -355,7 +367,7 @@
         el.stateSecondaryBtn.hidden = false;
         el.stateSecondaryBtn.textContent = `Review Study Again (${reviewCards.length})`;
         el.stateSecondaryBtn.onclick = () => {
-          state.prefs.queue = "review";
+          state.prefs.reviewOnly = true;
           savePersistedState();
           rebuildSessionDeck();
           renderAll();
@@ -403,8 +415,8 @@
 
   function renderAll() {
     renderHeaderStats();
-    renderCategoryChips();
-    renderQueueCounts();
+    renderCategorySelect();
+    renderFilterToggles();
     renderOrderToggle();
     renderStage();
     renderBreakdown();
@@ -436,7 +448,7 @@
 
     savePersistedState();
     renderHeaderStats();
-    renderQueueCounts();
+    renderFilterToggles();
     renderBreakdown();
 
     if (state.currentIndex < state.sessionDeck.length - 1) {
@@ -466,8 +478,24 @@
     renderAll();
   }
 
-  function selectQueue(queue) {
-    state.prefs.queue = queue;
+  function toggleHideKnown() {
+    state.prefs.hideKnown = !state.prefs.hideKnown;
+    if (state.prefs.hideKnown && state.prefs.reviewOnly) {
+      state.prefs.reviewOnly = false;
+    }
+    savePersistedState();
+    rebuildSessionDeck();
+    renderAll();
+    showToast(
+      state.prefs.hideKnown ? 'Hiding "Got It" cards' : 'Showing all cards'
+    );
+  }
+
+  function toggleReviewOnly() {
+    state.prefs.reviewOnly = !state.prefs.reviewOnly;
+    if (state.prefs.reviewOnly && state.prefs.hideKnown) {
+      state.prefs.hideKnown = false;
+    }
     savePersistedState();
     rebuildSessionDeck();
     renderAll();
@@ -500,10 +528,8 @@
       setFiltersOpen(!state.filtersOpen);
     });
 
-    el.categoryChips.addEventListener("click", (event) => {
-      const btn = event.target.closest(".chip");
-      if (!btn) return;
-      selectCategory(btn.dataset.category, false);
+    el.categorySelect.addEventListener("change", () => {
+      selectCategory(el.categorySelect.value, false);
     });
 
     el.breakdownGrid.addEventListener("click", (event) => {
@@ -513,11 +539,8 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    el.queueFilters.addEventListener("click", (event) => {
-      const btn = event.target.closest(".seg-btn");
-      if (!btn) return;
-      selectQueue(btn.dataset.queue);
-    });
+    el.hideKnownToggle.addEventListener("click", toggleHideKnown);
+    el.reviewOnlyToggle.addEventListener("click", toggleReviewOnly);
 
     el.orderToggle.addEventListener("click", toggleShuffle);
 
@@ -534,7 +557,8 @@
       const idx = state.sessionDeck.findIndex((c) => c.id === targetId);
       if (idx === -1) {
         state.prefs.category = "ALL";
-        state.prefs.queue = "all";
+        state.prefs.hideKnown = false;
+        state.prefs.reviewOnly = false;
         savePersistedState();
         rebuildSessionDeck(targetId);
       } else {

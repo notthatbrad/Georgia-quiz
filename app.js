@@ -303,7 +303,8 @@
 
   function makeQuizQuestion(card) {
     const lies = state.distractors[String(card.id)] || [];
-    const choices = shuffleArray([card.answer, ...lies]);
+    const sampledLies = shuffleArray(lies).slice(0, 3);
+    const choices = shuffleArray([card.answer, ...sampledLies]);
     return {
       card,
       choices,
@@ -320,7 +321,7 @@
     } else {
       const pool = getCategoryCards(state.prefs.category).filter((c) => {
         const d = state.distractors[String(c.id)];
-        return Array.isArray(d) && d.length === 3;
+        return Array.isArray(d) && d.length >= 3;
       });
 
       const targetCount =

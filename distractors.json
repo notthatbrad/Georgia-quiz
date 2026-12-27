@@ -2,816 +2,1305 @@
   "1": [
     "The Magnolia State; it is also called the Hospitality State of the South.",
     "The Palmetto State; it is also called the Crossroads of the South.",
-    "The Cotton State; it is also called the Gateway to the Deep South."
+    "The Cotton State; it is also called the Gateway to the Deep South.",
+    "The Volunteer State; it is also called the Crossroads of the Appalachians.",
+    "The Sunshine State; it is also called the Peninsula State of the South.",
+    "The Yellowhammer State; it is also called the Heart of Dixie."
   ],
   "2": [
     "It has the longest coastline east of the Mississippi River.",
     "It has the highest mountain peak east of the Mississippi River.",
-    "It has the largest population east of the Mississippi River."
+    "It has the largest population east of the Mississippi River.",
+    "It has the longest river system east of the Mississippi River.",
+    "It has the most state parks east of the Mississippi River.",
+    "It has the lowest average elevation east of the Mississippi River."
   ],
   "3": [
     "About 250 miles north–south and 315 miles east–west.",
     "About 365 miles north–south and 210 miles east–west.",
-    "About 275 miles north–south and 195 miles east–west."
+    "About 275 miles north–south and 195 miles east–west.",
+    "About 340 miles north–south and 280 miles east–west.",
+    "About 290 miles north–south and 230 miles east–west.",
+    "About 395 miles north–south and 260 miles east–west."
   ],
   "4": [
     "134 counties.",
     "146 counties.",
-    "172 counties."
+    "172 counties.",
+    "120 counties.",
+    "152 counties.",
+    "167 counties."
   ],
   "5": [
     "Charlton County.",
     "Burke County.",
-    "Clinch County."
+    "Clinch County.",
+    "Laurens County.",
+    "Emanuel County.",
+    "Bulloch County."
   ],
   "6": [
     "Walton County, named for Revolutionary War patriot Mary Walton.",
     "Heard County, named for educator and reformer Lucy Heard.",
-    "Forsyth County, named for plantation owner Sarah Forsyth."
+    "Forsyth County, named for plantation owner Sarah Forsyth.",
+    "Bacon County, named for Civil War nurse Elizabeth Bacon.",
+    "Clarke County, named for colonial midwife Hannah Clarke.",
+    "Tattnall County, named for frontier pioneer Ruth Tattnall."
   ],
   "7": [
     "Bibb County, about 12 miles northwest of Macon.",
     "Houston County, about 22 miles south of Macon.",
-    "Jones County, about 15 miles northeast of Macon."
+    "Jones County, about 15 miles northeast of Macon.",
+    "Peach County, about 25 miles southwest of Macon.",
+    "Wilkinson County, about 28 miles east of Macon.",
+    "Crawford County, about 20 miles west of Macon."
   ],
   "8": [
     "Cumberland Plateau, Great Valley, Blue Ridge, Piedmont, Gulf Coastal Plain.",
     "Appalachian Plateau, Shenandoah Valley, Smoky Mountains, Piedmont, Tidewater Plain.",
-    "Interior Low Plateau, Ridge and Valley, Piedmont, Fall Line Hills, Atlantic Coastal Plain."
+    "Interior Low Plateau, Ridge and Valley, Piedmont, Fall Line Hills, Atlantic Coastal Plain.",
+    "Ozark Plateau, Ridge and Valley, Blue Ridge, Piedmont, Gulf Coastal Plain.",
+    "Appalachian Plateau, Piedmont Hills, Highland Rim, Blue Ridge, Atlantic Coastal Plain.",
+    "Allegheny Plateau, Great Valley, Blue Ridge, Fall Line, Atlantic Coastal Plain."
   ],
   "9": [
     "Florida, Alabama, Mississippi, Tennessee, and South Carolina.",
     "Florida, Alabama, Tennessee, Kentucky, and South Carolina.",
-    "Florida, Mississippi, Tennessee, North Carolina, and South Carolina."
+    "Florida, Mississippi, Tennessee, North Carolina, and South Carolina.",
+    "Florida, Alabama, Virginia, North Carolina, and South Carolina.",
+    "Florida, Alabama, Tennessee, North Carolina, and Virginia.",
+    "Alabama, Mississippi, Tennessee, North Carolina, and South Carolina."
   ],
   "10": [
     "Blood Mountain, 4,458 feet above sea level.",
     "Rabun Bald, 4,696 feet above sea level.",
-    "Springer Mountain, 3,782 feet above sea level."
+    "Springer Mountain, 3,782 feet above sea level.",
+    "Hightower Bald, 4,568 feet above sea level.",
+    "Tray Mountain, 4,430 feet above sea level.",
+    "Yonah Mountain, 3,166 feet above sea level."
   ],
   "11": [
     "Brasstown Bald, Georgia.",
     "Blood Mountain, Georgia.",
-    "Amicalola Falls, Georgia."
+    "Amicalola Falls, Georgia.",
+    "Yonah Mountain, Georgia.",
+    "Tray Mountain, Georgia.",
+    "Rabun Bald, Georgia."
   ],
   "12": [
     "More than 1,800 miles; it runs from Springer Mountain, Georgia, to Mount Washington, New Hampshire.",
     "More than 2,400 miles; it runs from Brasstown Bald, Georgia, to Mount Mansfield, Vermont.",
-    "More than 2,000 miles; it runs from Amicalola Falls, Georgia, to Cadillac Mountain, Maine."
+    "More than 2,000 miles; it runs from Amicalola Falls, Georgia, to Cadillac Mountain, Maine.",
+    "More than 2,600 miles; it runs from Springer Mountain, Georgia, to Mount Marcy, New York.",
+    "More than 1,900 miles; it runs from Blood Mountain, Georgia, to Mount Greylock, Massachusetts.",
+    "More than 2,300 miles; it runs from Springer Mountain, Georgia, to Mount Mitchell, North Carolina."
   ],
   "13": [
     "About 5 miles.",
     "About 12 miles.",
-    "About 15 miles."
+    "About 15 miles.",
+    "About 3 miles.",
+    "About 10 miles.",
+    "About 18 miles."
   ],
   "14": [
     "It is the highest-elevation shelter located along the Appalachian Trail.",
     "It is the oldest stone lodge built directly on the Appalachian Trail.",
-    "It is the only federal visitor center located directly on the Appalachian Trail."
+    "It is the only federal visitor center located directly on the Appalachian Trail.",
+    "It is the only full-service hotel located directly on the Appalachian Trail.",
+    "It is the largest trailhead museum located along the Appalachian Trail.",
+    "It is the only post office built directly on the Appalachian Trail."
   ],
   "15": [
     "The Savannah River; it forms most of Georgia's eastern border with South Carolina.",
     "The Altamaha River; it flows entirely through southeastern Georgia to the Atlantic.",
-    "The Flint River; it runs south from metro Atlanta to the Florida border."
+    "The Flint River; it runs south from metro Atlanta to the Florida border.",
+    "The Ocmulgee River; it runs through central Georgia from the Piedmont to the coast.",
+    "The Oconee River; it flows south from the Blue Ridge foothills to join the Altamaha.",
+    "The Suwannee River; it winds southwest from the Okefenokee Swamp into Florida."
   ],
   "16": [
     "The Chattahoochee River.",
     "The St. Marys River.",
-    "The Ogeechee River."
+    "The Ogeechee River.",
+    "The Altamaha River.",
+    "The Flint River.",
+    "The Satilla River."
   ],
   "17": [
     "Approximately 75 miles.",
     "Approximately 165 miles.",
-    "Approximately 220 miles."
+    "Approximately 220 miles.",
+    "Approximately 60 miles.",
+    "Approximately 140 miles.",
+    "Approximately 195 miles."
   ],
   "18": [
     "Twelve.",
     "Eighteen.",
-    "Twenty-two."
+    "Twenty-two.",
+    "Eight.",
+    "Ten.",
+    "Twenty."
   ],
   "19": [
     "Tybee Island, Cumberland Island, Jekyll Island, and St. Simons Island.",
     "Sapelo Island, Sea Island, Jekyll Island, and St. Simons Island.",
-    "Tybee Island, Ossabaw Island, Sea Island, and Little St. Simons Island."
+    "Tybee Island, Ossabaw Island, Sea Island, and Little St. Simons Island.",
+    "Tybee Island, Sea Island, Sapelo Island, and St. Simons Island.",
+    "St. Catherines Island, Sea Island, Jekyll Island, and St. Simons Island.",
+    "Tybee Island, Blackbeard Island, Jekyll Island, and Cumberland Island."
   ],
   "20": [
     "Sapelo Island.",
     "Ossabaw Island.",
-    "St. Simons Island."
+    "St. Simons Island.",
+    "Jekyll Island.",
+    "Tybee Island.",
+    "St. Catherines Island."
   ],
   "21": [
     "The Creek and later the Cherokee.",
     "The Yamasee and later the Seminole.",
-    "The Apalachee and later the Catawba."
+    "The Apalachee and later the Catawba.",
+    "The Cherokee and later the Chickasaw.",
+    "The Muscogee and later the Choctaw.",
+    "The Shawnee and later the Tuscarora."
   ],
   "22": [
     "The Chattahoochee and Flint form the Apalachicola River.",
     "The Oconee and Ocmulgee form the Altamaha River.",
-    "The Tallulah and Chattooga form the Tugaloo River."
+    "The Tallulah and Chattooga form the Tugaloo River.",
+    "The Toccoa and Nottely form the Hiwassee River.",
+    "The Broad and Tugalo form the Savannah River.",
+    "The Alapaha and Withlacoochee form the Suwannee River."
   ],
   "23": [
     "It has the Southeast's steepest urban whitewater drop: a 40-foot plunge.",
     "It has the nation's oldest dam-controlled whitewater course: opened in 1978.",
-    "It has the world's only year-round Class V urban whitewater run: a 1.8-mile stretch."
+    "It has the world's only year-round Class V urban whitewater run: a 1.8-mile stretch.",
+    "It has the nation's widest urban whitewater channel: a 400-foot basin.",
+    "It has the Southeast's only natural canyon whitewater run: a 3.2-mile stretch.",
+    "It has the world's deepest urban river rapid: a 28-foot chute."
   ],
   "24": [
     "Lake Oconee, Lake Sinclair, Lake Burton, Lake Rabun, and Lake Blackshear.",
     "Lake Jackson, Lake Tobesofkee, Lake Juliette, Lake Yonah, and Lake Seed.",
-    "Lake Oconee, Lake Burton, Lake Blackshear, Lake Blue Ridge, and Lake Nottely."
+    "Lake Oconee, Lake Burton, Lake Blackshear, Lake Blue Ridge, and Lake Nottely.",
+    "Lake Chatuge, Lake Blue Ridge, Lake Nottely, Lake Tugalo, and Lake Yonah.",
+    "Lake Seminole, Lake Blackshear, Lake Sinclair, Lake Oconee, and Lake Harding.",
+    "Lake Walter F. George, Lake Burton, Lake Seed, Lake Rabun, and Lake Jackson."
   ],
   "25": [
     "The Satilla River.",
     "The Altamaha River.",
-    "The Ochlockonee River."
+    "The Ochlockonee River.",
+    "The Ogeechee River.",
+    "The Savannah River.",
+    "The Oconee River."
   ],
   "26": [
     "Amicalola Falls, Okefenokee Swamp, Cloudland Canyon, Radium Springs, Stone Mountain, Tallulah Gorge, and Cumberland Island.",
     "Anna Ruby Falls, Okefenokee Swamp, Providence Canyon, Brasstown Bald, Stone Mountain, Tallulah Gorge, and Warm Springs.",
-    "Amicalola Falls, Cloudland Canyon, Providence Canyon, Arabia Mountain, Stone Mountain, Tallulah Gorge, and Warm Springs."
+    "Amicalola Falls, Cloudland Canyon, Providence Canyon, Arabia Mountain, Stone Mountain, Tallulah Gorge, and Warm Springs.",
+    "Amicalola Falls, Okefenokee Swamp, Providence Canyon, Radium Springs, Lookout Mountain, Tallulah Gorge, and Warm Springs.",
+    "Amicalola Falls, Okefenokee Swamp, Providence Canyon, Indian Springs, Stone Mountain, Kennesaw Mountain, and Warm Springs.",
+    "Toccoa Falls, Okefenokee Swamp, Providence Canyon, Radium Springs, Stone Mountain, Tallulah Gorge, and Cumberland Island."
   ],
   "27": [
     "542 feet; it is the second-tallest cascading waterfall east of the Mississippi River.",
     "615 feet; it is the tallest free-falling waterfall in the Appalachian Mountains.",
-    "812 feet; it is the tallest single-drop waterfall east of the Mississippi River."
+    "812 feet; it is the tallest single-drop waterfall east of the Mississippi River.",
+    "486 feet; it is the tallest multi-tiered waterfall in the Blue Ridge range.",
+    "690 feet; it is the widest cascading waterfall east of the Mississippi River.",
+    "785 feet; it is the tallest spring-fed waterfall in the Southeast."
   ],
   "28": [
     "\"Land of the mist,\" from a Creek word.",
     "\"Singing river,\" from a Cherokee word.",
-    "\"White stone,\" from a Muscogee word."
+    "\"White stone,\" from a Muscogee word.",
+    "\"Hidden valley,\" from a Cherokee word.",
+    "\"Falling silver,\" from a Creek word.",
+    "\"Shining rock,\" from a Shawnee word."
   ],
   "29": [
     "\"Black Water Valley,\" referring to tannin-stained cypress swamps.",
     "\"Place of Many Turtles,\" referring to abundant wetland reptiles.",
-    "\"Singing Pines Marsh,\" referring to wind through longleaf pines."
+    "\"Singing Pines Marsh,\" referring to wind through longleaf pines.",
+    "\"Valley of the Quiet Waters,\" referring to slow-moving blackwater channels.",
+    "\"Home of the Cypress Spirits,\" referring to towering bald cypress knees.",
+    "\"Land of the Endless Reeds,\" referring to vast open sawgrass prairies."
   ],
   "30": [
     "It is Georgia's deepest limestone cavern.",
     "It is Georgia's warmest geothermal hot spring.",
-    "It is Georgia's highest-elevation mountain spring."
+    "It is Georgia's highest-elevation mountain spring.",
+    "It is Georgia's oldest mineral-bath resort.",
+    "It is Georgia's largest subterranean lake.",
+    "It is Georgia's longest artesian well."
   ],
   "31": [
     "Brown Thrasher; Cherokee Rose.",
     "Northern Mockingbird; Sweetbay Magnolia.",
-    "Eastern Bluebird; Flowering Dogwood."
+    "Eastern Bluebird; Flowering Dogwood.",
+    "Brown Thrasher; Flowering Dogwood.",
+    "Cardinal; Sweetbay Magnolia.",
+    "American Robin; Cherokee Rose."
   ],
   "32": [
     "Cherokee Rose was the former flower; Longleaf Pine is the state tree.",
     "Mountain Laurel was the former flower; Live Oak is the state tree.",
-    "Flowering Dogwood was the former flower; Southern Magnolia is the state tree."
+    "Flowering Dogwood was the former flower; Southern Magnolia is the state tree.",
+    "Cherokee Rose was the former flower; Loblolly Pine is the state tree.",
+    "Sweetbay Magnolia was the former flower; Live Oak is the state tree.",
+    "Azalea was the former flower; Red Oak is the state tree."
   ],
   "33": [
     "Peach and cotton.",
     "Blueberry and peanut.",
-    "Muscadine and pecan."
+    "Muscadine and pecan.",
+    "Peach and pecan.",
+    "Muscadine and peanut.",
+    "Apple and cotton."
   ],
   "34": [
     "Rainbow Trout, Mammoth Tooth, Monarch Butterfly, and Eastern Box Turtle.",
     "Striped Bass, Trilobite, Lightning Bug, and American Alligator.",
-    "Channel Catfish, Ammonite, Dragonfly, and Indigo Snake."
+    "Channel Catfish, Ammonite, Dragonfly, and Indigo Snake.",
+    "Smallmouth Bass, Shark Tooth, Bumblebee, and Painted Turtle.",
+    "Largemouth Bass, Megalodon Jaw, Ladybug, and Green Anole.",
+    "Brook Trout, Petrified Wood, Praying Mantis, and Snapping Turtle."
   ],
   "35": [
     "\"Midnight Train to Georgia,\" adopted in 1982.",
     "\"The Devil Went Down to Georgia,\" adopted in 1981.",
-    "\"Sweet Georgia Brown,\" adopted in 1975."
+    "\"Sweet Georgia Brown,\" adopted in 1975.",
+    "\"Rainy Night in Georgia,\" adopted in 1976.",
+    "\"Moonlight in Georgia,\" adopted in 1968.",
+    "\"Walking Back to Georgia,\" adopted in 1984."
   ],
   "36": [
     "\"Liberty, Justice, and Union.\"",
     "\"Honor, Courage, and Industry.\"",
-    "\"Truth, Strength, and Service.\""
+    "\"Truth, Strength, and Service.\"",
+    "\"Faith, Freedom, and Equality.\"",
+    "\"Duty, Honor, and Prosperity.\"",
+    "\"Wisdom, Liberty, and Peace.\""
   ],
   "37": [
     "The three regions: Mountains (Wisdom), Piedmont (Justice), and Coast (Moderation).",
     "The three founding ideals: Faith (Wisdom), Liberty (Justice), and Commerce (Moderation).",
-    "The three historical eras: Colonial (Wisdom), Statehood (Justice), and Union (Moderation)."
+    "The three historical eras: Colonial (Wisdom), Statehood (Justice), and Union (Moderation).",
+    "The three colonial charters: Trade (Wisdom), Defense (Justice), and Charity (Moderation).",
+    "The three original cities: Savannah (Wisdom), Augusta (Justice), and Darien (Moderation).",
+    "The three pillars of industry: Cotton (Wisdom), Timber (Justice), and Shipping (Moderation)."
   ],
   "38": [
     "May 8, 2003; the stars represent the 13 original Georgia counties.",
     "March 12, 2001; the stars represent Georgia's place among the Original 13 Colonies.",
-    "January 2, 1998; the stars represent Georgia's 13 signers of the Constitution."
+    "January 2, 1998; the stars represent Georgia's 13 signers of the Constitution.",
+    "May 8, 2003; the stars represent the 13 states of the Confederacy.",
+    "July 4, 2005; the stars represent Georgia's place among the Original 13 Colonies.",
+    "February 12, 2001; the stars represent the 13 original Georgia trustees."
   ],
   "39": [
     "Farmer Moses Coleman; only in 10 designated counties along the Savannah River valley.",
     "Farmer Thomas Spalding; only in 13 designated counties and portions of seven others in Georgia.",
-    "Farmer Henry Grady; only in 12 designated counties surrounding Macon and Dublin."
+    "Farmer Henry Grady; only in 12 designated counties surrounding Macon and Dublin.",
+    "Farmer Moses Coleman; only in 20 full counties throughout the Coastal Plain.",
+    "Farmer Eli Whitney; only in 13 designated counties and portions of seven others in Georgia.",
+    "Farmer Robert Toombs; only in 15 designated counties along the Altamaha River."
   ],
   "40": [
     "James Edward Oglethorpe, in May 1729.",
     "William Penn, in February 1733.",
-    "Lord Baltimore, in March 1736."
+    "Lord Baltimore, in March 1736.",
+    "James Edward Oglethorpe, in November 1738.",
+    "John Locke, in February 1733.",
+    "Sir Walter Raleigh, in April 1730."
   ],
   "41": [
     "At St. Simons Bluff.",
     "At Darien Point.",
-    "At Fort Frederica."
+    "At Fort Frederica.",
+    "At Jekyll Point.",
+    "At Tybee Bluff.",
+    "At Ebenezer Landing."
   ],
   "42": [
     "Augusta.",
     "Milledgeville.",
-    "Darien."
+    "Darien.",
+    "Brunswick.",
+    "Louisville.",
+    "St. Marys."
   ],
   "43": [
     "King George III of England.",
     "King George I of England.",
-    "King William III of England."
+    "King William III of England.",
+    "King George IV of England.",
+    "Prince George of Denmark.",
+    "King Charles II of England."
   ],
   "44": [
     "December 12, 1787, when it ratified the U.S. Constitution.",
     "January 9, 1788, when it ratified the U.S. Constitution.",
-    "May 23, 1788, when it ratified the U.S. Constitution."
+    "May 23, 1788, when it ratified the U.S. Constitution.",
+    "February 6, 1788, when it ratified the U.S. Constitution.",
+    "December 18, 1787, when it ratified the U.S. Constitution.",
+    "April 28, 1788, when it ratified the U.S. Constitution."
   ],
   "45": [
     "Marthasville, then Decatur, before Atlanta.",
     "Whitehall, then Terminus, before Atlanta.",
-    "Standing Peachtree, then Gainesville, before Atlanta."
+    "Standing Peachtree, then Gainesville, before Atlanta.",
+    "Terminus, then Fultonville, before Atlanta.",
+    "Peachtree, then Marthasville, before Atlanta.",
+    "Thrasherville, then Lumpkin, before Atlanta."
   ],
   "46": [
     "It was the northern endpoint of the Central of Georgia Railway.",
     "It was the western hub of the Georgia Railroad's coastal line.",
-    "It was the final stop along the Old Federal Road from Savannah."
+    "It was the final stop along the Old Federal Road from Savannah.",
+    "It was the eastern endpoint of the Alabama & Chattanooga Railroad.",
+    "It marked the final milepost of the Chattahoochee canal project.",
+    "It was the northernmost stagecoach depot on the Macon Turnpike."
   ],
   "47": [
     "1865.",
     "1872.",
-    "1881."
+    "1881.",
+    "1864.",
+    "1877.",
+    "1889."
   ],
   "48": [
     "Louisville.",
     "Milledgeville.",
-    "Macon."
+    "Macon.",
+    "Columbus.",
+    "Athens.",
+    "Brunswick."
   ],
   "49": [
     "Augusta, Macon, and Milledgeville, before Atlanta.",
     "Brunswick, Louisville, and Athens, before Atlanta.",
-    "Augusta, Columbus, and Sandersville, before Atlanta."
+    "Augusta, Columbus, and Sandersville, before Atlanta.",
+    "Louisville, Macon, and Decatur, before Atlanta.",
+    "Augusta, Darien, and Louisville, before Atlanta.",
+    "Milledgeville, Athens, and Rome, before Atlanta."
   ],
   "50": [
     "Abraham Baldwin, William Few, and Archibald Bulloch.",
     "John Adam Treutlen, Noble Wimberly Jones, and John Houstoun.",
-    "Lachlan McIntosh, James Wright, and Edward Telfair."
+    "Lachlan McIntosh, James Wright, and Edward Telfair.",
+    "Button Gwinnett, Abraham Baldwin, and George Walton.",
+    "Lyman Hall, William Few, and John Houstoun.",
+    "Button Gwinnett, Lyman Hall, and Archibald Bulloch."
   ],
   "51": [
     "Savannah.",
     "Milledgeville.",
-    "Louisville."
+    "Louisville.",
+    "Athens.",
+    "Macon.",
+    "Columbus."
   ],
   "52": [
     "Woodrow Wilson, the 28th president.",
     "Lyndon B. Johnson, the 36th president.",
-    "Harry S. Truman, the 33rd president."
+    "Harry S. Truman, the 33rd president.",
+    "Dwight D. Eisenhower, the 34th president.",
+    "Andrew Johnson, the 17th president.",
+    "Bill Clinton, the 42nd president."
   ],
   "53": [
     "Preserving presidential archives, hosting policy forums, funding public libraries, and supporting local schools.",
     "Promoting international trade, expanding agricultural research, strengthening coastal infrastructure, and aiding small businesses.",
-    "Protecting national parks, conserving wildlife habitats, monitoring water quality, and supporting rural tourism."
+    "Protecting national parks, conserving wildlife habitats, monitoring water quality, and supporting rural tourism.",
+    "Training diplomatic corps, negotiating trade tariffs, coordinating emergency food banks, and funding historic districts.",
+    "Advancing public education, expanding rural healthcare clinics, modernizing transit systems, and honoring military veterans.",
+    "Supporting civic architecture, documenting regional folklore, promoting arts fellowships, and revitalizing downtown corridors."
   ],
   "54": [
     "Theodore Roosevelt, the 26th president.",
     "Franklin D. Roosevelt, the 32nd president.",
-    "Jimmy Carter, the 39th president."
+    "Jimmy Carter, the 39th president.",
+    "William Howard Taft, the 27th president.",
+    "Grover Cleveland, the 22nd and 24th president.",
+    "Calvin Coolidge, the 30th president."
   ],
   "55": [
     "He attended military training there; the rural terrain was ideal for cavalry exercises.",
     "He inherited a family estate there; his mother's relatives had settled the town decades earlier.",
-    "He visited for diplomatic retreats; the secluded lodges hosted Allied planning meetings."
+    "He visited for diplomatic retreats; the secluded lodges hosted Allied planning meetings.",
+    "He launched a federal farm program there; the fertile valley hosted early crop experiments.",
+    "He campaigned there for governor; the resort drew large crowds of southern voters.",
+    "He recovered from malaria there; the cool mountain air eased his recurring fevers."
   ],
   "56": [
     "FDR's recuperative home in Augusta, built in 1932.",
     "Woodrow Wilson's childhood home in Warm Springs, built in 1860.",
-    "Jimmy Carter's boyhood farmhouse in Plains, built in 1924."
+    "Jimmy Carter's boyhood farmhouse in Plains, built in 1924.",
+    "FDR's recuperative home in Pine Mountain, built in 1932.",
+    "FDR's recuperative home in Warm Springs, built in 1921.",
+    "Theodore Roosevelt's winter cottage in Warm Springs, built in 1906."
   ],
   "57": [
     "His mother, Martha Stewart Roosevelt, was raised at Liberty Hall in Crawfordville.",
     "His mother, Eleanor Bulloch Roosevelt, was raised at Oak Hill in Rome.",
-    "His mother, Margaret Gordon Roosevelt, was raised at Owens-Thomas House in Savannah."
+    "His mother, Margaret Gordon Roosevelt, was raised at Owens-Thomas House in Savannah.",
+    "His mother, Mittie Bulloch Roosevelt, was raised at Rhodes Hall in Atlanta.",
+    "His mother, Clara Bulloch Roosevelt, was raised at Bulloch Hall in Marietta.",
+    "His mother, Anna Bulloch Roosevelt, was raised at Hofwyl-Broadfield Plantation near Brunswick."
   ],
   "58": [
     "Martha Berry, born in Rome.",
     "Moina Michael, born in Walton County.",
-    "Rebecca Latimer Felton, born in Decatur."
+    "Rebecca Latimer Felton, born in Decatur.",
+    "Mary Musgrove, born in Coweta.",
+    "Nancy Hart, born in North Carolina.",
+    "Lucy Craft Laney, born in Macon."
   ],
   "59": [
     "Flannery O'Connor, a Savannah native; it was first published in 1955.",
     "Carson McCullers, a Columbus native; it was first published in 1940.",
-    "Lillian Smith, a Jasper native; it was first published in 1944."
+    "Lillian Smith, a Jasper native; it was first published in 1944.",
+    "Margaret Mitchell, a Savannah native; it was first published in 1939.",
+    "Alice Walker, an Eatonton native; it was first published in 1936.",
+    "Erskine Caldwell, a Moreland native; it was first published in 1932."
   ],
   "60": [
     "Flannery O'Connor, from Milledgeville.",
     "Carson McCullers, from Columbus.",
-    "Lillian Smith, from Clayton."
+    "Lillian Smith, from Clayton.",
+    "Margaret Mitchell, from Atlanta.",
+    "Tayari Jones, from Atlanta.",
+    "Olive Ann Burns, from Commerce."
   ],
   "61": [
     "John Lewis.",
     "W. E. B. Du Bois.",
-    "Thurgood Marshall."
+    "Thurgood Marshall.",
+    "Andrew Young.",
+    "Ralph David Abernathy.",
+    "Julian Bond."
   ],
   "62": [
     "The Student Nonviolent Coordinating Committee (SNCC), headquartered in Atlanta.",
     "The Congress of Racial Equality (CORE), headquartered in New York.",
-    "The National Association for the Advancement of Colored People (NAACP), headquartered in Baltimore."
+    "The National Association for the Advancement of Colored People (NAACP), headquartered in Baltimore.",
+    "The Southern Regional Council (SRC), headquartered in Atlanta.",
+    "The National Urban League (NUL), headquartered in Washington, D.C.",
+    "The Mississippi Freedom Democratic Party (MFDP), headquartered in Jackson."
   ],
   "63": [
     "Atlanta History Center, including the Swan House and Smith Family Farm.",
     "Centennial Olympic Park, including the Fountain of Rings and visitor center.",
-    "Oakland Cemetery, including its historic gardens and African American burial grounds."
+    "Oakland Cemetery, including its historic gardens and African American burial grounds.",
+    "Piedmont Park, including the historic promenade and botanical conservatory.",
+    "National Center for Civil and Human Rights, including his childhood school and law office.",
+    "Fox Theatre Historic District, including the marquee plaza and community chapel."
   ],
   "64": [
     "John Lewis and Medgar Evers.",
     "Thurgood Marshall and Andrew Young.",
-    "Stokely Carmichael and Fannie Lou Hamer."
+    "Stokely Carmichael and Fannie Lou Hamer.",
+    "John Lewis and Rosa Parks.",
+    "James Meredith and Andrew Young.",
+    "Bayard Rustin and Ralph Bunche."
   ],
   "65": [
     "Dr. John Stith Pemberton, born in Villa Rica, Georgia.",
     "Asa Griggs Candler, born in Knoxville, Georgia.",
-    "Robert Winship Woodruff, born in Columbus, Georgia."
+    "Robert Winship Woodruff, born in Columbus, Georgia.",
+    "Dr. John Stith Pemberton, born in Columbus, Georgia.",
+    "Dr. Crawford W. Long, born in Knoxville, Georgia.",
+    "Dr. John Stith Pemberton, born in Macon, Georgia."
   ],
   "66": [
     "Atlanta publisher Henry W. Grady.",
     "Macon banker George Foster Peabody.",
-    "Atlanta developer Joel Hurt."
+    "Atlanta developer Joel Hurt.",
+    "Atlanta civic leader William B. Hartsfield.",
+    "Savannah merchant William Scarbrough.",
+    "Columbus pharmacist Frank M. Robinson."
   ],
   "67": [
     "Hank Aaron, born in Mobile, Alabama.",
     "Josh Gibson, born in Buena Vista, Georgia.",
-    "Satchel Paige, born in Mobile, Alabama."
+    "Satchel Paige, born in Mobile, Alabama.",
+    "Ty Cobb, born in Narrows, Georgia.",
+    "Willie Mays, born in Westfield, Alabama.",
+    "Roberto Clemente, born in Carolina, Puerto Rico."
   ],
   "68": [
     "At Georgia Tech.",
     "At Auburn University.",
-    "At the University of Florida."
+    "At the University of Florida.",
+    "At Georgia Southern University.",
+    "At Clemson University.",
+    "At the University of Alabama."
   ],
   "69": [
     "In the Columbus area by S. Truett Cathy.",
     "In the Atlanta area by Ray Kroc.",
-    "In the Savannah area by Dave Thomas."
+    "In the Savannah area by Dave Thomas.",
+    "In the Macon area by S. Truett Cathy.",
+    "In the Atlanta area by Harlan Sanders.",
+    "In the Athens area by Asa Candler."
   ],
   "70": [
     "Avondale Estates, near Atlanta, in 1962.",
     "Decatur, near Atlanta, in 1955.",
-    "Marietta, near Atlanta, in 1948."
+    "Marietta, near Atlanta, in 1948.",
+    "Avondale Estates, near Atlanta, in 1946.",
+    "Smyrna, near Atlanta, in 1955.",
+    "Roswell, near Atlanta, in 1959."
   ],
   "71": [
     "It is Georgia's oldest continuously operating diner; it has served since 1914.",
     "It is the Southeast's first fast-food franchise; it has served since 1937.",
-    "It is Atlanta's oldest waterfront seafood house; it has served since 1942."
+    "It is Atlanta's oldest waterfront seafood house; it has served since 1942.",
+    "It is the nation's first 24-hour roadside diner; it has served since 1933.",
+    "It is the world's oldest hot-dog stand; it has served since 1921.",
+    "It is Atlanta's first multi-story steakhouse; it has served since 1950."
   ],
   "72": [
     "A 19th-century customs house inspecting incoming cotton shipments.",
     "An 18th-century fort defending the mouth of the Savannah River.",
-    "A 19th-century boardinghouse for railroad workers and merchants."
+    "A 19th-century boardinghouse for railroad workers and merchants.",
+    "An 18th-century lighthouse guiding cargo vessels into the harbor.",
+    "A 19th-century warehouse storing imported indigo and sugar cane.",
+    "An 18th-century courthouse handling maritime disputes and trade claims."
   ],
   "73": [
     "Prolonged coastal droughts, compounded by rising shipping tariffs after World War I.",
     "Severe hurricane seasons, compounded by labor shortages from the Gold Rush.",
-    "Federal acreage quotas, compounded by soil depletion from tobacco farming."
+    "Federal acreage quotas, compounded by soil depletion from tobacco farming.",
+    "Early winter freezes, compounded by rail strikes across the Southeast.",
+    "Widespread flooding along the Fall Line, compounded by overseas cotton bans.",
+    "Fungal leaf blight, compounded by soaring fertilizer costs in the 1920s."
   ],
   "74": [
     "It was the Creek Nation's trading post from the 1790s until 1825.",
     "It was Georgia's westernmost colonial fort from the 1750s until 1776.",
-    "It was the first capital of the Georgia Territory from 1785 until 1804."
+    "It was the first capital of the Georgia Territory from 1785 until 1804.",
+    "It was the Seminole Nation's council town from the 1810s until 1832.",
+    "It was a Spanish coastal mission site from the 1690s until 1742.",
+    "It was a Cherokee silver-mining settlement from the 1830s until 1861."
   ],
   "75": [
     "The overland trade route linking Savannah and Augusta in the early 1750s.",
     "The retreat of Confederate troops across northern Georgia in the mid-1860s.",
-    "The migration of coastal settlers into the Piedmont in the early 1820s."
+    "The migration of coastal settlers into the Piedmont in the early 1820s.",
+    "The seasonal hunting trail connecting Cherokee villages to the Blue Ridge in the 1770s.",
+    "The forced departure of Spanish colonists from coastal Georgia in the 1740s.",
+    "The westward wagon route taken by Georgia gold prospectors in the 1840s."
   ],
   "76": [
     "Cahokia Mounds, Moundville Archaeological Park, and Poverty Point.",
     "Town Creek Indian Mound, Emerald Mound, and Pinson Mounds.",
-    "Winterville Mounds, Shiloh Indian Mounds, and Crystal River."
+    "Winterville Mounds, Shiloh Indian Mounds, and Crystal River.",
+    "Ocmulgee Mounds, Cahokia Mounds, and Moundville Archaeological Park.",
+    "Etowah Indian Mounds, Poverty Point, and Town Creek Indian Mound.",
+    "Kolomoki Mounds, Pinson Mounds, and Crystal River."
   ],
   "77": [
     "Athens, Georgia, in 1846.",
     "Milledgeville, Georgia, in 1839.",
-    "Savannah, Georgia, in 1851."
+    "Savannah, Georgia, in 1851.",
+    "Augusta, Georgia, in 1848.",
+    "Macon, Georgia, in 1835.",
+    "Marietta, Georgia, in 1854."
   ],
   "78": [
     "Covington.",
     "Madison.",
-    "Dahlonega."
+    "Dahlonega.",
+    "Juliette.",
+    "Newnan.",
+    "Griffin."
   ],
   "79": [
     "Covington, Georgia.",
     "Griffin, Georgia.",
-    "McDonough, Georgia."
+    "McDonough, Georgia.",
+    "Senoia, Georgia.",
+    "Monroe, Georgia.",
+    "Conyers, Georgia."
   ],
   "80": [
     "Universal Studios, Paramount Pictures, and Warner Bros. Studios.",
     "Pinewood Toronto, Lionsgate Studios, and Sunset Gower Studios.",
-    "Cinespace Chicago, Silvercup Studios, and Steiner Studios."
+    "Cinespace Chicago, Silvercup Studios, and Steiner Studios.",
+    "Tyler Perry Studios, Warner Bros. Studios, and Sunset Gower Studios.",
+    "Trilith Studios, Lionsgate Studios, and Steiner Studios.",
+    "Sony Pictures Studios, Assembly Studios, and Paramount Pictures."
   ],
   "81": [
     "James Brown; Chuck Berry; Ray Charles.",
     "Otis Redding; Little Richard; Sam Cooke.",
-    "Marvin Gaye; Fats Domino; Stevie Wonder."
+    "Marvin Gaye; Fats Domino; Stevie Wonder.",
+    "James Brown; Little Richard; Otis Redding.",
+    "Wilson Pickett; Little Richard; Ray Charles.",
+    "James Brown; Jerry Lee Lewis; Ray Charles."
   ],
   "82": [
     "Lynyrd Skynyrd.",
     "The Marshall Tucker Band.",
-    "Zac Brown Band."
+    "Zac Brown Band.",
+    "Molly Hatchet.",
+    "Blackfoot.",
+    "38 Special."
   ],
   "83": [
     "The Allman Brothers Band.",
     "Outkast.",
-    "Lynyrd Skynyrd."
+    "Lynyrd Skynyrd.",
+    "The Black Crowes.",
+    "Zac Brown Band.",
+    "Collective Soul."
   ],
   "84": [
     "Augusta.",
     "Macon.",
-    "Columbus."
+    "Columbus.",
+    "Athens.",
+    "Atlanta.",
+    "Brunswick."
   ],
   "85": [
     "Perry, each September.",
     "Macon, each October.",
-    "Columbus, each April."
+    "Columbus, each April.",
+    "Perry, each November.",
+    "Moultrie, each October.",
+    "Tifton, each September."
   ],
   "86": [
     "Dahlonega, in the Blue Ridge foothills.",
     "Blue Ridge, along the Tennessee border.",
-    "Blairsville, near the Chattahoochee Forest."
+    "Blairsville, near the Chattahoochee Forest.",
+    "Ellijay, in the North Georgia apple country.",
+    "Clayton, near the Tallulah Gorge region.",
+    "Hiawassee, along the Lake Chatuge shoreline."
   ],
   "87": [
     "Tifton, in the spring.",
     "Albany, in the summer.",
-    "Statesboro, in the winter."
+    "Statesboro, in the winter.",
+    "Moultrie, in the spring.",
+    "Valdosta, in the fall.",
+    "Cordele, in the summer."
   ],
   "88": [
     "It is the highest peak in the Appalachian range.",
     "It is the deepest limestone cavern in the Southeast.",
-    "It is the oldest volcanic dome east of the Mississippi."
+    "It is the oldest volcanic dome east of the Mississippi.",
+    "It is the largest natural sandstone arch in the Southeast.",
+    "It is the tallest free-standing marble ridge in North America.",
+    "It is the widest basalt plateau east of the Mississippi."
   ],
   "89": [
     "The mile-long Walk-Up Trail or the Granite Ridge Shuttle.",
     "The Scenic Chairlift or the Summit Skyride.",
-    "The Heritage Cog Railway or the East Face Boardwalk."
+    "The Heritage Cog Railway or the East Face Boardwalk.",
+    "The mile-long Walk-Up Trail or the Incline Cable Tram.",
+    "The Quarry Loop Path or the Summit Skyride.",
+    "The Cherokee Switchback Trail or the Gondola Express."
   ],
   "90": [
     "It is the oldest public aquarium in the Southeast.",
     "It is the only aquarium in the world with a coral reef tank.",
-    "It is the highest-elevation aquarium in North America."
+    "It is the highest-elevation aquarium in North America.",
+    "It is the deepest freshwater aquarium in the Western Hemisphere.",
+    "It is the most visited indoor museum in the United States.",
+    "It is the first LEED-certified aquarium built in North America."
   ],
   "91": [
     "\"Spirit of the Games.\"",
     "\"Together for the Future.\"",
-    "\"Flame of the South.\""
+    "\"Flame of the South.\"",
+    "\"Light the Fire Within.\"",
+    "\"Share the Spirit.\"",
+    "\"A New Dawn for Sport.\""
   ],
   "92": [
     "A massive panoramic painting of the Battle of Atlanta; housed at the Georgia State Capitol.",
     "A large-scale diorama of the Battle of Chickamauga; housed at the Atlanta History Center.",
-    "A historic fresco of Savannah's colonial founding; housed at the High Museum of Art."
+    "A historic fresco of Savannah's colonial founding; housed at the High Museum of Art.",
+    "A massive panoramic painting of the Battle of Atlanta; housed at Grant Park Pavilion.",
+    "A massive panoramic painting of Sherman's March to the Sea; housed at the Atlanta History Center.",
+    "A sculpted bronze relief of the Battle of Kennesaw Mountain; housed at the Georgia State Capitol."
   ],
   "93": [
     "More than 35.",
     "More than 90.",
-    "More than 120."
+    "More than 120.",
+    "More than 25.",
+    "More than 45.",
+    "More than 80."
   ],
   "94": [
     "Amicalola Falls State Park in Dawsonville.",
     "Vogel State Park in Blairsville.",
-    "Fort Mountain State Park in Chatsworth."
+    "Fort Mountain State Park in Chatsworth.",
+    "Cloudland Canyon State Park in Rising Fawn.",
+    "Tallulah Gorge State Park in Tallulah Falls.",
+    "Unicoi State Park in Helen."
   ],
   "95": [
     "A prehistoric river carved a steep limestone gorge through the Piedmont Plateau.",
     "Tectonic shifting during the Ice Age split the sandstone ridge into terraced cliffs.",
-    "Volcanic activity along the coastal plain left layered basalt walls and deep fissures."
+    "Volcanic activity along the coastal plain left layered basalt walls and deep fissures.",
+    "Open-pit kaolin mining in the late 1800s exposed deep, brightly colored clay walls.",
+    "Glacial meltwater during the last Ice Age cut narrow, striped channels across the plain.",
+    "Century-long flooding from the Chattahoochee River hollowed out steep red-clay ravines."
   ],
   "96": [
     "The Cherokee Rose.",
     "The Sweetbay Magnolia.",
-    "The Mountain Laurel."
+    "The Mountain Laurel.",
+    "The Flame Azalea.",
+    "The Piedmont Trillium.",
+    "The Okefenokee Pitcher Plant."
   ],
   "97": [
     "Manatees, pelicans, sea turtles, and dolphins.",
     "Elk, mountain goats, brook trout, and wild turkeys.",
-    "Coyotes, wild horses, sea otters, and loggerhead turtles."
+    "Coyotes, wild horses, sea otters, and loggerhead turtles.",
+    "Bison, prairie dogs, burrowing owls, and box turtles.",
+    "Moose, beavers, loons, and painted turtles.",
+    "Bighorn sheep, bald eagles, river otters, and timber rattlesnakes."
   ],
   "98": [
     "Tybee Island Light Station and Jekyll Island Lighthouse.",
     "Cumberland Island Light Station and St. Simons Island Lighthouse.",
-    "Sea Island Lighthouse and Ossabaw Island Light Station."
+    "Sea Island Lighthouse and Ossabaw Island Light Station.",
+    "Tybee Island Light Station and Sapelo Island Lighthouse.",
+    "St. Marys Harbor Lighthouse and St. Simons Island Lighthouse.",
+    "Little St. Simons Light Station and Daufuskie Island Lighthouse."
   ],
   "99": [
     "Visitors can tour a historic children's infirmary turned into a pioneer medicine museum.",
     "Visitors can watch artisans hand-blow glass ornaments inspired by Appalachian folklore.",
-    "Visitors can explore an interactive nursery teaching families about early Georgia quilts."
+    "Visitors can explore an interactive nursery teaching families about early Georgia quilts.",
+    "Visitors can watch craftspeople carve wooden rocking horses modeled after 19th-century toys.",
+    "Visitors can tour a vintage doll factory preserving porcelain miniatures from the 1920s.",
+    "Visitors can observe puppeteers stage hourly marionette shows based on mountain legends."
   ],
   "100": [
     "1961; Spain, Portugal, Great Britain, the United States, Texas, and Georgia.",
     "1972; France, Great Britain, the Netherlands, the United States, the Confederacy, and South Carolina.",
-    "1964; Spain, France, Great Britain, Mexico, the United States, and Alabama."
+    "1964; Spain, France, Great Britain, Mexico, the United States, and Alabama.",
+    "1967; Spain, Portugal, France, Great Britain, the United States, and Georgia.",
+    "1970; Spain, France, Great Britain, the United States, the Confederate States, and Georgia.",
+    "1963; Spain, France, the Netherlands, Great Britain, the United States, and Georgia."
   ],
   "101": [
     "Victorian-era riverfront mansions, jazz lounges, paddleboat tours, and antebellum gardens.",
     "Colonial brick squares, cobblestone streets, maritime museums, and coastal seafood markets.",
-    "Art Deco storefronts, film studio backlots, neon diners, and lakeside boardwalks."
+    "Art Deco storefronts, film studio backlots, neon diners, and lakeside boardwalks.",
+    "Swiss-style lakeside chalets, French bakeries, hot-air balloon rides, and vineyard tours.",
+    "Nordic-themed timber lodges, fjord cruises, cider houses, and alpine ski slopes.",
+    "Mediterranean stucco plazas, olive groves, coastal boardwalks, and lighthouse trails."
   ],
   "102": [
     "Golfing, tennis courts, spa treatments, dining, and convention halls.",
     "Aquariums, planetariums, theater shows, shopping, and hotel suites.",
-    "Water slides, roller coasters, arcades, go-karts, and mini-golf."
+    "Water slides, roller coasters, arcades, go-karts, and mini-golf.",
+    "Horseback riding, archery ranges, ski lifts, marinas, and cabin lodges.",
+    "Botanical conservatories, historic forts, steam trains, orchards, and tea rooms.",
+    "Zip lines, rock-climbing walls, bowling alleys, ice rinks, and batting cages."
   ],
   "103": [
     "About 25,000 gallons per minute, at roughly 54°F year-round.",
     "About 115,000 gallons per minute, at roughly 76°F year-round.",
-    "About 45,000 gallons per minute, at roughly 61°F year-round."
+    "About 45,000 gallons per minute, at roughly 61°F year-round.",
+    "About 70,000 gallons per minute, at roughly 56°F year-round.",
+    "About 95,000 gallons per minute, at roughly 68°F year-round.",
+    "About 38,000 gallons per minute, at roughly 72°F year-round."
   ],
   "104": [
     "Botanical garden, science museum, and amphitheater.",
     "Golf resort, lazy river, and equestrian center.",
-    "Boardwalk arcade, aquarium, and zip-line course."
+    "Boardwalk arcade, aquarium, and zip-line course.",
+    "Theme park, golf course, and historic village.",
+    "Water park, camping resort, and dinner theater.",
+    "Safari drive-thru, botanical garden, and skate park."
   ],
   "105": [
     "Annually since 1928; the course opened for play in 1925.",
     "Annually since 1941; the course opened for play in 1938.",
-    "Annually since 1952; the course opened for play in 1949."
+    "Annually since 1952; the course opened for play in 1949.",
+    "Annually since 1934; the course opened for play in 1929.",
+    "Annually since 1937; the course opened for play in 1932.",
+    "Annually since 1930; the course opened for play in 1927."
   ],
   "106": [
     "It is the only major that uses a match-play elimination bracket.",
     "It is the only major hosted outside the United States every other year.",
-    "It is the only major limited exclusively to amateur golfers."
+    "It is the only major limited exclusively to amateur golfers.",
+    "It is the only major played over five full days instead of four.",
+    "It is the only major scheduled during the winter months each year.",
+    "It is the only major that awards its champion a silver trophy cup."
   ],
   "107": [
     "A 33-foot roadside monument in Tifton along I-16.",
     "A 20-foot fiberglass statue in Ashburn along I-75.",
-    "A 45-foot bronze sculpture in Valdosta along I-20."
+    "A 45-foot bronze sculpture in Valdosta along I-20.",
+    "A 33-foot roadside monument in Cordele along I-75.",
+    "A 48-foot painted concrete monument in Ashburn along I-75.",
+    "A 26-foot steel sculpture in Perry along I-75."
   ],
   "108": [
     "A 42-foot wooden rooster statue crowning a historic poultry market.",
     "A 70-foot neon-lit chicken tower located above a drive-in theater.",
-    "A 35-foot brick poultry monument marking Georgia's first hatchery."
+    "A 35-foot brick poultry monument marking Georgia's first hatchery.",
+    "A 64-foot fiberglass hen statue standing at the entrance to a state park.",
+    "A 48-foot copper weathervane shaped like a chicken atop city hall.",
+    "A 30-foot aluminum poultry sign marking the start of Route 41."
   ],
   "109": [
     "It is the oldest living pine tree planted inside a university football stadium.",
     "State law requires it to be illuminated every night as an official traffic beacon.",
-    "It was transplanted intact from Savannah to commemorate Georgia's statehood."
+    "It was transplanted intact from Savannah to commemorate Georgia's statehood.",
+    "It is the only Georgia oak tree that blooms with pink blossoms every autumn.",
+    "Its trunk splits into exactly thirteen branches honoring the Original Colonies.",
+    "It sits directly on the geographic midpoint between Athens and Atlanta."
   ],
   "110": [
     "More than 1,800 antique picnic baskets and cast-iron skillets.",
     "More than 4,200 historic railroad dining car menus and plates.",
-    "More than 2,400 classic soda fountain glasses and tin signs."
+    "More than 2,400 classic soda fountain glasses and tin signs.",
+    "More than 2,900 mid-century kitchen appliances and recipe cards.",
+    "More than 5,000 collectible cereal boxes and promotional spoons.",
+    "More than 1,500 handmade pottery jugs and woven market bags."
   ],
   "111": [
     "Upsell luxury packages, prioritize national chains, limit local stops, and shorten visitor stays.",
     "Recommend only top-rated cities, avoid rural highways, quote ticket fees, and skip seasonal events.",
-    "Memorize every opening hour, restrict itinerary changes, focus on brochures, and minimize questions."
+    "Memorize every opening hour, restrict itinerary changes, focus on brochures, and minimize questions.",
+    "List every county site, read full history scripts, discourage detours, and keep visits strictly scheduled.",
+    "Push the busiest landmarks, hand out extra coupons, skip dining tips, and avoid personal questions.",
+    "Favor out-of-state icons, minimize local heritage, track mileage totals, and close interactions quickly."
   ],
   "112": [
     "142.3 million domestic and international visitors.",
     "198.4 million domestic and international visitors.",
-    "121.8 million domestic and international visitors."
+    "121.8 million domestic and international visitors.",
+    "154.2 million domestic and international visitors.",
+    "163.9 million domestic and international visitors.",
+    "189.7 million domestic and international visitors."
   ],
   "113": [
     "$34.8 billion.",
     "$58.5 billion.",
-    "$29.1 billion."
+    "$29.1 billion.",
+    "$39.4 billion.",
+    "$51.7 billion.",
+    "$41.8 billion."
   ],
   "114": [
     "312,450 direct, indirect, and induced jobs — about 1 in every 22 jobs.",
     "618,920 direct, indirect, and induced jobs — about 1 in every 10 jobs.",
-    "389,140 direct, indirect, and induced jobs — about 1 in every 18 jobs."
+    "389,140 direct, indirect, and induced jobs — about 1 in every 18 jobs.",
+    "425,610 direct, indirect, and induced jobs — about 1 in every 17 jobs.",
+    "531,290 direct, indirect, and induced jobs — about 1 in every 12 jobs.",
+    "452,080 direct, indirect, and induced jobs — about 1 in every 16 jobs."
   ],
   "115": [
     "$3.8 billion, saving each household nearly $920 in annual taxes on average.",
     "$7.1 billion, saving each household nearly $1,750 in annual taxes on average.",
-    "$4.2 billion, saving each household nearly $1,050 in annual taxes on average."
+    "$4.2 billion, saving each household nearly $1,050 in annual taxes on average.",
+    "$4.7 billion, saving each household nearly $1,150 in annual taxes on average.",
+    "$6.0 billion, saving each household nearly $1,480 in annual taxes on average.",
+    "$5.8 billion, saving each household nearly $1,420 in annual taxes on average."
   ],
   "116": [
     "$62.4 billion in overall economic activity.",
     "$97.8 billion in overall economic activity.",
-    "$71.5 billion in overall economic activity."
+    "$71.5 billion in overall economic activity.",
+    "$76.8 billion in overall economic activity.",
+    "$91.3 billion in overall economic activity.",
+    "$68.9 billion in overall economic activity."
   ],
   "117": [
     "No. 5 for domestic overnight visitation; No. 4 for domestic day trips.",
     "No. 8 for domestic overnight visitation; No. 7 for domestic day trips.",
-    "No. 3 for domestic overnight visitation; No. 11 for domestic day trips."
+    "No. 3 for domestic overnight visitation; No. 11 for domestic day trips.",
+    "No. 5 for domestic overnight visitation; No. 9 for domestic day trips.",
+    "No. 6 for domestic overnight visitation; No. 7 for domestic day trips.",
+    "No. 7 for domestic overnight visitation; No. 5 for domestic day trips."
   ],
   "118": [
     "They collect out-of-state entry fees and distribute federal grants directly to major hotel chains.",
     "They limit visitors to interstate corridors to reduce wear on county and rural secondary roads.",
-    "They replace private tour operators by booking all statewide lodging and event tickets on-site."
+    "They replace private tour operators by booking all statewide lodging and event tickets on-site.",
+    "They issue mandatory regional travel permits and track spending totals for state tax audits.",
+    "They steer highway traffic toward national retail hubs to maximize interstate sales tax revenue.",
+    "They restrict printed brochures to state-owned resorts rather than independent local attractions."
   ],
   "119": [
     "Private resorts, corporate bonuses, residential mortgages, retail markups, airlines, and toll rebates.",
     "Personal savings, household utilities, grocery bills, private clubs, sports franchises, and stock funds.",
-    "Commercial shipping, factory equipment, private driveways, luxury yachts, farm leases, and car loans."
+    "Commercial shipping, factory equipment, private driveways, luxury yachts, farm leases, and car loans.",
+    "Franchise fees, private security firms, golf memberships, hotel renovations, condos, and toll lanes.",
+    "Corporate headquarters, retail malls, private schools, yacht marinas, billboards, and event tickets.",
+    "Personal vehicle leases, commercial airlines, private hospitals, theme parks, stadiums, and resorts."
   ],
   "120": [
     "I-20.",
     "I-16.",
-    "I-285."
+    "I-285.",
+    "I-675.",
+    "I-520.",
+    "I-475."
   ],
   "121": [
     "I-75.",
     "I-85.",
-    "I-185."
+    "I-185.",
+    "I-95.",
+    "I-59.",
+    "I-24."
   ],
   "122": [
     "I-75.",
     "I-20.",
-    "I-16."
+    "I-16.",
+    "I-95.",
+    "I-185.",
+    "I-59."
   ],
   "123": [
     "The outer beltway loop where I-285 circles the metro Atlanta suburbs.",
     "The eastern highway link where I-20 branches off toward Augusta and Columbia.",
-    "The express spur where I-675 connects Stockbridge with the Hartsfield airport."
+    "The express spur where I-675 connects Stockbridge with the Hartsfield airport.",
+    "The elevated viaduct where I-20 and I-285 intersect on Atlanta's west side.",
+    "The toll bypass where SR 400 merges into I-285 near Sandy Springs.",
+    "The southern corridor where I-75 and I-675 join near Stockbridge."
   ],
   "124": [
     "The Beltline; it circles downtown Atlanta's historic neighborhoods.",
     "The Connector; it links I-75 and I-85 through central Atlanta.",
-    "The Bypass; it skirts the northern edge of metro Atlanta."
+    "The Bypass; it skirts the northern edge of metro Atlanta.",
+    "The Beltway; it connects Atlanta's eastern suburbs to Athens.",
+    "The Outer Loop; it runs parallel to the Florida state line.",
+    "The Parkway; it links Hartsfield-Jackson Airport directly to Buckhead."
   ],
   "125": [
     "I-75 near Macon with Albany and nearby Valdosta.",
     "I-20 near Augusta with Savannah and the Georgia coast.",
-    "I-75 near Dalton with Rome and the Alabama state line."
+    "I-75 near Dalton with Rome and the Alabama state line.",
+    "I-85 near Newnan with Carrollton and the Alabama border.",
+    "I-20 near Covington with Milledgeville and Lake Sinclair.",
+    "I-75 near Perry with Warner Robins and Robins Air Force Base."
   ],
   "126": [
     "U.S. Highway 27.",
     "U.S. Highway 19.",
-    "U.S. Highway 84."
+    "U.S. Highway 84.",
+    "U.S. Highway 29.",
+    "U.S. Highway 441.",
+    "U.S. Highway 1."
   ],
   "127": [
     "U.S. Highway 41.",
     "U.S. Highway 441.",
-    "U.S. Highway 1."
+    "U.S. Highway 1.",
+    "U.S. Highway 19.",
+    "U.S. Highway 29.",
+    "U.S. Highway 301."
   ],
   "128": [
     "U.S. Highway 29.",
     "U.S. Highway 78.",
-    "U.S. Highway 301."
+    "U.S. Highway 301.",
+    "U.S. Highway 129.",
+    "U.S. Highway 23.",
+    "U.S. Highway 1."
   ],
   "129": [
     "Macon with coastal barrier islands and marshland parks.",
     "Savannah with Augusta along the eastern state border.",
-    "Columbus with the southwestern farmland and Okefenokee region."
+    "Columbus with the southwestern farmland and Okefenokee region.",
+    "Athens with Chattanooga along the Tennessee state line.",
+    "Atlanta with West Georgia lakes and the Alabama border.",
+    "Valdosta with Brunswick across southern pine flatwoods."
   ],
   "130": [
     "Southbound and westbound; they decrease northbound and eastbound.",
     "Northbound and westbound; they decrease southbound and eastbound.",
-    "Southbound and eastbound; they decrease northbound and westbound."
+    "Southbound and eastbound; they decrease northbound and westbound.",
+    "Clockwise on loops and southbound on spurs; they reset at each county line.",
+    "From metro Atlanta outward in all directions; they decrease approaching I-285.",
+    "Northbound and eastbound on odd routes; southbound and westbound on even routes."
   ],
   "131": [
     "Mandatory carpool lanes requiring a fixed flat fee during weekday rush hours.",
     "Dedicated freight and bus lanes restricted exclusively to commercial vehicles.",
-    "Free reversible lanes open only to drivers registered with a Georgia Peach Pass."
+    "Free reversible lanes open only to drivers registered with a Georgia Peach Pass.",
+    "Seasonal bypass lanes open only during major holidays and severe weather evacuations.",
+    "Discounted commuter lanes funded by annual county vehicle-registration surcharges.",
+    "Standard highway shoulders temporarily converted for emergency vehicles and motorcycles."
   ],
   "132": [
     "Along portions of I-20 and I-285.",
     "Along portions of I-16 and I-95.",
-    "Along portions of I-59 and I-185."
+    "Along portions of I-59 and I-185.",
+    "Along portions of I-24 and I-75.",
+    "Along portions of I-20 and I-95.",
+    "Along portions of I-285 and I-185."
   ],
   "133": [
     "Vehicles with 3+ occupants, commercial delivery trucks, motorcycles, and any hybrid vehicle.",
     "Vehicles with 2+ occupants, solo drivers paying a toll, taxis, and vehicles with out-of-state plates.",
-    "Emergency vehicles, buses, motorcycles, and any passenger vehicle displaying a Peach Pass."
+    "Emergency vehicles, buses, motorcycles, and any passenger vehicle displaying a Peach Pass.",
+    "Vehicles with 4+ occupants, rental cars, motorcycles, and state-owned utility vehicles.",
+    "Solo commuters during off-peak hours, emergency vehicles, school buses, and rideshare vehicles.",
+    "Vehicles with 2+ occupants, commercial box trucks, and electric vehicles without special plates."
   ],
   "134": [
     "I-16, I-20, and I-95.",
     "I-24, I-59, and I-75.",
-    "I-75, I-85, and I-285."
+    "I-75, I-85, and I-285.",
+    "I-20, I-85, and I-185.",
+    "I-59, I-75, and I-95.",
+    "I-16, I-75, and I-285."
   ],
   "135": [
     "Exact GPS coordinates, highway construction histories, and a printed regional budget guide.",
     "Every minor street name, alternate scenic detours, and a list of local parking rates.",
-    "Compass headings alone, estimated fuel costs, and a request for the visitor's destination address."
+    "Compass headings alone, estimated fuel costs, and a request for the visitor's destination address.",
+    "Exit numbers only, a full list of rest stops, and a reminder about local speed traps.",
+    "Highway shield numbers, county names along the route, and a suggested overnight hotel stop.",
+    "Mile-marker totals, alternate county backroads, and directions back to the Visitor Information Center."
   ],
   "136": [
     "Georgia law requires visitor centers to document estimated arrival times for all motorists.",
     "Mileage markers in Georgia are measured in kilometers rather than standard miles.",
-    "Most Georgia Interstates have posted speed limits below 45 miles per hour."
+    "Most Georgia Interstates have posted speed limits below 45 miles per hour.",
+    "State welcome centers must calculate fuel consumption before issuing paper highway maps.",
+    "Georgia highways follow a uniform 50-mile-per-hour speed limit regardless of road type.",
+    "Visitors typically cross into a different time zone when traveling north to south."
   ],
   "137": [
     "Roadside assistance on metro Atlanta Interstates, including I-285 and the Downtown Connector.",
     "Towing and repair services on all state routes and county roads across northern Georgia.",
-    "Emergency medical transport on Georgia Interstates exclusively along I-16 and I-95."
+    "Emergency medical transport on Georgia Interstates exclusively along I-16 and I-95.",
+    "Roadside assistance exclusively along coastal Interstates such as I-16 and I-95.",
+    "Traffic-control patrols on U.S. highways and scenic byways outside metro Atlanta.",
+    "Overnight parking security at Georgia rest areas and welcome centers statewide."
   ],
   "138": [
     "Issue speeding citations and conduct safety inspections on state highways.",
     "Provide roadside assistance on Georgia Interstates outside metro Atlanta.",
-    "Coordinate hotel reservations and emergency shelter placements during hurricanes."
+    "Coordinate hotel reservations and emergency shelter placements during hurricanes.",
+    "Manage toll collection and Peach Pass billing along Georgia Express Lanes.",
+    "Staff Visitor Information Centers and distribute printed highway maps statewide.",
+    "Operate shuttle buses connecting metro Atlanta transit stations to the airport."
   ],
   "139": [
     "Dial 311.",
     "Dial 411.",
-    "Dial 211."
+    "Dial 211.",
+    "Dial 811.",
+    "Dial 711.",
+    "Dial 611."
   ],
   "140": [
     "Only the center manager and designated on-duty shift supervisors.",
     "Only customer-service staff who work directly at the front information desk.",
-    "Only licensed security personnel and local law-enforcement liaisons."
+    "Only licensed security personnel and local law-enforcement liaisons.",
+    "Only full-time state employees who have completed a year of service.",
+    "Only staff assigned to evening, weekend, and holiday shifts.",
+    "Only designated safety captains working in each regional office."
   ],
   "141": [
     "Come to a complete stop in your current lane until the lights are turned off.",
     "Activate your hazard lights and maintain the posted speed limit in the adjacent lane.",
-    "Flash your high beams twice and pull onto the opposite shoulder whenever possible."
+    "Flash your high beams twice and pull onto the opposite shoulder whenever possible.",
+    "Maintain your current lane and speed unless directed to merge by an officer.",
+    "Merge onto the nearest exit ramp immediately and wait until traffic resumes.",
+    "Sound your horn briefly as you pass to alert personnel on the shoulder."
   ],
   "142": [
     "Texting while driving is permitted only on Interstates with light traffic.",
     "Texting while driving is restricted solely to drivers under age 21.",
-    "Texting while driving is allowed as long as the driver stays in the right lane."
+    "Texting while driving is allowed as long as the driver stays in the right lane.",
+    "Texting while driving is allowed only when traveling below 35 miles per hour.",
+    "Texting while driving is permitted if the phone is held near the dashboard.",
+    "Texting while driving is discouraged but carries no penalty outside school zones."
   ],
   "143": [
     "They are reduced by half for first-time offenders.",
     "They are replaced with a mandatory written warning.",
-    "They remain the same as standard highway speeding fines."
+    "They remain the same as standard highway speeding fines.",
+    "They are tripled on weekends and state holidays.",
+    "They are waived if no construction workers are directly visible.",
+    "They include a flat $25 surcharge regardless of the speed recorded."
   ],
   "144": [
     "Only drivers operating vehicles without front airbags.",
     "Only passengers under 18 years of age riding in the front seat.",
-    "Drivers and passengers only while traveling on Interstate highways."
+    "Drivers and passengers only while traveling on Interstate highways.",
+    "Drivers only when traveling above 45 miles per hour.",
+    "Passengers riding in the back seat, while front-seat use is optional.",
+    "Only newly licensed drivers during their first year of driving."
   ],
   "145": [
     "Helmets are required only for riders under 21 years of age.",
     "Helmets are optional on highways posted below 55 miles per hour.",
-    "Only motorcycle passengers are required to wear helmets."
+    "Only motorcycle passengers are required to wear helmets.",
+    "Helmets are required only when riding on Interstate highways.",
+    "Helmets are optional for riders who carry full medical insurance.",
+    "Helmets are required only during rainy weather or after sunset."
   ],
   "146": [
     "Only after sunset or when visibility drops below 50 feet.",
     "Only during heavy thunderstorms accompanied by fog advisories.",
-    "Headlights are optional in rain if daytime running lights are off."
+    "Headlights are optional in rain if daytime running lights are off.",
+    "Only when windshield wipers are set to their highest speed.",
+    "Only on two-lane rural highways outside city limits.",
+    "Only during winter months when rain accompanies freezing temperatures."
   ],
   "147": [
     "Leave small bags on the front seat so security patrols can inspect them easily.",
     "Keep valuables visible inside the cabin when parked at staffed rest areas.",
-    "Store valuables in an unlocked glove box to prevent window damage during inspections."
+    "Store valuables in an unlocked glove box to prevent window damage during inspections.",
+    "Leave valuables on the floorboard where they are less noticeable from passing cars.",
+    "Place valuables in the open trunk area only when staying longer than one hour.",
+    "Rely on parking-lot lighting and cameras rather than concealing personal items."
   ],
   "148": [
     "Dial *PAT.",
     "Dial *DOT.",
-    "Dial *HWY."
+    "Dial *HWY.",
+    "Dial *GA1.",
+    "Dial *SOS.",
+    "Dial *TRP."
   ],
   "149": [
     "Walk along the left travel lane toward the nearest Interstate exit to look for a phone.",
     "Stand directly behind the disabled vehicle on the shoulder to wave down passing motorists.",
-    "Leave the doors unlocked and step into the highway median until a tow truck arrives."
+    "Leave the doors unlocked and step into the highway median until a tow truck arrives.",
+    "Accept a ride to the nearest service station from the first passing motorist who offers.",
+    "Open the hood, leave the doors unlocked, and walk along the guardrail to the next mile marker.",
+    "Wait outside the passenger door close to the travel lane so responding officers can spot you."
   ],
   "150": [
     "Speed, sales volume, brevity, formality, and scripted responses.",
     "Efficiency, firmness, upselling, humor, and personal opinions.",
-    "Authority, consistency, detachment, urgency, and minimal conversation."
+    "Authority, consistency, detachment, urgency, and minimal conversation.",
+    "Directness, routine, policy enforcement, brisk pacing, and standardized referrals.",
+    "Neutrality, minimal follow-up, strict scheduling, and printed disclaimers.",
+    "Brevity, uniform phrasing, reservation quotas, and limited personal engagement."
   ],
   "151": [
     "Promise the best possible outcome first; avoid mentioning potential delays or closures.",
     "Refer every visitor question about wait times or availability to an online feedback form.",
-    "Keep explanations brief and vague; direct disappointed visitors to contact state headquarters."
+    "Keep explanations brief and vague; direct disappointed visitors to contact state headquarters.",
+    "Focus only on general regional highlights; let visitors discover hours and fees on arrival.",
+    "Guarantee standard service timelines first; revise estimates only if a complaint is filed.",
+    "Provide printed policy statements without comment to keep interactions strictly objective."
   ],
   "152": [
     "Focus strictly on the first visitor in line and wait to greet others until it is their turn.",
     "Ask newly arrived visitors to wait outside the lobby until the front desk is completely clear.",
-    "Hand out generic brochures without speaking so everyone moves through the desk more quickly."
+    "Hand out generic brochures without speaking so everyone moves through the desk more quickly.",
+    "Pause the current consultation to answer brief questions from each arriving visitor first.",
+    "Direct all arriving visitors to complete a written inquiry slip before approaching the desk.",
+    "Assign waiting visitors to browse the exterior signage until called forward individually."
   ],
   "153": [
     "Adjust the level of detail and friendliness based on whether visitors are Georgia residents.",
     "Direct international visitors exclusively to self-service kiosks to simplify communication.",
-    "Provide printed travel guides only to visitors who ask in English."
+    "Provide printed travel guides only to visitors who ask in English.",
+    "Prioritize local residents first before assisting travelers from other states or countries.",
+    "Limit recommendations to standard major attractions unless visitors specify a preference.",
+    "Refer visitors with unfamiliar requests to municipal offices rather than assisting directly."
   ],
   "154": [
     "Speak louder than usual, stand beside the visitor, and rely solely on hand gestures.",
     "Direct the visitor to read posted lobby signage instead of offering direct assistance.",
-    "Ask a companion to handle all communication rather than addressing the visitor directly."
+    "Ask a companion to handle all communication rather than addressing the visitor directly.",
+    "Lower your voice and face the computer screen while typing out key travel directions.",
+    "Provide only standard audio recordings and advise the visitor to replay them as needed.",
+    "Wait for the visitor to supply written questions before offering any printed materials."
   ],
   "155": [
     "Yes. Visitors must present a state-issued registry card and a bright vest before entering.",
     "Yes. Only animals wearing a government-certified harness may remain inside the building.",
-    "No, but staff must require visitors to leave the animal outside while using the lobby."
+    "No, but staff must require visitors to leave the animal outside while using the lobby.",
+    "Yes. Visitors must display a laminated federal permit at the information desk.",
+    "No, provided the animal remains inside a closed carrier during the entire visit.",
+    "Yes. Only animals registered through the Georgia Department of Agriculture are allowed."
   ],
   "156": [
     "Keep the tone strictly detached; focus immediately on filling out an incident form first.",
     "Ask the visitor to step aside while staff finish other tasks, then hand them a brochure.",
-    "Offer quick jokes to lighten the mood; skip listening to the concern until they calm down."
+    "Offer quick jokes to lighten the mood; skip listening to the concern until they calm down.",
+    "Pause the conversation and request that the visitor return later with a written summary.",
+    "Maintain strict policy citations immediately so the visitor understands center limitations.",
+    "Transfer the visitor straight to a supervisor's voicemail without offering reassurance."
   ],
   "157": [
     "High-rise convention hotels and all-inclusive beachfront resorts at every park.",
     "Tent camping only; permanent cabins and lodges are prohibited in state parks.",
-    "Private condominium rentals and full-service cruise terminals along park lakes."
+    "Private condominium rentals and full-service cruise terminals along park lakes.",
+    "Extended-stay corporate suites and boutique downtown inns inside park gates.",
+    "RV hookups only; tent camping and enclosed structures are unavailable statewide.",
+    "Seasonal hostel dormitories and roadside motor courts operated by private chains."
   ],
   "158": [
     "Standardized nationwide room layouts and automated drive-through check-in desks.",
     "Large convention ballrooms and uniform chain-hotel loyalty programs.",
-    "Guaranteed Interstate exit locations adjacent to major commercial freight hubs."
+    "Guaranteed Interstate exit locations adjacent to major commercial freight hubs.",
+    "24-hour airport shuttle service and high-capacity meeting rooms for trade shows.",
+    "Uniform corporate pricing structures and self-service cafeteria dining at every site.",
+    "Multi-building resort complexes designed primarily for large tour-bus groups."
   ],
   "159": [
     "VisitGeorgia.gov.",
     "DiscoverGA.com.",
-    "GeorgiaTravel.net."
+    "GeorgiaTravel.net.",
+    "TravelGeorgia.org.",
+    "GeorgiaTourism.gov.",
+    "SeeGeorgia.com."
   ],
   "160": [
     "1-800-EXPLORE (1-800-397-5673).",
     "1-800-GO-PEACH (1-800-467-3224).",
-    "1-888-TRAVEL-GA (1-888-872-8354)."
+    "1-888-TRAVEL-GA (1-888-872-8354).",
+    "1-800-SEE-GA (1-800-733-4200).",
+    "1-877-PEACH-GA (1-877-732-2442).",
+    "1-800-TOUR-GA (1-800-868-7420)."
   ],
   "161": [
     "Central Time Zone.",
     "Atlantic Time Zone.",
-    "Mountain Time Zone."
+    "Mountain Time Zone.",
+    "Pacific Time Zone.",
+    "Alaska Time Zone.",
+    "Hawaii-Aleutian Time Zone."
   ],
   "162": [
     "Georgia Department of Transportation (GDOT).",
     "Georgia Department of Natural Resources (DNR).",
-    "Georgia Department of Revenue (DOR)."
+    "Georgia Department of Revenue (DOR).",
+    "Georgia Department of Community Affairs (DCA).",
+    "Georgia Department of Agriculture (GDA).",
+    "Georgia Office of Secretary of State (SOS)."
   ],
   "163": [
     "It lists official commercial trucking permits, axle weights, and toll schedules.",
     "It serves as the state driver's licensing manual for new Georgia motorists.",
-    "It publishes county property tax assessments and zoning maps for developers."
+    "It publishes county property tax assessments and zoning maps for developers.",
+    "It compiles annual state park inspection reports and wildlife harvest quotas.",
+    "It catalogs municipal building codes and hotel fire-safety ordinances statewide.",
+    "It outlines Interstate construction budgets and five-year resurfacing schedules."
   ]
 }

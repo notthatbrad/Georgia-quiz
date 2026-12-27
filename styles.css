@@ -1159,29 +1159,37 @@ body.modal-open {
 }
 
 .grade-review.is-active {
-  background: var(--surface);
+  background: var(--accent-tint);
   color: var(--accent-hover);
   border-color: var(--accent);
 }
 
 .grade-review.is-active:hover {
-  background: var(--accent-tint);
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface));
 }
 
 [data-theme="dark"] .grade-review.is-active {
-  background: var(--surface);
+  background: var(--accent-tint);
   color: var(--accent);
   border-color: var(--accent);
 }
 
+[data-theme="dark"] .grade-review.is-active:hover {
+  background: color-mix(in srgb, var(--accent) 24%, var(--surface));
+}
+
 .grade-mastered.is-active {
-  background: var(--surface);
+  background: var(--primary-tint);
   color: var(--primary);
   border-color: var(--primary);
 }
 
 .grade-mastered.is-active:hover {
-  background: var(--primary-tint);
+  background: color-mix(in srgb, var(--primary) 20%, var(--surface));
+}
+
+[data-theme="dark"] .grade-mastered.is-active:hover {
+  background: color-mix(in srgb, var(--primary) 24%, var(--surface));
 }
 
 .nav-row {

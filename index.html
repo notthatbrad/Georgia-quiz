@@ -130,7 +130,7 @@
             <span id="order-label">In Order</span>
           </button>
 
-          <form class="jump-form" id="jump-form" aria-label="Jump to card number">
+          <form class="jump-form" id="jump-form" aria-label="Jump to card number" novalidate>
             <label for="jump-input" class="visually-hidden">Jump to card number</label>
             <input
               type="number"
@@ -158,7 +158,7 @@
           <p class="drawer-hint">Missed questions show up more often in future rounds.</p>
         </div>
 
-        <div class="drawer-group" data-mode-only="flashcards">
+        <div class="drawer-group">
           <div class="breakdown-head">
             <p class="drawer-label">Progress by Category</p>
             <span class="streak-note">Best streak: <strong id="best-streak">0</strong></span>
@@ -167,7 +167,6 @@
         </div>
 
         <div class="drawer-footer">
-          <span class="streak-note" data-mode-only="quiz" hidden>Best streak: <strong id="quiz-best-streak">0</strong></span>
           <button type="button" class="danger-link-btn" id="reset-btn">Reset Progress</button>
         </div>
         </section>

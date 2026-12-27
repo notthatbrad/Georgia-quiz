@@ -40,6 +40,7 @@
     isFlipped: false,
     sessionCompleted: false,
     // Quiz session state
+    quizCategory: null,
     quizQuestions: [], // [{ card, choices: [string], correctIndex, selectedIndex }]
     quizIndex: 0,
     quizCorrectCount: 0,
@@ -117,7 +118,6 @@
     quizCardArea: document.getElementById("quiz-card-area"),
     quizCategory: document.getElementById("quiz-category"),
     quizCardId: document.getElementById("quiz-card-id"),
-    quizBestStreak: document.getElementById("quiz-best-streak"),
     quizQuestion: document.getElementById("quiz-question"),
     quizOptions: document.getElementById("quiz-options"),
     quizFeedbackBar: document.getElementById("quiz-feedback-bar"),
@@ -363,6 +363,7 @@
     }
 
     state.quizQuestions = selectedCards.map(makeQuizQuestion);
+    state.quizCategory = isRetry ? state.quizCategory : state.prefs.category;
     state.quizIndex = 0;
     state.quizCorrectCount = 0;
     state.quizMissedIds = [];
@@ -397,7 +398,7 @@
     if (state.mode === "quiz") {
       const roundTotal = state.quizQuestions.length;
       el.masteryText.textContent = `${state.quizCorrectCount}/${roundTotal}`;
-      el.quizBestStreak.textContent = String(state.quizBestStreak);
+      el.bestStreak.textContent = String(state.quizBestStreak);
     } else {
       const mastered = state.cards.filter((c) => state.statuses[c.id] === "mastered").length;
       el.masteryText.textContent = `${mastered}/${total}`;
@@ -433,6 +434,7 @@
 
     el.hideKnownToggle.setAttribute("aria-pressed", String(state.prefs.hideKnown));
     el.reviewOnlyToggle.setAttribute("aria-pressed", String(state.prefs.reviewOnly));
+    el.reviewOnlyToggle.disabled = review === 0 && !state.prefs.reviewOnly;
     el.countReview.textContent = String(review);
 
     el.quizSizeGroup.querySelectorAll(".size-btn").forEach((btn) => {
@@ -457,11 +459,14 @@
       let pct = 0;
 
       if (isQuiz) {
-        const avg = cardsInCat.length
-          ? cardsInCat.reduce((acc, c) => acc + getQuizScore(c.id), 0) / cardsInCat.length
-          : 0;
-        pct = Math.round((avg / QUIZ_MAX_LEVEL) * 100);
-        countLabel = `Avg ${avg.toFixed(1)}/9`;
+        // 0..3 all map to 0% (never negative); 9 maps to 100%
+        const range = QUIZ_MAX_LEVEL - QUIZ_DEFAULT_LEVEL;
+        const ratioSum = cardsInCat.reduce(
+          (acc, c) => acc + Math.max(0, getQuizScore(c.id) - QUIZ_DEFAULT_LEVEL) / range,
+          0
+        );
+        pct = cardsInCat.length ? Math.round((ratioSum / cardsInCat.length) * 100) : 0;
+        countLabel = `${pct}%`;
       } else {
         const mastered = cardsInCat.filter((c) => state.statuses[c.id] === "mastered").length;
         pct = cardsInCat.length ? Math.round((mastered / cardsInCat.length) * 100) : 0;
@@ -513,11 +518,16 @@
       el.deckProgressFill.style.width = "0%";
       el.emptyIcon.textContent = "🎉";
 
+      const showAllLabel =
+        state.prefs.category === "ALL"
+          ? "Show All Cards"
+          : `Show All in ${state.prefs.category}`;
+
       if (state.prefs.reviewOnly) {
         el.emptyTitle.textContent = "No cards marked Needs Review";
         el.emptyMessage.textContent =
           "Nice work! Everything in this category is either unseen or marked Got It.";
-        el.statePrimaryBtn.textContent = "Show All Cards";
+        el.statePrimaryBtn.textContent = showAllLabel;
         el.statePrimaryBtn.onclick = () => {
           state.prefs.reviewOnly = false;
           savePersistedState();
@@ -528,7 +538,7 @@
         el.emptyTitle.textContent = "All caught up!";
         el.emptyMessage.textContent =
           "Every card in this category is marked Got It.";
-        el.statePrimaryBtn.textContent = "Show All Cards";
+        el.statePrimaryBtn.textContent = showAllLabel;
         el.statePrimaryBtn.onclick = () => {
           state.prefs.hideKnown = false;
           savePersistedState();
@@ -754,7 +764,10 @@
     if (state.mode === newMode) return;
     state.mode = newMode;
     savePersistedState();
-    if (newMode === "quiz" && state.quizQuestions.length === 0) {
+    if (
+      newMode === "quiz" &&
+      (state.quizQuestions.length === 0 || state.quizCategory !== state.prefs.category)
+    ) {
       buildQuizSession();
     }
     renderAll();
@@ -844,6 +857,9 @@
       state.quizIndex += 1;
     } else {
       state.quizCompleted = true;
+    }
+    if (document.activeElement && typeof document.activeElement.blur === "function") {
+      document.activeElement.blur();
     }
     renderQuizStage();
   }
@@ -1094,6 +1110,7 @@
         state.quizBestStreak = 0;
         savePersistedState();
         buildQuizSession();
+        setFiltersOpen(false);
         renderAll();
         showToast("Quiz scores reset");
       } else {
@@ -1107,6 +1124,7 @@
         state.lastCardId = null;
         savePersistedState();
         rebuildSessionDeck();
+        setFiltersOpen(false);
         renderAll();
         showToast("Progress reset");
       }

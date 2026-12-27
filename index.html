@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Georgia Study</title>
-    <link rel="stylesheet" href="./styles.css?v=6" />
+    <link rel="stylesheet" href="./styles.css?v=7" />
   </head>
   <body>
     <header class="top-bar">
@@ -89,6 +89,28 @@
           <div class="drawer-utility-row">
             <button
               type="button"
+              class="toggle-btn review-toggle"
+              id="review-only-toggle"
+              aria-pressed="false"
+              title='Show only flagged cards'
+            >
+              <span>Flagged</span>
+              <span class="toggle-count" id="count-review">0</span>
+            </button>
+
+            <button
+              type="button"
+              class="toggle-btn known-toggle"
+              id="known-only-toggle"
+              aria-pressed="false"
+              title='Show only known cards'
+            >
+              <span>Known</span>
+              <span class="toggle-count" id="count-known">0</span>
+            </button>
+
+            <button
+              type="button"
               class="switch-toggle"
               id="hide-known-toggle"
               aria-pressed="false"
@@ -98,17 +120,6 @@
               <span class="switch-track" aria-hidden="true">
                 <span class="switch-thumb"></span>
               </span>
-            </button>
-
-            <button
-              type="button"
-              class="toggle-btn review-toggle"
-              id="review-only-toggle"
-              aria-pressed="false"
-              title='Show only flagged cards'
-            >
-              <span>Flagged</span>
-              <span class="toggle-count" id="count-review">0</span>
             </button>
 
             <button
@@ -337,6 +348,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="./app.js?v=6" defer></script>
+    <script src="./app.js?v=7" defer></script>
   </body>
 </html>

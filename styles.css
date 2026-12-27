@@ -474,6 +474,8 @@ body.modal-open {
   font-size: 0.82rem;
   font-weight: 650;
   white-space: nowrap;
+  justify-content: space-between;
+  width: 100%;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
@@ -519,14 +521,13 @@ body.modal-open {
 }
 
 .drawer-utility-row {
-  display: flex;
-  flex-wrap: wrap;
-  flex-direction: row;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
-.review-toggle {
+.review-toggle,
+.known-toggle {
   white-space: nowrap;
 }
 
@@ -548,6 +549,17 @@ body.modal-open {
 .review-toggle[aria-pressed="true"] .toggle-count {
   background: rgba(255, 255, 255, 0.75);
   color: var(--accent-hover);
+}
+
+.known-toggle[aria-pressed="true"] {
+  background: var(--primary-tint);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.known-toggle[aria-pressed="true"] .toggle-count {
+  background: var(--surface);
+  color: var(--primary);
 }
 
 .toggle-btn {
@@ -1397,16 +1409,6 @@ kbd {
 
   .filters-drawer {
     max-height: calc(100dvh - 32px);
-  }
-
-  .drawer-utility-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .drawer-utility-row .switch-toggle {
-    grid-column: 1 / -1;
-    justify-content: space-between;
   }
 }
 

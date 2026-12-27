@@ -28,6 +28,7 @@
       category: "ALL",
       hideKnown: false,
       reviewOnly: false,
+      knownOnly: false,
       shuffle: false,
     },
     quizScores: {}, // { [cardId]: 0..9 } (unseen = QUIZ_DEFAULT_LEVEL)
@@ -81,7 +82,9 @@
     loadErrorMessage: document.getElementById("load-error-message"),
     hideKnownToggle: document.getElementById("hide-known-toggle"),
     reviewOnlyToggle: document.getElementById("review-only-toggle"),
+    knownOnlyToggle: document.getElementById("known-only-toggle"),
     countReview: document.getElementById("count-review"),
+    countKnown: document.getElementById("count-known"),
     orderToggle: document.getElementById("order-toggle"),
     orderLabel: document.getElementById("order-label"),
     reshuffleBtn: document.getElementById("reshuffle-btn"),
@@ -145,6 +148,7 @@
       category: "ALL",
       hideKnown: false,
       reviewOnly: false,
+      knownOnly: false,
       shuffle: false,
     };
     state.quizScores = {};
@@ -178,6 +182,9 @@
       }
       if (typeof parsed.prefs.reviewOnly === "boolean") {
         state.prefs.reviewOnly = parsed.prefs.reviewOnly;
+      }
+      if (typeof parsed.prefs.knownOnly === "boolean") {
+        state.prefs.knownOnly = parsed.prefs.knownOnly;
       }
       if (typeof parsed.prefs.shuffle === "boolean") {
         state.prefs.shuffle = parsed.prefs.shuffle;
@@ -338,6 +345,7 @@
       state.prefs.category !== "ALL" ||
       state.prefs.hideKnown ||
       state.prefs.reviewOnly ||
+      state.prefs.knownOnly ||
       state.prefs.shuffle
     );
   }
@@ -377,6 +385,9 @@
     const base = getCategoryCards(category);
     if (state.prefs.reviewOnly) {
       return base.filter((c) => state.statuses[c.id] === "review");
+    }
+    if (state.prefs.knownOnly) {
+      return base.filter((c) => state.statuses[c.id] === "mastered");
     }
     if (state.prefs.hideKnown) {
       return base.filter((c) => state.statuses[c.id] !== "mastered");
@@ -512,11 +523,15 @@
   function renderFilterToggles() {
     const base = getCategoryCards(state.prefs.category);
     const review = base.filter((c) => state.statuses[c.id] === "review").length;
+    const known = base.filter((c) => state.statuses[c.id] === "mastered").length;
 
     el.hideKnownToggle.setAttribute("aria-pressed", String(state.prefs.hideKnown));
     el.reviewOnlyToggle.setAttribute("aria-pressed", String(state.prefs.reviewOnly));
     el.reviewOnlyToggle.disabled = review === 0 && !state.prefs.reviewOnly;
     el.countReview.textContent = String(review);
+    el.knownOnlyToggle.setAttribute("aria-pressed", String(state.prefs.knownOnly));
+    el.knownOnlyToggle.disabled = known === 0 && !state.prefs.knownOnly;
+    el.countKnown.textContent = String(known);
 
     el.quizSizeGroup.querySelectorAll(".size-btn").forEach((btn) => {
       const val = btn.dataset.size === "all" ? "all" : Number(btn.dataset.size);
@@ -595,6 +610,8 @@
     const parts = [catLabel];
     if (state.prefs.reviewOnly) {
       parts.push("Flagged");
+    } else if (state.prefs.knownOnly) {
+      parts.push("Known");
     } else if (state.prefs.hideKnown) {
       parts.push("Hide Known");
     }
@@ -624,6 +641,17 @@
           rebuildSessionDeck();
           renderAll();
         };
+      } else if (state.prefs.knownOnly) {
+        el.emptyTitle.textContent = "No known cards";
+        el.emptyMessage.textContent =
+          "Tap Know It on cards as you study and they'll appear here for review.";
+        el.statePrimaryBtn.textContent = showAllLabel;
+        el.statePrimaryBtn.onclick = () => {
+          state.prefs.knownOnly = false;
+          savePersistedState();
+          rebuildSessionDeck();
+          renderAll();
+        };
       } else if (state.prefs.hideKnown) {
         el.emptyTitle.textContent = "All caught up!";
         el.emptyMessage.textContent =
@@ -643,6 +671,7 @@
           state.prefs.category = "ALL";
           state.prefs.hideKnown = false;
           state.prefs.reviewOnly = false;
+          state.prefs.knownOnly = false;
           savePersistedState();
           rebuildSessionDeck();
           renderAll();
@@ -680,6 +709,7 @@
         el.stateSecondaryBtn.textContent = `Practice Flagged (${reviewCards.length})`;
         el.stateSecondaryBtn.onclick = () => {
           state.prefs.reviewOnly = true;
+          state.prefs.knownOnly = false;
           savePersistedState();
           rebuildSessionDeck();
           renderAll();
@@ -1012,8 +1042,9 @@
 
   function toggleHideKnown() {
     state.prefs.hideKnown = !state.prefs.hideKnown;
-    if (state.prefs.hideKnown && state.prefs.reviewOnly) {
+    if (state.prefs.hideKnown) {
       state.prefs.reviewOnly = false;
+      state.prefs.knownOnly = false;
     }
     savePersistedState();
     rebuildSessionDeck();
@@ -1025,7 +1056,19 @@
 
   function toggleReviewOnly() {
     state.prefs.reviewOnly = !state.prefs.reviewOnly;
-    if (state.prefs.reviewOnly && state.prefs.hideKnown) {
+    if (state.prefs.reviewOnly) {
+      state.prefs.hideKnown = false;
+      state.prefs.knownOnly = false;
+    }
+    savePersistedState();
+    rebuildSessionDeck();
+    renderAll();
+  }
+
+  function toggleKnownOnly() {
+    state.prefs.knownOnly = !state.prefs.knownOnly;
+    if (state.prefs.knownOnly) {
+      state.prefs.reviewOnly = false;
       state.prefs.hideKnown = false;
     }
     savePersistedState();
@@ -1095,6 +1138,7 @@
 
     el.hideKnownToggle.addEventListener("click", toggleHideKnown);
     el.reviewOnlyToggle.addEventListener("click", toggleReviewOnly);
+    el.knownOnlyToggle.addEventListener("click", toggleKnownOnly);
 
     el.orderToggle.addEventListener("click", toggleShuffle);
     el.reshuffleBtn.addEventListener("click", reshuffleDeck);

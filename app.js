@@ -493,7 +493,7 @@
     if (state.prefs.reviewOnly) {
       parts.push("Needs Review");
     } else if (state.prefs.hideKnown) {
-      parts.push('Hide "Got It"');
+      parts.push("Hide Known");
     }
     if (state.prefs.shuffle) parts.push("Shuffled");
     el.deckFilterSummary.textContent = parts.join(" · ");
@@ -513,7 +513,7 @@
       if (state.prefs.reviewOnly) {
         el.emptyTitle.textContent = "No cards marked Needs Review";
         el.emptyMessage.textContent =
-          "Nice work! Everything in this category is either unseen or marked Got It.";
+          "Nice work! Everything in this category is either unseen or marked Known.";
         el.statePrimaryBtn.textContent = showAllLabel;
         el.statePrimaryBtn.onclick = () => {
           state.prefs.reviewOnly = false;
@@ -524,7 +524,7 @@
       } else if (state.prefs.hideKnown) {
         el.emptyTitle.textContent = "All caught up!";
         el.emptyMessage.textContent =
-          "Every card in this category is marked Got It.";
+          "Every card in this category is marked Known.";
         el.statePrimaryBtn.textContent = showAllLabel;
         el.statePrimaryBtn.onclick = () => {
           state.prefs.hideKnown = false;
@@ -607,7 +607,7 @@
     el.frontStatus.className = "status-badge";
     if (status === "mastered") {
       el.frontStatus.classList.add("status-mastered");
-      el.frontStatus.textContent = "Got It";
+      el.frontStatus.textContent = "Known";
     } else if (status === "review") {
       el.frontStatus.classList.add("status-review");
       el.frontStatus.textContent = "Needs Review";
@@ -892,7 +892,7 @@
     rebuildSessionDeck();
     renderAll();
     showToast(
-      state.prefs.hideKnown ? 'Hiding "Got It" cards' : "Showing all cards"
+      state.prefs.hideKnown ? "Hiding known cards" : "Showing all cards"
     );
   }
 

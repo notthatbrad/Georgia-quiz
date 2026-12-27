@@ -258,7 +258,7 @@ body {
 }
 
 .drawer-filter-row.single-col {
-  grid-template-columns: 1fr;
+  display: none;
 }
 
 .quiz-size-row {
@@ -438,35 +438,6 @@ body.modal-open {
   color: var(--ink-subtle);
 }
 
-.drawer-filter-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-  align-items: center;
-}
-
-.category-select {
-  width: 100%;
-  min-width: 0;
-  min-height: 42px;
-  padding: 0 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background-color: var(--bg);
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 0.86rem;
-  font-weight: 650;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.category-select:hover,
-.category-select:focus-visible {
-  border-color: var(--primary);
-  outline: none;
-}
-
 .switch-toggle {
   display: inline-flex;
   align-items: center;
@@ -591,6 +562,12 @@ body.modal-open {
   color: var(--accent-hover);
 }
 
+#order-toggle[aria-pressed="true"] {
+  background: var(--primary-tint);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
 .jump-form {
   display: inline-flex;
   align-items: center;
@@ -678,6 +655,10 @@ body.modal-open {
 .breakdown-item.active {
   border-color: var(--primary);
   background: var(--primary-tint);
+}
+
+.breakdown-item.is-all {
+  grid-column: 1 / -1;
 }
 
 .breakdown-item-top {
@@ -1005,8 +986,8 @@ body.modal-open {
 
 @media (hover: hover) {
   .quiz-option:hover:not(:disabled) {
-    border-color: var(--primary);
-    background: var(--primary-tint);
+    border-color: var(--border-strong);
+    background: var(--surface-subtle);
   }
 }
 
@@ -1412,17 +1393,14 @@ kbd {
     max-height: calc(100dvh - 32px);
   }
 
-  .drawer-filter-row {
-    grid-template-columns: 1fr;
-  }
-
-  .switch-toggle {
-    justify-content: space-between;
-  }
-
   .drawer-utility-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
+  }
+
+  .drawer-utility-row .switch-toggle {
+    grid-column: 1 / -1;
+    justify-content: space-between;
   }
 
   .drawer-utility-row .jump-form {

@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Georgia Study</title>
-    <link rel="stylesheet" href="./styles.css?v=3" />
+    <link rel="stylesheet" href="./styles.css?v=4" />
   </head>
   <body>
     <header class="top-bar">
@@ -79,17 +79,13 @@
             <button type="button" class="drawer-close" id="filters-close" aria-label="Close filters">Done</button>
           </div>
 
-        <div class="drawer-group">
-          <p class="drawer-label" id="category-group-label">Category &amp; Deck</p>
-          <div class="drawer-filter-row" id="drawer-filter-row">
-            <label for="category-select" class="visually-hidden">Category</label>
-            <select id="category-select" class="category-select" aria-label="Category"></select>
-
+        <div class="drawer-group" data-mode-only="flashcards">
+          <p class="drawer-label">Deck Options</p>
+          <div class="drawer-utility-row">
             <button
               type="button"
               class="switch-toggle"
               id="hide-known-toggle"
-              data-mode-only="flashcards"
               aria-pressed="false"
               title='Exclude cards marked "Got It" from the deck'
             >
@@ -98,51 +94,49 @@
                 <span class="switch-thumb"></span>
               </span>
             </button>
+
+            <button
+              type="button"
+              class="toggle-btn review-toggle"
+              id="review-only-toggle"
+              aria-pressed="false"
+              title='Show only cards marked "Needs Review"'
+            >
+              <span>Needs Review</span>
+              <span class="toggle-count" id="count-review">0</span>
+            </button>
+
+            <button
+              type="button"
+              class="toggle-btn"
+              id="order-toggle"
+              aria-pressed="false"
+              title="Toggle between In Order and Shuffled (shortcut: S)"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 3 21 3 21 8" />
+                <line x1="4" y1="20" x2="21" y2="3" />
+                <polyline points="21 16 21 21 16 21" />
+                <line x1="15" y1="15" x2="21" y2="21" />
+                <line x1="4" y1="4" x2="9" y2="9" />
+              </svg>
+              <span id="order-label">In Order</span>
+            </button>
+
+            <form class="jump-form" id="jump-form" aria-label="Jump to card number" novalidate>
+              <label for="jump-input" class="visually-hidden">Jump to card number</label>
+              <input
+                type="number"
+                id="jump-input"
+                min="1"
+                max="163"
+                inputmode="numeric"
+                placeholder="Jump to #"
+                autocomplete="off"
+              />
+              <button type="submit" class="jump-btn">Go</button>
+            </form>
           </div>
-        </div>
-
-        <div class="drawer-group drawer-utility-row" data-mode-only="flashcards">
-          <button
-            type="button"
-            class="toggle-btn review-toggle"
-            id="review-only-toggle"
-            aria-pressed="false"
-            title='Show only cards marked "Needs Review"'
-          >
-            <span>Needs Review</span>
-            <span class="toggle-count" id="count-review">0</span>
-          </button>
-
-          <button
-            type="button"
-            class="toggle-btn"
-            id="order-toggle"
-            aria-pressed="false"
-            title="Toggle between In Order and Shuffled (shortcut: S)"
-          >
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="16 3 21 3 21 8" />
-              <line x1="4" y1="20" x2="21" y2="3" />
-              <polyline points="21 16 21 21 16 21" />
-              <line x1="15" y1="15" x2="21" y2="21" />
-              <line x1="4" y1="4" x2="9" y2="9" />
-            </svg>
-            <span id="order-label">In Order</span>
-          </button>
-
-          <form class="jump-form" id="jump-form" aria-label="Jump to card number" novalidate>
-            <label for="jump-input" class="visually-hidden">Jump to card number</label>
-            <input
-              type="number"
-              id="jump-input"
-              min="1"
-              max="163"
-              inputmode="numeric"
-              placeholder="Jump to #"
-              autocomplete="off"
-            />
-            <button type="submit" class="jump-btn">Go</button>
-          </form>
         </div>
 
         <div class="drawer-group" data-mode-only="quiz" hidden>
@@ -155,12 +149,12 @@
             </div>
             <button type="button" class="toggle-btn quiz-start-btn" id="quiz-new-btn">New Quiz</button>
           </div>
-          <p class="drawer-hint">Missed questions show up more often in future rounds.</p>
+          <p class="drawer-hint">Missed questions appear more often; mastery builds over repeat rounds.</p>
         </div>
 
         <div class="drawer-group">
           <div class="breakdown-head">
-            <p class="drawer-label">Progress by Category</p>
+            <p class="drawer-label">Categories &amp; Progress</p>
             <span class="streak-note">Best streak: <strong id="best-streak">0</strong></span>
           </div>
           <div class="breakdown-grid" id="breakdown-grid"></div>
@@ -352,6 +346,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="./app.js?v=3" defer></script>
+    <script src="./app.js?v=4" defer></script>
   </body>
 </html>

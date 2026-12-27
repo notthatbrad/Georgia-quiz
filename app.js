@@ -8,7 +8,7 @@
   const QUIZ_MIN_LEVEL = 0;
   const QUIZ_MAX_LEVEL = 9;
   const QUIZ_PRIORITY_RATIO = 0.4; // 40% lowest-level priority, 60% random
-  const LETTERS = ["A", "B", "C", "D"];
+  const OPTION_LABELS = ["1", "2", "3", "4"];
 
   const state = {
     cards: [],
@@ -35,6 +35,7 @@
     },
     filtersOpen: false,
     // Flashcards session state
+    flashcardCategory: null,
     sessionDeck: [],
     currentIndex: 0,
     isFlipped: false,
@@ -68,14 +69,11 @@
     filtersBackdrop: document.getElementById("filters-backdrop"),
     filtersDrawer: document.getElementById("filters-drawer"),
     filterDot: document.getElementById("filter-dot"),
-    drawerFilterRow: document.getElementById("drawer-filter-row"),
-    categoryGroupLabel: document.getElementById("category-group-label"),
     streakText: document.getElementById("streak-text"),
     bestStreak: document.getElementById("best-streak"),
     themeToggle: document.getElementById("theme-toggle"),
     loadError: document.getElementById("load-error"),
     loadErrorMessage: document.getElementById("load-error-message"),
-    categorySelect: document.getElementById("category-select"),
     hideKnownToggle: document.getElementById("hide-known-toggle"),
     reviewOnlyToggle: document.getElementById("review-only-toggle"),
     countReview: document.getElementById("count-review"),
@@ -98,6 +96,8 @@
     backCategory: document.getElementById("back-category"),
     backCardId: document.getElementById("back-card-id"),
     backText: document.getElementById("back-text"),
+    cardFront: document.querySelector(".card-front"),
+    cardBack: document.querySelector(".card-back"),
     prevBtn: document.getElementById("prev-btn"),
     nextBtn: document.getElementById("next-btn"),
     reviewBtn: document.getElementById("review-btn"),
@@ -290,6 +290,7 @@
       : matching.slice().sort((a, b) => a.id - b.id);
 
     state.sessionDeck = ordered;
+    state.flashcardCategory = state.prefs.category;
     state.sessionCompleted = false;
     state.isFlipped = false;
 
@@ -389,8 +390,6 @@
       node.hidden = node.dataset.modeOnly !== state.mode;
     });
 
-    el.drawerFilterRow.classList.toggle("single-col", isQuiz);
-    el.categoryGroupLabel.textContent = isQuiz ? "Category" : "Category & Deck";
     el.resetBtn.textContent = isQuiz ? "Reset Quiz Scores" : "Reset Progress";
   }
 
@@ -407,26 +406,6 @@
       el.bestStreak.textContent = String(state.bestStreak);
     }
     el.filterDot.hidden = !hasActiveFilter();
-  }
-
-  function renderCategorySelect() {
-    const frag = document.createDocumentFragment();
-
-    const makeOption = (value, label, count) => {
-      const opt = document.createElement("option");
-      opt.value = value;
-      opt.textContent = `${label} (${count})`;
-      return opt;
-    };
-
-    frag.appendChild(makeOption("ALL", "All Categories", state.cards.length));
-    for (const cat of state.categories) {
-      frag.appendChild(makeOption(cat, cat, getCategoryCards(cat).length));
-    }
-
-    el.categorySelect.innerHTML = "";
-    el.categorySelect.appendChild(frag);
-    el.categorySelect.value = state.prefs.category;
   }
 
   function renderFilterToggles() {
@@ -454,40 +433,47 @@
     const frag = document.createDocumentFragment();
     const isQuiz = state.mode === "quiz";
 
-    for (const cat of state.categories) {
-      const cardsInCat = getCategoryCards(cat);
+    const makeTile = (value, label, cardsInGroup, extraClass = "") => {
       let countLabel = "";
       let pct = 0;
 
       if (isQuiz) {
         // 0..3 all map to 0% (never negative); 9 maps to 100%
         const range = QUIZ_MAX_LEVEL - QUIZ_DEFAULT_LEVEL;
-        const ratioSum = cardsInCat.reduce(
+        const ratioSum = cardsInGroup.reduce(
           (acc, c) => acc + Math.max(0, getQuizScore(c.id) - QUIZ_DEFAULT_LEVEL) / range,
           0
         );
-        pct = cardsInCat.length ? Math.round((ratioSum / cardsInCat.length) * 100) : 0;
+        pct = cardsInGroup.length ? Math.round((ratioSum / cardsInGroup.length) * 100) : 0;
         countLabel = `${pct}%`;
       } else {
-        const mastered = cardsInCat.filter((c) => state.statuses[c.id] === "mastered").length;
-        pct = cardsInCat.length ? Math.round((mastered / cardsInCat.length) * 100) : 0;
-        countLabel = `${mastered} / ${cardsInCat.length}`;
+        const mastered = cardsInGroup.filter((c) => state.statuses[c.id] === "mastered").length;
+        pct = cardsInGroup.length ? Math.round((mastered / cardsInGroup.length) * 100) : 0;
+        countLabel = `${mastered} / ${cardsInGroup.length}`;
       }
 
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "breakdown-item" + (state.prefs.category === cat ? " active" : "");
-      btn.dataset.category = cat;
+      btn.className =
+        "breakdown-item" +
+        (extraClass ? ` ${extraClass}` : "") +
+        (state.prefs.category === value ? " active" : "");
+      btn.dataset.category = value;
       btn.innerHTML = `
         <div class="breakdown-item-top">
-          <span class="breakdown-item-name">${escapeHtml(cat)}</span>
+          <span class="breakdown-item-name">${escapeHtml(label)}</span>
           <span class="breakdown-item-count">${countLabel}</span>
         </div>
         <div class="mini-track" aria-hidden="true">
           <div class="mini-fill" style="width: ${pct}%"></div>
         </div>
       `;
-      frag.appendChild(btn);
+      return btn;
+    };
+
+    frag.appendChild(makeTile("ALL", "All Categories", state.cards, "is-all"));
+    for (const cat of state.categories) {
+      frag.appendChild(makeTile(cat, cat, getCategoryCards(cat)));
     }
 
     el.breakdownGrid.innerHTML = "";
@@ -498,6 +484,8 @@
     state.isFlipped = flipped;
     el.flashcard.classList.toggle("is-flipped", flipped);
     el.flashcard.setAttribute("aria-pressed", String(flipped));
+    if (el.cardFront) el.cardFront.setAttribute("aria-hidden", String(flipped));
+    if (el.cardBack) el.cardBack.setAttribute("aria-hidden", String(!flipped));
   }
 
   function renderFlashcardStage() {
@@ -567,7 +555,7 @@
     if (state.sessionCompleted) {
       el.cardArea.hidden = true;
       el.emptyState.hidden = false;
-      el.deckPosition.textContent = `Done · ${deck.length} cards`;
+      el.deckPosition.textContent = `Done · ${deck.length} card${deck.length === 1 ? "" : "s"}`;
       el.deckProgressFill.style.width = "100%";
 
       const reviewCards = getCategoryCards(state.prefs.category).filter(
@@ -577,8 +565,8 @@
       el.emptyTitle.textContent = "Pass complete!";
       el.emptyMessage.textContent =
         reviewCards.length > 0
-          ? `You finished all ${deck.length} cards in this pass. ${reviewCards.length} card${reviewCards.length === 1 ? " is" : "s are"} marked Needs Review.`
-          : `You finished all ${deck.length} cards in this pass with none marked Needs Review!`;
+          ? `You finished all ${deck.length} card${deck.length === 1 ? "" : "s"} in this pass. ${reviewCards.length} card${reviewCards.length === 1 ? " is" : "s are"} marked Needs Review.`
+          : `You finished all ${deck.length} card${deck.length === 1 ? "" : "s"} in this pass with none marked Needs Review!`;
 
       el.statePrimaryBtn.textContent = "Restart This Deck";
       el.statePrimaryBtn.onclick = () => {
@@ -719,7 +707,7 @@
       }
 
       btn.innerHTML = `
-        <span class="option-letter">${LETTERS[idx]}</span>
+        <span class="option-letter">${OPTION_LABELS[idx]}</span>
         <span class="option-text">${escapeHtml(choiceText)}</span>
       `;
       frag.appendChild(btn);
@@ -746,7 +734,6 @@
   function renderAll() {
     renderModeChrome();
     renderHeaderStats();
-    renderCategorySelect();
     renderFilterToggles();
     renderOrderToggle();
     if (state.mode === "quiz") {
@@ -770,6 +757,11 @@
       (state.quizQuestions.length === 0 || state.quizCategory !== state.prefs.category)
     ) {
       buildQuizSession();
+    } else if (
+      newMode === "flashcards" &&
+      state.flashcardCategory !== state.prefs.category
+    ) {
+      rebuildSessionDeck();
     }
     renderAll();
   }
@@ -956,10 +948,6 @@
       setFiltersOpen(!state.filtersOpen);
     });
 
-    el.categorySelect.addEventListener("change", () => {
-      selectCategory(el.categorySelect.value, false);
-    });
-
     el.breakdownGrid.addEventListener("click", (event) => {
       const btn = event.target.closest(".breakdown-item");
       if (!btn) return;
@@ -1018,10 +1006,12 @@
       }
 
       const idx = state.sessionDeck.findIndex((c) => c.id === targetId);
+      let clearedFilters = false;
       if (idx === -1) {
         state.prefs.category = "ALL";
         state.prefs.hideKnown = false;
         state.prefs.reviewOnly = false;
+        clearedFilters = true;
         savePersistedState();
         rebuildSessionDeck(targetId);
       } else {
@@ -1036,7 +1026,11 @@
       savePersistedState();
       setFiltersOpen(false);
       renderAll();
-      showToast(`Jumped to Card #${targetId}`);
+      showToast(
+        clearedFilters
+          ? `Jumped to Card #${targetId} (filters cleared)`
+          : `Jumped to Card #${targetId}`
+      );
     });
 
     // Touch swipe left/right on flashcard without breaking tap-to-flip
@@ -1103,7 +1097,7 @@
     el.resetBtn.addEventListener("click", () => {
       if (state.mode === "quiz") {
         const ok = window.confirm(
-          "Reset all quiz priority levels and streaks on this device?"
+          "Reset all quiz progress and streaks on this device?"
         );
         if (!ok) return;
         state.quizScores = {};

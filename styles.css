@@ -709,9 +709,15 @@ body.modal-open {
 
 .drawer-footer {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   padding-top: 10px;
   border-top: 1px solid var(--border);
+}
+
+.drawer-footer .danger-link-btn {
+  margin-left: auto;
 }
 
 .danger-link-btn {
@@ -942,12 +948,6 @@ body.modal-open {
 .status-answer {
   background: var(--primary);
   color: var(--primary-ink);
-}
-
-.status-level {
-  background: var(--surface-subtle);
-  color: var(--ink-muted);
-  font-variant-numeric: tabular-nums;
 }
 
 /* Multiple Choice Quiz */

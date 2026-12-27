@@ -155,10 +155,10 @@
             </div>
             <button type="button" class="toggle-btn quiz-start-btn" id="quiz-new-btn">New Quiz</button>
           </div>
-          <p class="drawer-hint">Unseen questions start at Level 3/9. Each round pulls 40% from your lowest-level questions and 60% at random.</p>
+          <p class="drawer-hint">Missed questions show up more often in future rounds.</p>
         </div>
 
-        <div class="drawer-group">
+        <div class="drawer-group" data-mode-only="flashcards">
           <div class="breakdown-head">
             <p class="drawer-label">Progress by Category</p>
             <span class="streak-note">Best streak: <strong id="best-streak">0</strong></span>
@@ -167,6 +167,7 @@
         </div>
 
         <div class="drawer-footer">
+          <span class="streak-note" data-mode-only="quiz" hidden>Best streak: <strong id="quiz-best-streak">0</strong></span>
           <button type="button" class="danger-link-btn" id="reset-btn">Reset Progress</button>
         </div>
         </section>
@@ -308,7 +309,6 @@
               <span class="category-badge" id="quiz-category">—</span>
               <div class="card-badges">
                 <span class="card-id-badge" id="quiz-card-id">#—</span>
-                <span class="status-badge status-level" id="quiz-level">Level 3/9</span>
               </div>
             </div>
             <p class="quiz-question" id="quiz-question">Loading…</p>

@@ -117,7 +117,7 @@
     quizCardArea: document.getElementById("quiz-card-area"),
     quizCategory: document.getElementById("quiz-category"),
     quizCardId: document.getElementById("quiz-card-id"),
-    quizLevel: document.getElementById("quiz-level"),
+    quizBestStreak: document.getElementById("quiz-best-streak"),
     quizQuestion: document.getElementById("quiz-question"),
     quizOptions: document.getElementById("quiz-options"),
     quizFeedbackBar: document.getElementById("quiz-feedback-bar"),
@@ -395,11 +395,9 @@
   function renderHeaderStats() {
     const total = state.cards.length;
     if (state.mode === "quiz") {
-      const sum = state.cards.reduce((acc, c) => acc + getQuizScore(c.id), 0);
-      const maxSum = total * QUIZ_MAX_LEVEL;
-      const pct = maxSum ? Math.round((sum / maxSum) * 100) : 0;
-      el.masteryText.textContent = `${pct}% ready`;
-      el.bestStreak.textContent = String(state.quizBestStreak);
+      const roundTotal = state.quizQuestions.length;
+      el.masteryText.textContent = `${state.quizCorrectCount}/${roundTotal}`;
+      el.quizBestStreak.textContent = String(state.quizBestStreak);
     } else {
       const mastered = state.cards.filter((c) => state.statuses[c.id] === "mastered").length;
       el.masteryText.textContent = `${mastered}/${total}`;
@@ -665,8 +663,8 @@
       el.quizSummaryScore.textContent = `${state.quizCorrectCount} / ${total} · ${pct}%`;
       el.quizSummaryMessage.textContent =
         missedCount === 0
-          ? "Every question moved up a level!"
-          : `${missedCount} question${missedCount === 1 ? "" : "s"} dropped a level so you'll see ${missedCount === 1 ? "it" : "them"} sooner.`;
+          ? "Great work — you got every question right!"
+          : `You missed ${missedCount} question${missedCount === 1 ? "" : "s"}. Tap Retry Missed to practice ${missedCount === 1 ? "it" : "them"} right away.`;
 
       if (missedCount > 0) {
         el.quizRetryMissedBtn.hidden = false;
@@ -681,7 +679,6 @@
     el.quizCardArea.hidden = false;
 
     const q = state.quizQuestions[state.quizIndex];
-    const level = getQuizScore(q.card.id);
     const answered = q.selectedIndex !== null;
 
     el.quizPosition.textContent = `Question ${state.quizIndex + 1} of ${total}`;
@@ -690,7 +687,6 @@
 
     el.quizCategory.textContent = q.card.category;
     el.quizCardId.textContent = `#${q.card.id}`;
-    el.quizLevel.textContent = `Level ${level}/${QUIZ_MAX_LEVEL}`;
     el.quizQuestion.textContent = q.card.question;
 
     const frag = document.createDocumentFragment();
@@ -727,8 +723,8 @@
       el.quizFeedbackText.className =
         "quiz-feedback-text " + (isCorrect ? "is-correct" : "is-wrong");
       el.quizFeedbackText.textContent = isCorrect
-        ? `Correct! Moved to Level ${level}/${QUIZ_MAX_LEVEL}`
-        : `Not quite — moved to Level ${level}/${QUIZ_MAX_LEVEL}`;
+        ? "Correct!"
+        : "Not quite — the correct answer is highlighted above.";
       el.quizNextBtn.textContent =
         state.quizIndex >= total - 1 ? "See Results" : "Next Question →";
     } else {

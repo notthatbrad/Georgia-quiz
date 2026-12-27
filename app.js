@@ -1,9 +1,10 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "georgiaStudy.v1";
-  const CARDS_URL = "./cards.json";
-  const DISTRACTORS_URL = "./distractors.json";
+  const LEGACY_STORAGE_KEY = "georgiaStudy.v1";
+  const GLOBAL_STORAGE_KEY = "georgiaStudy.v1.global";
+  const DECK_STORAGE_PREFIX = "georgiaStudy.v1.deck.";
+  const DECKS_INDEX_URL = "./decks/index.json";
   const QUIZ_DEFAULT_LEVEL = 3;
   const QUIZ_MIN_LEVEL = 0;
   const QUIZ_MAX_LEVEL = 9;
@@ -11,6 +12,8 @@
   const OPTION_LABELS = ["1", "2", "3", "4"];
 
   const state = {
+    decks: [], // [{ id, title }]
+    activeDeckId: null,
     cards: [],
     distractors: {}, // { [cardId]: [d1, d2, d3] }
     quizAvailable: false,
@@ -57,6 +60,8 @@
   let suppressNextClick = false;
 
   const el = {
+    brandTitle: document.getElementById("brand-title"),
+    deckSelect: document.getElementById("deck-select"),
     masteryText: document.getElementById("mastery-text"),
     tabFlashcards: document.getElementById("tab-flashcards"),
     tabQuiz: document.getElementById("tab-quiz"),
@@ -131,59 +136,134 @@
     toast: document.getElementById("toast"),
   };
 
-  function loadPersistedState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (!parsed || typeof parsed !== "object") return;
+  function resetDeckStateToDefaults() {
+    state.statuses = {};
+    state.streak = 0;
+    state.bestStreak = 0;
+    state.lastCardId = null;
+    state.prefs = {
+      category: "ALL",
+      hideKnown: false,
+      reviewOnly: false,
+      shuffle: false,
+    };
+    state.quizScores = {};
+    state.quizStreak = 0;
+    state.quizBestStreak = 0;
+    state.quizPrefs = {
+      size: 10,
+    };
+  }
 
-      if (parsed.mode === "flashcards" || parsed.mode === "quiz") {
-        state.mode = parsed.mode;
+  function applyDeckDataObject(parsed) {
+    if (!parsed || typeof parsed !== "object") return;
+    if (parsed.statuses && typeof parsed.statuses === "object") {
+      state.statuses = parsed.statuses;
+    }
+    if (Number.isInteger(parsed.streak) && parsed.streak >= 0) {
+      state.streak = parsed.streak;
+    }
+    if (Number.isInteger(parsed.bestStreak) && parsed.bestStreak >= 0) {
+      state.bestStreak = parsed.bestStreak;
+    }
+    if (Number.isInteger(parsed.lastCardId) && parsed.lastCardId > 0) {
+      state.lastCardId = parsed.lastCardId;
+    }
+    if (parsed.prefs && typeof parsed.prefs === "object") {
+      if (typeof parsed.prefs.category === "string") {
+        state.prefs.category = parsed.prefs.category;
       }
-      if (parsed.statuses && typeof parsed.statuses === "object") {
-        state.statuses = parsed.statuses;
+      if (typeof parsed.prefs.hideKnown === "boolean") {
+        state.prefs.hideKnown = parsed.prefs.hideKnown;
       }
-      if (parsed.theme === "dark" || parsed.theme === "light") {
-        state.theme = parsed.theme;
+      if (typeof parsed.prefs.reviewOnly === "boolean") {
+        state.prefs.reviewOnly = parsed.prefs.reviewOnly;
       }
-      if (Number.isInteger(parsed.streak) && parsed.streak >= 0) {
-        state.streak = parsed.streak;
+      if (typeof parsed.prefs.shuffle === "boolean") {
+        state.prefs.shuffle = parsed.prefs.shuffle;
       }
-      if (Number.isInteger(parsed.bestStreak) && parsed.bestStreak >= 0) {
-        state.bestStreak = parsed.bestStreak;
+    }
+    if (parsed.quizScores && typeof parsed.quizScores === "object") {
+      state.quizScores = parsed.quizScores;
+    }
+    if (Number.isInteger(parsed.quizStreak) && parsed.quizStreak >= 0) {
+      state.quizStreak = parsed.quizStreak;
+    }
+    if (Number.isInteger(parsed.quizBestStreak) && parsed.quizBestStreak >= 0) {
+      state.quizBestStreak = parsed.quizBestStreak;
+    }
+    if (parsed.quizPrefs && typeof parsed.quizPrefs === "object") {
+      if ([10, 20, "all"].includes(parsed.quizPrefs.size)) {
+        state.quizPrefs.size = parsed.quizPrefs.size;
       }
-      if (Number.isInteger(parsed.lastCardId) && parsed.lastCardId > 0) {
-        state.lastCardId = parsed.lastCardId;
-      }
-      if (parsed.prefs && typeof parsed.prefs === "object") {
-        if (typeof parsed.prefs.category === "string") {
-          state.prefs.category = parsed.prefs.category;
+    }
+  }
+
+  function loadGlobalState() {
+    try {
+      const globalRaw = localStorage.getItem(GLOBAL_STORAGE_KEY);
+      if (globalRaw) {
+        const parsed = JSON.parse(globalRaw);
+        if (parsed && typeof parsed === "object") {
+          if (parsed.theme === "dark" || parsed.theme === "light") {
+            state.theme = parsed.theme;
+          }
+          if (parsed.mode === "flashcards" || parsed.mode === "quiz") {
+            state.mode = parsed.mode;
+          }
+          if (typeof parsed.activeDeckId === "string" && parsed.activeDeckId) {
+            state.activeDeckId = parsed.activeDeckId;
+          }
         }
-        if (typeof parsed.prefs.hideKnown === "boolean") {
-          state.prefs.hideKnown = parsed.prefs.hideKnown;
-        }
-        if (typeof parsed.prefs.reviewOnly === "boolean") {
-          state.prefs.reviewOnly = parsed.prefs.reviewOnly;
-        }
-        if (typeof parsed.prefs.shuffle === "boolean") {
-          state.prefs.shuffle = parsed.prefs.shuffle;
-        }
+        return;
       }
-      if (parsed.quizScores && typeof parsed.quizScores === "object") {
-        state.quizScores = parsed.quizScores;
+
+      // One-time migration from legacy single-deck georgiaStudy.v1 key
+      const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (!legacyRaw) return;
+      const legacy = JSON.parse(legacyRaw);
+      if (!legacy || typeof legacy !== "object") return;
+
+      if (legacy.theme === "dark" || legacy.theme === "light") {
+        state.theme = legacy.theme;
       }
-      if (Number.isInteger(parsed.quizStreak) && parsed.quizStreak >= 0) {
-        state.quizStreak = parsed.quizStreak;
+      if (legacy.mode === "flashcards" || legacy.mode === "quiz") {
+        state.mode = legacy.mode;
       }
-      if (Number.isInteger(parsed.quizBestStreak) && parsed.quizBestStreak >= 0) {
-        state.quizBestStreak = parsed.quizBestStreak;
-      }
-      if (parsed.quizPrefs && typeof parsed.quizPrefs === "object") {
-        if ([10, 20, "all"].includes(parsed.quizPrefs.size)) {
-          state.quizPrefs.size = parsed.quizPrefs.size;
-        }
-      }
+      state.activeDeckId = "georgia";
+      localStorage.setItem(
+        GLOBAL_STORAGE_KEY,
+        JSON.stringify({
+          theme: state.theme,
+          mode: state.mode,
+          activeDeckId: state.activeDeckId,
+        })
+      );
+      localStorage.setItem(
+        `${DECK_STORAGE_PREFIX}georgia`,
+        JSON.stringify({
+          statuses: legacy.statuses || {},
+          streak: legacy.streak || 0,
+          bestStreak: legacy.bestStreak || 0,
+          lastCardId: legacy.lastCardId || null,
+          prefs: legacy.prefs || {},
+          quizScores: legacy.quizScores || {},
+          quizStreak: legacy.quizStreak || 0,
+          quizBestStreak: legacy.quizBestStreak || 0,
+          quizPrefs: legacy.quizPrefs || {},
+        })
+      );
+    } catch {
+      // Ignore corrupt or unavailable localStorage
+    }
+  }
+
+  function loadDeckState(deckId) {
+    resetDeckStateToDefaults();
+    try {
+      const raw = localStorage.getItem(`${DECK_STORAGE_PREFIX}${deckId}`);
+      if (!raw) return;
+      applyDeckDataObject(JSON.parse(raw));
     } catch {
       // Ignore corrupt or unavailable localStorage
     }
@@ -192,23 +272,46 @@
   function savePersistedState() {
     try {
       localStorage.setItem(
-        STORAGE_KEY,
+        GLOBAL_STORAGE_KEY,
         JSON.stringify({
-          mode: state.mode,
-          statuses: state.statuses,
           theme: state.theme,
-          streak: state.streak,
-          bestStreak: state.bestStreak,
-          lastCardId: state.lastCardId,
-          prefs: state.prefs,
-          quizScores: state.quizScores,
-          quizStreak: state.quizStreak,
-          quizBestStreak: state.quizBestStreak,
-          quizPrefs: state.quizPrefs,
+          mode: state.mode,
+          activeDeckId: state.activeDeckId,
         })
       );
+      if (state.activeDeckId) {
+        localStorage.setItem(
+          `${DECK_STORAGE_PREFIX}${state.activeDeckId}`,
+          JSON.stringify({
+            statuses: state.statuses,
+            streak: state.streak,
+            bestStreak: state.bestStreak,
+            lastCardId: state.lastCardId,
+            prefs: state.prefs,
+            quizScores: state.quizScores,
+            quizStreak: state.quizStreak,
+            quizBestStreak: state.quizBestStreak,
+            quizPrefs: state.quizPrefs,
+          })
+        );
+      }
     } catch {
       // Storage full or disabled
+    }
+  }
+
+  function renderDeckSelect() {
+    const frag = document.createDocumentFragment();
+    for (const deck of state.decks) {
+      const opt = document.createElement("option");
+      opt.value = deck.id;
+      opt.textContent = deck.title;
+      frag.appendChild(opt);
+    }
+    el.deckSelect.innerHTML = "";
+    el.deckSelect.appendChild(frag);
+    if (state.activeDeckId) {
+      el.deckSelect.value = state.activeDeckId;
     }
   }
 
@@ -946,6 +1049,20 @@
       setFiltersOpen(!state.filtersOpen);
     });
 
+    el.deckSelect.addEventListener("change", async () => {
+      const nextId = el.deckSelect.value;
+      if (!nextId || nextId === state.activeDeckId) return;
+      try {
+        await loadDeck(nextId);
+        const info = state.decks.find((d) => d.id === nextId);
+        setFiltersOpen(false);
+        showToast(`Switched to ${info ? info.title : nextId}`);
+      } catch (err) {
+        showToast(`Could not load deck: ${err.message}`);
+        el.deckSelect.value = state.activeDeckId;
+      }
+    });
+
     el.breakdownGrid.addEventListener("click", (event) => {
       const btn = event.target.closest(".breakdown-item");
       if (!btn) return;
@@ -1145,61 +1262,108 @@
     });
   }
 
+  async function loadDeck(deckId) {
+    // Save current deck progress before switching
+    if (state.activeDeckId) {
+      savePersistedState();
+    }
+
+    const deckMeta = state.decks.find((d) => d.id === deckId) || { id: deckId, title: deckId };
+    const cardsUrl = `./decks/${encodeURIComponent(deckId)}/cards.json`;
+    const distUrl = `./decks/${encodeURIComponent(deckId)}/distractors.json`;
+
+    const [cardsRes, distRes] = await Promise.all([
+      fetch(cardsUrl, { cache: "no-store" }),
+      fetch(distUrl, { cache: "no-store" }).catch(() => null),
+    ]);
+
+    if (!cardsRes.ok) {
+      throw new Error(`HTTP ${cardsRes.status} while loading ${cardsUrl}`);
+    }
+    const data = await cardsRes.json();
+    if (!Array.isArray(data) || data.length === 0) {
+      throw new Error(`${cardsUrl} is empty or not a JSON array.`);
+    }
+
+    let nextDistractors = {};
+    let nextQuizAvailable = false;
+    if (distRes && distRes.ok) {
+      const distData = await distRes.json();
+      if (distData && typeof distData === "object") {
+        nextDistractors = distData;
+        nextQuizAvailable = true;
+      }
+    }
+
+    state.activeDeckId = deckId;
+    state.cards = data.slice().sort((a, b) => a.id - b.id);
+    state.distractors = nextDistractors;
+    state.quizAvailable = nextQuizAvailable;
+
+    loadDeckState(deckId);
+
+    if (state.mode === "quiz" && !state.quizAvailable) {
+      state.mode = "flashcards";
+    }
+
+    const seenCategories = new Set();
+    state.categories = [];
+    for (const card of state.cards) {
+      if (!seenCategories.has(card.category)) {
+        seenCategories.add(card.category);
+        state.categories.push(card.category);
+      }
+    }
+
+    if (state.prefs.category !== "ALL" && !seenCategories.has(state.prefs.category)) {
+      state.prefs.category = "ALL";
+    }
+
+    if (el.brandTitle) el.brandTitle.textContent = deckMeta.title;
+    document.title = deckMeta.title;
+
+    renderDeckSelect();
+    savePersistedState();
+
+    // In Order resumes where you left off; Shuffled seeds a fresh random order each visit
+    const resumeId = !state.prefs.shuffle ? state.lastCardId : null;
+    rebuildSessionDeck(resumeId);
+    if (state.quizAvailable) {
+      buildQuizSession();
+    } else {
+      state.quizQuestions = [];
+      state.quizCategory = null;
+    }
+
+    el.loadError.hidden = true;
+    renderAll();
+  }
+
   async function init() {
-    loadPersistedState();
+    loadGlobalState();
     applyTheme(state.theme);
     bindEvents();
 
     try {
-      const [cardsRes, distRes] = await Promise.all([
-        fetch(CARDS_URL, { cache: "no-store" }),
-        fetch(DISTRACTORS_URL, { cache: "no-store" }).catch(() => null),
-      ]);
-
-      if (!cardsRes.ok) {
-        throw new Error(`HTTP ${cardsRes.status} while loading ${CARDS_URL}`);
+      const indexRes = await fetch(DECKS_INDEX_URL, { cache: "no-store" });
+      if (!indexRes.ok) {
+        throw new Error(`HTTP ${indexRes.status} while loading ${DECKS_INDEX_URL}`);
       }
-      const data = await cardsRes.json();
-      if (!Array.isArray(data) || data.length === 0) {
-        throw new Error("cards.json is empty or not a JSON array.");
+      const indexData = await indexRes.json();
+      if (!Array.isArray(indexData) || indexData.length === 0) {
+        throw new Error("decks/index.json is empty or not a JSON array.");
       }
 
-      if (distRes && distRes.ok) {
-        const distData = await distRes.json();
-        if (distData && typeof distData === "object") {
-          state.distractors = distData;
-          state.quizAvailable = true;
-        }
+      state.decks = indexData.filter(
+        (d) => d && typeof d.id === "string" && typeof d.title === "string"
+      );
+      if (state.decks.length === 0) {
+        throw new Error("No valid deck entries found in decks/index.json.");
       }
 
-      if (state.mode === "quiz" && !state.quizAvailable) {
-        state.mode = "flashcards";
-      }
-
-      state.cards = data.slice().sort((a, b) => a.id - b.id);
-      const seenCategories = new Set();
-      state.categories = [];
-      for (const card of state.cards) {
-        if (!seenCategories.has(card.category)) {
-          seenCategories.add(card.category);
-          state.categories.push(card.category);
-        }
-      }
-
-      if (
-        state.prefs.category !== "ALL" &&
-        !seenCategories.has(state.prefs.category)
-      ) {
-        state.prefs.category = "ALL";
-      }
-
-      // In Order resumes where you left off; Shuffled seeds a fresh random order each visit
-      const resumeId = !state.prefs.shuffle ? state.lastCardId : null;
-      rebuildSessionDeck(resumeId);
-      if (state.quizAvailable) {
-        buildQuizSession();
-      }
-      renderAll();
+      const validActive = state.decks.some((d) => d.id === state.activeDeckId);
+      const initialDeckId = validActive ? state.activeDeckId : state.decks[0].id;
+      await loadDeck(initialDeckId);
     } catch (err) {
       el.loadError.hidden = false;
       el.loadErrorMessage.textContent = `${err.message}. If opening locally, run a simple HTTP server (for example: python -m http.server 8000) and visit http://localhost:8000.`;

@@ -12,12 +12,12 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Georgia Study</title>
-    <link rel="stylesheet" href="./styles.css?v=4" />
+    <link rel="stylesheet" href="./styles.css?v=5" />
   </head>
   <body>
     <header class="top-bar">
       <div class="top-bar-inner">
-        <h1 class="brand-title">Georgia Study</h1>
+        <h1 class="brand-title" id="brand-title">Georgia Study</h1>
 
         <div class="top-bar-actions">
           <span class="mastery-chip" id="mastery-text" aria-live="polite">0/0</span>
@@ -77,6 +77,11 @@
           <div class="drawer-header">
             <h2 class="drawer-title" id="filters-title">Deck &amp; Filters</h2>
             <button type="button" class="drawer-close" id="filters-close" aria-label="Close filters">Done</button>
+          </div>
+
+          <div class="drawer-group" id="deck-picker-group">
+            <label for="deck-select" class="drawer-label">Study Deck</label>
+            <select id="deck-select" class="deck-select" aria-label="Study deck"></select>
           </div>
 
         <div class="drawer-group" data-mode-only="flashcards">
@@ -332,6 +337,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="./app.js?v=4" defer></script>
+    <script src="./app.js?v=5" defer></script>
   </body>
 </html>

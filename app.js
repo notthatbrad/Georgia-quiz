@@ -719,6 +719,17 @@
       el.frontStatus.textContent = "New";
     }
 
+    const isReview = status === "review";
+    const isMastered = status === "mastered";
+    el.reviewBtn.classList.toggle("is-active", isReview);
+    el.reviewBtn.setAttribute("aria-pressed", String(isReview));
+    el.reviewBtn.title = isReview ? "Tap to remove Needs Review tag" : "Mark as Needs Review";
+    el.reviewBtn.querySelector("span").textContent = isReview ? "Needs Review ×" : "Needs Review";
+    el.masteredBtn.classList.toggle("is-active", isMastered);
+    el.masteredBtn.setAttribute("aria-pressed", String(isMastered));
+    el.masteredBtn.title = isMastered ? "Tap to remove Known tag" : "Mark as Known";
+    el.masteredBtn.querySelector("span").textContent = isMastered ? "Known ×" : "Know It";
+
     setFlip(state.isFlipped);
 
     el.prevBtn.disabled = state.currentIndex === 0;
@@ -882,6 +893,19 @@
   function gradeCurrentCard(status) {
     if (state.sessionCompleted || state.sessionDeck.length === 0) return;
     const card = state.sessionDeck[state.currentIndex];
+    if (state.statuses[card.id] === status) {
+      delete state.statuses[card.id];
+      if (status === "mastered" && state.streak > 0) {
+        state.streak -= 1;
+      }
+      savePersistedState();
+      renderHeaderStats();
+      renderFilterToggles();
+      renderBreakdown();
+      renderFlashcardStage();
+      showToast(status === "mastered" ? "Removed Known tag" : "Removed Needs Review tag");
+      return;
+    }
     state.statuses[card.id] = status;
 
     if (status === "mastered") {

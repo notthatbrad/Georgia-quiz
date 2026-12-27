@@ -1158,6 +1158,14 @@ body.modal-open {
   background: var(--primary-hover);
 }
 
+.grade-review.is-active {
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent);
+}
+
+.grade-mastered.is-active {
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--primary);
+}
+
 .nav-row {
   display: grid;
   grid-template-columns: 1fr 1fr;

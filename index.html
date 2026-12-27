@@ -105,9 +105,9 @@
               class="toggle-btn review-toggle"
               id="review-only-toggle"
               aria-pressed="false"
-              title='Show only cards marked "Needs Review"'
+              title='Show only flagged cards'
             >
-              <span>Needs Review</span>
+              <span>Flagged</span>
               <span class="toggle-count" id="count-review">0</span>
             </button>
 
@@ -252,7 +252,7 @@
 
             <div class="grade-buttons">
               <button type="button" class="grade-btn grade-review" id="review-btn" aria-pressed="false">
-                <span>Needs Review</span>
+                <span>Flag</span>
               </button>
               <button type="button" class="grade-btn grade-mastered" id="mastered-btn" aria-pressed="false">
                 <span>Know It</span>
@@ -267,7 +267,7 @@
           <p id="empty-message">There are no cards matching this filter right now.</p>
           <div class="state-actions">
             <button type="button" class="primary-btn" id="state-primary-btn">Show All Cards</button>
-            <button type="button" class="secondary-btn" id="state-secondary-btn" hidden>Needs Review</button>
+            <button type="button" class="secondary-btn" id="state-secondary-btn" hidden>Practice Flagged</button>
           </div>
         </div>
       </main>
@@ -321,7 +321,7 @@
         <div class="shortcut-legend" id="shortcut-legend-flashcards" aria-label="Keyboard shortcuts">
           <span><kbd>Space</kbd> Flip</span>
           <span><kbd>←</kbd> <kbd>→</kbd> Prev / Next</span>
-          <span><kbd>1</kbd> Needs Review</span>
+          <span><kbd>1</kbd> Flag</span>
           <span><kbd>2</kbd> Know It</span>
           <span><kbd>S</kbd> Shuffle</span>
           <span><kbd>F</kbd> Filters</span>

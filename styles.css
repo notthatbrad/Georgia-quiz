@@ -1123,7 +1123,7 @@ body.modal-open {
   min-height: 52px;
   padding: 0 16px;
   border-radius: var(--radius-md);
-  border: none;
+  border: 2px solid transparent;
   font-family: inherit;
   font-size: 0.96rem;
   font-weight: 700;
@@ -1159,11 +1159,29 @@ body.modal-open {
 }
 
 .grade-review.is-active {
-  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent);
+  background: var(--surface);
+  color: var(--accent-hover);
+  border-color: var(--accent);
+}
+
+.grade-review.is-active:hover {
+  background: var(--accent-tint);
+}
+
+[data-theme="dark"] .grade-review.is-active {
+  background: var(--surface);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .grade-mastered.is-active {
-  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--primary);
+  background: var(--surface);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.grade-mastered.is-active:hover {
+  background: var(--primary-tint);
 }
 
 .nav-row {

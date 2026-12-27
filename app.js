@@ -594,7 +594,7 @@
     const catLabel = state.prefs.category === "ALL" ? "All" : state.prefs.category;
     const parts = [catLabel];
     if (state.prefs.reviewOnly) {
-      parts.push("Needs Review");
+      parts.push("Flagged");
     } else if (state.prefs.hideKnown) {
       parts.push("Hide Known");
     }
@@ -614,7 +614,7 @@
           : `Show All in ${state.prefs.category}`;
 
       if (state.prefs.reviewOnly) {
-        el.emptyTitle.textContent = "No cards marked Needs Review";
+        el.emptyTitle.textContent = "No flagged cards";
         el.emptyMessage.textContent =
           "Nice work! Everything in this category is either unseen or marked Known.";
         el.statePrimaryBtn.textContent = showAllLabel;
@@ -666,8 +666,8 @@
       el.emptyTitle.textContent = "Pass complete!";
       el.emptyMessage.textContent =
         reviewCards.length > 0
-          ? `You finished all ${deck.length} card${deck.length === 1 ? "" : "s"} in this pass. ${reviewCards.length} card${reviewCards.length === 1 ? " is" : "s are"} marked Needs Review.`
-          : `You finished all ${deck.length} card${deck.length === 1 ? "" : "s"} in this pass with none marked Needs Review!`;
+          ? `You finished all ${deck.length} card${deck.length === 1 ? "" : "s"} in this pass. ${reviewCards.length} card${reviewCards.length === 1 ? " is" : "s are"} flagged.`
+          : `You finished all ${deck.length} card${deck.length === 1 ? "" : "s"} in this pass with none flagged!`;
 
       el.statePrimaryBtn.textContent = "Restart This Deck";
       el.statePrimaryBtn.onclick = () => {
@@ -677,7 +677,7 @@
 
       if (reviewCards.length > 0) {
         el.stateSecondaryBtn.hidden = false;
-        el.stateSecondaryBtn.textContent = `Practice Needs Review (${reviewCards.length})`;
+        el.stateSecondaryBtn.textContent = `Practice Flagged (${reviewCards.length})`;
         el.stateSecondaryBtn.onclick = () => {
           state.prefs.reviewOnly = true;
           savePersistedState();
@@ -713,7 +713,7 @@
       el.frontStatus.textContent = "Known";
     } else if (status === "review") {
       el.frontStatus.classList.add("status-review");
-      el.frontStatus.textContent = "Needs Review";
+      el.frontStatus.textContent = "Flagged";
     } else {
       el.frontStatus.classList.add("status-new");
       el.frontStatus.textContent = "New";
@@ -723,12 +723,12 @@
     const isMastered = status === "mastered";
     el.reviewBtn.classList.toggle("is-active", isReview);
     el.reviewBtn.setAttribute("aria-pressed", String(isReview));
-    el.reviewBtn.title = isReview ? "Tap to remove Needs Review tag" : "Mark as Needs Review";
-    el.reviewBtn.querySelector("span").textContent = isReview ? "Needs Review ×" : "Needs Review";
+    el.reviewBtn.title = isReview ? "Tap to unflag this card" : "Flag this card";
+    el.reviewBtn.querySelector("span").textContent = isReview ? "Unflag" : "Flag";
     el.masteredBtn.classList.toggle("is-active", isMastered);
     el.masteredBtn.setAttribute("aria-pressed", String(isMastered));
-    el.masteredBtn.title = isMastered ? "Tap to remove Known tag" : "Mark as Known";
-    el.masteredBtn.querySelector("span").textContent = isMastered ? "Known ×" : "Know It";
+    el.masteredBtn.title = isMastered ? "Tap to clear Known tag" : "Mark as Known";
+    el.masteredBtn.querySelector("span").textContent = isMastered ? "Clear Known" : "Know It";
 
     setFlip(state.isFlipped);
 
@@ -903,7 +903,7 @@
       renderFilterToggles();
       renderBreakdown();
       renderFlashcardStage();
-      showToast(status === "mastered" ? "Removed Known tag" : "Removed Needs Review tag");
+      showToast(status === "mastered" ? "Removed Known tag" : "Unflagged card");
       return;
     }
     state.statuses[card.id] = status;

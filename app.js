@@ -80,8 +80,6 @@
     orderToggle: document.getElementById("order-toggle"),
     orderLabel: document.getElementById("order-label"),
     reshuffleBtn: document.getElementById("reshuffle-btn"),
-    jumpForm: document.getElementById("jump-form"),
-    jumpInput: document.getElementById("jump-input"),
     quizSizeGroup: document.getElementById("quiz-size-group"),
     quizNewBtn: document.getElementById("quiz-new-btn"),
     deckPosition: document.getElementById("deck-position"),
@@ -995,44 +993,6 @@
       renderAll();
     });
 
-    el.jumpForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const targetId = parseInt(el.jumpInput.value, 10);
-      if (!Number.isFinite(targetId)) return;
-      const exists = state.cards.some((c) => c.id === targetId);
-      if (!exists) {
-        showToast(`No card #${targetId} in deck`);
-        return;
-      }
-
-      const idx = state.sessionDeck.findIndex((c) => c.id === targetId);
-      let clearedFilters = false;
-      if (idx === -1) {
-        state.prefs.category = "ALL";
-        state.prefs.hideKnown = false;
-        state.prefs.reviewOnly = false;
-        clearedFilters = true;
-        savePersistedState();
-        rebuildSessionDeck(targetId);
-      } else {
-        state.currentIndex = idx;
-        state.sessionCompleted = false;
-        state.isFlipped = false;
-      }
-
-      el.jumpInput.value = "";
-      el.jumpInput.blur();
-      state.lastCardId = targetId;
-      savePersistedState();
-      setFiltersOpen(false);
-      renderAll();
-      showToast(
-        clearedFilters
-          ? `Jumped to Card #${targetId} (filters cleared)`
-          : `Jumped to Card #${targetId}`
-      );
-    });
-
     // Touch swipe left/right on flashcard without breaking tap-to-flip
     el.flashcard.addEventListener(
       "touchstart",
@@ -1232,9 +1192,6 @@
       ) {
         state.prefs.category = "ALL";
       }
-
-      const maxId = Math.max(...state.cards.map((c) => c.id));
-      el.jumpInput.max = String(maxId);
 
       // In Order resumes where you left off; Shuffled seeds a fresh random order each visit
       const resumeId = !state.prefs.shuffle ? state.lastCardId : null;

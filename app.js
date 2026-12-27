@@ -733,7 +733,10 @@
     setFlip(state.isFlipped);
 
     el.prevBtn.disabled = state.currentIndex === 0;
-    el.nextBtn.disabled = state.currentIndex >= deck.length - 1;
+    const isLastCard = state.currentIndex >= deck.length - 1;
+    el.nextBtn.disabled = false;
+    el.nextBtn.querySelector("span").textContent = isLastCard ? "Finish" : "Next";
+    el.nextBtn.setAttribute("aria-label", isLastCard ? "Finish pass" : "Next card");
   }
 
   function renderQuizStage() {
@@ -880,6 +883,14 @@
 
   function goToIndex(index) {
     if (state.sessionDeck.length === 0) return;
+    if (index >= state.sessionDeck.length) {
+      if (!state.sessionCompleted) {
+        state.sessionCompleted = true;
+        setFlip(false);
+        renderFlashcardStage();
+      }
+      return;
+    }
     const clamped = Math.max(0, Math.min(state.sessionDeck.length - 1, index));
     if (clamped === state.currentIndex && !state.sessionCompleted) return;
     state.currentIndex = clamped;
@@ -921,18 +932,7 @@
     renderHeaderStats();
     renderFilterToggles();
     renderBreakdown();
-
-    if (state.currentIndex < state.sessionDeck.length - 1) {
-      state.currentIndex += 1;
-      state.lastCardId = state.sessionDeck[state.currentIndex].id;
-      savePersistedState();
-      setFlip(false);
-      renderFlashcardStage();
-    } else {
-      state.sessionCompleted = true;
-      setFlip(false);
-      renderFlashcardStage();
-    }
+    renderFlashcardStage();
   }
 
   function selectQuizOption(optionIndex) {
